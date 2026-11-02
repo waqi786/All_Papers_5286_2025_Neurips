@@ -1,0 +1,510 @@
+"""
+Report for the three follow-up experiments (in the order agreed with the supervisor: 1 -> 4 -> 3).
+
+    python scripts/experiments_report.py
+
+  Step 1  level-aware prompt      results/experiments/level_aware/      vs. the main tree
+  Step 4  research areas vs. NeurIPS review scores (main tree; level-aware tree too when finished)
+  Step 3  flat baselines (k-means, Ward, c-TF-IDF keywords)   results/experiments/baselines/
+
+Every part is computed from the files that exist; parts whose results are not finished yet are
+reported as "pending". Writes docs/EXPERIMENTS.md, docs/experiments/*.svg (+ png/ at 3840x2160),
+results/experiments/report.json and the <!-- EXPERIMENTS_START --> block of README.md.
+"""
+import csv, difflib, json, math, os, random, statistics as st
+from collections import defaultdict
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.ticker
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+FIG = P("docs", "experiments")
+os.makedirs(os.path.join(FIG, "png"), exist_ok=True)
+FIELDS = ["rating", "quality", "clarity", "significance", "originality"]
+RNG = np.random.default_rng(42)
+N_PERM = 1000
+
+
+# ============================================================== loading
+class TreeRun:
+    def __init__(self, name, tree_path):
+        self.name, self.path = name, tree_path
+        d = json.load(open(tree_path))
+        self.levels = d["levels"]
+        self.config = d.get("config") or {}
+        self.L = len(self.levels) - 1
+        self.by = {n["id"]: n for l in self.levels for n in l["nodes"]}
+        self.level_of = {n["id"]: k for k, l in enumerate(self.levels) for n in l["nodes"]}
+        self.kids = defaultdict(list)                  # one parent per node
+        for k in range(self.L):
+            nxt = {n["id"] for n in self.levels[k + 1]["nodes"]}
+            listed = defaultdict(list)
+            for n in self.levels[k + 1]["nodes"]:
+                for c in n.get("children") or []:
+                    listed[c].append(n["id"])
+            for n in self.levels[k]["nodes"]:
+                par = [p for p in (n.get("parent") or []) if p in nxt] or listed.get(n["id"], [])
+                if par:
+                    self.kids[par[0]].append(n["id"])
+        ev = os.path.join(os.path.dirname(tree_path), "eval_outputs", os.path.basename(tree_path)[:-5] + "_eval.json")
+        self.eval = None
+        if os.path.exists(ev):
+            e = json.load(open(ev))["levels"]
+            done = sum(1 for l in e[1:] for n in l["nodes"] if n.get("_eval_done"))
+            total = sum(len(l["nodes"]) for l in e[1:])
+            if done == total and total:
+                self.eval = e
+        self.finished = (self.config.get("progress") or {}).get("post") is True
+
+    def leaves_under(self, i):
+        out, stack = [], [i]
+        while stack:
+            j = stack.pop()
+            ch = self.kids.get(j, []) if self.level_of[j] > 0 else []
+            if ch:
+                stack.extend(ch)
+            else:
+                out.append(j)
+        return out
+
+    def partition(self, k):
+        """paper id -> index of its ancestor node at level k"""
+        lab = {}
+        for c, n in enumerate(self.levels[k]["nodes"]):
+            for leaf in self.leaves_under(n["id"]):
+                lab[leaf] = c
+        return lab
+
+
+def mean_or_none(xs):
+    xs = [x for x in xs if isinstance(x, (int, float))]
+    return round(st.mean(xs), 4) if xs else None
+
+
+def paper_scores():
+    """paper id -> {field: mean over reviewers}; ids follow scripts/make_input.py exactly."""
+    import pandas as pd
+    df = pd.read_csv(P("data", "neurips_all.csv"))
+    df = df[df["num_reviews"] >= 3].reset_index(drop=True)
+    np.random.seed(42)
+    order = np.random.permutation(len(df))
+    out = {}
+    for new_id, i in enumerate(order):
+        row, sc = df.iloc[i], {}
+        for f in FIELDS:
+            v = [float(row[f"{f}_{j}"]) for j in range(1, 6) if f"{f}_{j}" in df.columns and not pd.isna(row[f"{f}_{j}"])]
+            sc[f] = st.mean(v) if v else None
+        out[new_id] = sc
+    return out
+
+
+main = TreeRun("main", P("results", "UF_random_prompts_all_base_blossom.json"))
+la_path = P("results", "experiments", "level_aware", "UF_random_prompts_all_base_blossom.json")
+la = TreeRun("level_aware", la_path) if os.path.exists(la_path) else None
+la_done = bool(la and la.finished and la.L >= 3)
+scores = paper_scores()
+L = main.L
+report = {"step1_level_aware": {}, "step4_review_scores": {}, "step3_baselines": {}}
+
+_embedder = []
+def embed(texts):
+    if not _embedder:
+        from sentence_transformers import SentenceTransformer
+        _embedder.append(SentenceTransformer("all-mpnet-base-v2", device="cpu"))
+    X = _embedder[0].encode(texts, batch_size=32, convert_to_numpy=True, show_progress_bar=False)
+    return X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
+
+
+# ============================================================== step 1: level-aware vs main
+def level_rows(run):
+    rows = []
+    for k in range(1, run.L + 1):
+        ns = run.levels[k]["nodes"]
+        ex = near = 0
+        for n in ns:
+            ch = [str(run.by[c]["prompt"]) for c in n.get("children") or [] if c in run.by]
+            p = str(n["prompt"])
+            if p in ch:
+                ex += 1
+            elif ch and max(difflib.SequenceMatcher(None, p[:600], c[:600]).ratio() for c in ch) > 0.8:
+                near += 1
+        ev = run.eval[k]["nodes"] if run.eval else []
+        rows.append({"level": k, "nodes": len(ns), "words": round(st.mean(len(str(n["prompt"]).split()) for n in ns), 1),
+                     "near_copies": near, "exact_copies": ex,
+                     "entail_1": mean_or_none(n.get("entail_1") for n in ns), "entail_2": mean_or_none(n.get("entail_2") for n in ns),
+                     "faithfulness": mean_or_none(n.get("faithfulness1") for n in ev),
+                     "informativeness": mean_or_none(n.get("informativeness1") for n in ev),
+                     "spec_faithfulness": mean_or_none(n.get("specificity_faithfulness") for n in ev),
+                     "spec_informativeness": mean_or_none(n.get("specificity_informativeness") for n in ev)})
+    return rows
+
+
+def balance(run, top=6):
+    """How evenly a parent leans on its two children: mean |cos(parent, child A) - cos(parent, child B)|
+    for the parents of the top `top` levels (0 = perfectly balanced)."""
+    out = {}
+    for k in range(max(2, run.L - top + 1), run.L + 1):
+        trip = [(n["prompt"], run.by[n["children"][0]]["prompt"], run.by[n["children"][1]]["prompt"])
+                for n in run.levels[k]["nodes"] if len(n.get("children") or []) >= 2]
+        if not trip:
+            continue
+        E = embed([t for tr in trip for t in tr]).reshape(len(trip), 3, -1)
+        gaps = [abs(float(e[0] @ e[1] - e[0] @ e[2])) for e in E]
+        out[k] = round(st.mean(gaps), 4)
+    return out
+
+
+s1 = report["step1_level_aware"]
+s1["status"] = "finished" if la_done else ("running" if la else "not started")
+s1["main"] = {"levels": level_rows(main), "balance": balance(main), "root": main.levels[-1]["nodes"][0]["prompt"],
+              "below_root": [n["prompt"] for n in main.levels[-2]["nodes"]]}
+if la_done:
+    s1["level_aware"] = {"levels": level_rows(la), "balance": balance(la), "root": la.levels[-1]["nodes"][0]["prompt"],
+                         "below_root": [n["prompt"] for n in la.levels[-2]["nodes"]], "eval_finished": la.eval is not None}
+elif la:
+    s1["level_aware_progress"] = la.config.get("progress")
+
+
+# ============================================================== step 4: research areas vs review scores
+def eta2(labels, vals):
+    """share of the variance of `vals` explained by the groups in `labels` (0..1)"""
+    y = np.asarray(vals, float); g = np.asarray(labels, int)
+    mu = y.mean(); tot = ((y - mu) ** 2).sum()
+    if tot == 0:
+        return 0.0
+    n = np.bincount(g); s_ = np.bincount(g, weights=y); m = n > 0
+    between = float((s_[m] ** 2 / n[m]).sum() - len(y) * mu ** 2)
+    return between / float(tot)
+
+
+def eta2_test(lab, field):
+    ids = [i for i in lab if scores.get(i, {}).get(field) is not None]
+    labels = np.array([lab[i] for i in ids]); vals = np.array([scores[i][field] for i in ids])
+    obs = eta2(labels, vals)
+    perm = labels.copy()
+    null = []
+    for _ in range(N_PERM):
+        RNG.shuffle(perm); null.append(eta2(perm, vals))
+    return {"eta2": round(obs, 4), "random_mean": round(float(np.mean(null)), 4),
+            "p_value": round((1 + sum(x >= obs for x in null)) / (N_PERM + 1), 4), "papers": len(ids)}
+
+
+def pair_test(run, field="rating", n_random=20000):
+    """Are the two papers merged at level 1 closer in review score than random pairs?"""
+    d = []
+    for n in run.levels[1]["nodes"]:
+        ch = [c for c in run.kids.get(n["id"], []) if scores.get(c, {}).get(field) is not None]
+        if len(ch) >= 2:
+            d.append(abs(scores[ch[0]][field] - scores[ch[1]][field]))
+    pool = [i for i in scores if scores[i].get(field) is not None]
+    rr = random.Random(42)
+    rnd = [abs(scores[a][field] - scores[b][field]) for a, b in (rr.sample(pool, 2) for _ in range(n_random))]
+    obs = st.mean(d)
+    # permutation: how often is a random set of the same number of pairs this close?
+    arr = np.array(rnd); sims = [arr[RNG.integers(0, len(arr), len(d))].mean() for _ in range(N_PERM)]
+    return {"pairs": len(d), "mean_abs_diff_pairs": round(obs, 4), "mean_abs_diff_random": round(float(arr.mean()), 4),
+            "p_value": round((1 + sum(x <= obs for x in sims)) / (N_PERM + 1), 4)}
+
+
+def areas(run, k):
+    lab = run.partition(k)
+    groups = defaultdict(list)
+    for i, c in lab.items():
+        if scores.get(i, {}).get("rating") is not None:
+            groups[c].append(scores[i]["rating"])
+    out = []
+    for c, v in groups.items():
+        sd = st.pstdev(v) if len(v) > 1 else 0.0
+        out.append({"node": run.levels[k]["nodes"][c]["id"], "papers": len(v), "mean_rating": round(st.mean(v), 3),
+                    "ci95": round(1.96 * sd / math.sqrt(len(v)), 3), "text": run.levels[k]["nodes"][c]["prompt"]})
+    return sorted(out, key=lambda a: -a["mean_rating"])
+
+
+AREA_LEVELS = [k for k in range(max(1, L - 6), L - 1)]      # e.g. levels 6..10 (82 .. 5 areas)
+AREA_LEVEL = L - 4                                           # e.g. level 8 (20 areas) for the ranking
+s4 = report["step4_review_scores"]
+for run in [main] + ([la] if la_done else []):
+    r = {"by_level": {}, "pairs_level1": pair_test(run), "areas_level": AREA_LEVEL, "areas": areas(run, AREA_LEVEL)}
+    for k in AREA_LEVELS:
+        lab = run.partition(k)
+        r["by_level"][k] = {"areas": len(run.levels[k]["nodes"]), **{f: eta2_test(lab, f) for f in FIELDS}}
+    s4[run.name] = r
+
+
+# ============================================================== step 3: baselines
+B = P("results", "experiments", "baselines")
+s3 = report["step3_baselines"]
+have_parts = os.path.exists(os.path.join(B, "partitions.json")) and os.path.exists(os.path.join(B, "paper_embeddings.npy"))
+s3["status"] = "finished" if os.path.exists(os.path.join(B, ".done")) else ("running" if have_parts else "not started")
+if have_parts:
+    from sklearn.metrics import silhouette_score
+    parts = json.load(open(os.path.join(B, "partitions.json")))
+    X = np.load(os.path.join(B, "paper_embeddings.npy"))
+    pid = parts["paper_ids"]; pos = {p: i for i, p in enumerate(pid)}
+    rat = [scores[p]["rating"] for p in pid]
+
+    def quality(labels):
+        labels = np.asarray(labels)
+        cen = {c: X[labels == c].mean(axis=0) for c in np.unique(labels)}
+        coh = float(np.mean([X[i] @ (cen[l] / np.linalg.norm(cen[l])) for i, l in enumerate(labels)]))
+        sizes = np.bincount(labels); p_ = sizes / sizes.sum()
+        return {"silhouette": round(float(silhouette_score(X, labels, metric="cosine")), 4), "cohesion": round(coh, 4),
+                "eta2_rating": round(eta2(labels, rat), 4),
+                "size_balance": round(float(-(p_ * np.log(p_)).sum() / math.log(len(sizes))), 4),
+                "largest_cluster_share": round(float(sizes.max() / sizes.sum()), 4)}
+
+    def llm_metrics(eval_levels, k):
+        ns = eval_levels[k]["nodes"]
+        return {"faithfulness": mean_or_none(n.get("faithfulness1") for n in ns),
+                "informativeness": mean_or_none(n.get("informativeness1") for n in ns),
+                "spec_faithfulness": mean_or_none(n.get("specificity_faithfulness") for n in ns),
+                "spec_informativeness": mean_or_none(n.get("specificity_informativeness") for n in ns)}
+
+    rows = []
+    for K, lvl in sorted(parts["tree_levels"].items(), key=lambda x: int(x[0])):
+        lvl = int(lvl)
+        cands = [("tree (main)", main)] + ([("tree (level-aware)", la)] if la_done else [])
+        for name, run in cands:
+            lab = run.partition(lvl)
+            row = {"K": int(K), "method": name, **quality([lab[p] for p in pid])}
+            if run.eval:
+                row.update(llm_metrics(run.eval, lvl))
+            rows.append(row)
+        for m in ("kmeans", "ward"):
+            row = {"K": int(K), "method": {"kmeans": "k-means", "ward": "Ward"}[m], **quality(parts[m][K])}
+            for rep in ("llm", "keywords"):
+                f = os.path.join(B, "eval_outputs", f"{m}_K{K}_{rep}_eval.json")
+                if os.path.exists(f):
+                    e = json.load(open(f))["levels"]
+                    if all(n.get("_eval_done") for n in e[1]["nodes"]):
+                        rows.append({**row, "method": row["method"] + (" + LLM summary" if rep == "llm" else " + keywords"),
+                                     **llm_metrics(e, 1)})
+            rows.append(row)
+    s3["rows"] = rows
+
+json.dump(report, open(P("results", "experiments", "report.json"), "w"), indent=1, ensure_ascii=False)
+
+# ============================================================== figures
+BLUE, ORANGE, RED, GREEN, PURPLE = "#2a78d6", "#eb6834", "#e34948", "#008300", "#6250d6"
+INK, INK2, GRID, BG = "#1a1a1a", "#5a5955", "#e8e7e2", "#ffffff"
+plt.rcParams.update({"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "svg.fonttype": "path",
+                     "font.size": 15, "axes.titlesize": 17, "axes.labelsize": 15, "legend.fontsize": 12.5,
+                     "xtick.labelsize": 13, "ytick.labelsize": 13, "axes.edgecolor": INK, "axes.linewidth": 1.6,
+                     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
+                     "axes.axisbelow": True, "legend.frameon": False, "patch.edgecolor": INK, "patch.linewidth": 1.3,
+                     "figure.facecolor": BG, "savefig.facecolor": BG})
+figs = []
+
+
+def save(fig, name, title, sub):
+    fig.suptitle(title, x=0.015, y=0.975, ha="left", va="top", fontweight="bold", fontsize=24)
+    fig.text(0.015, 0.915, sub, ha="left", va="top", fontsize=15, color=INK2, style="italic")
+    fig.tight_layout(rect=(0.005, 0.005, 0.995, 0.9))
+    fig.savefig(os.path.join(FIG, name + ".svg")); fig.savefig(os.path.join(FIG, "png", name + ".png"), dpi=240)
+    plt.close(fig); figs.append(name); print("figure:", name)
+
+
+def panel(ax, letter, text):
+    ax.set_title(f"({letter})  {text}", loc="left", fontsize=17, fontweight="bold", pad=10)
+
+
+def line(ax, rows, key, color, label, marker="o", ls="-"):
+    pts = [(r["level"], r[key]) for r in rows if r.get(key) is not None]
+    if pts:
+        ax.plot(*zip(*pts), color=color, lw=2.8, ls=ls, marker=marker, ms=9, mec=INK, mew=1.3, label=label, zorder=3)
+
+
+# E1 - level-aware vs main
+mr = s1["main"]["levels"]; lr = s1.get("level_aware", {}).get("levels")
+fig, axs = plt.subplots(2, 2, figsize=(16, 9))
+for ax, (key, lab, letter, ylim) in zip(axs.flat, [("words", "words per summary", "a", None), ("entail_2", "entail$_2$", "b", 1.3),
+                                                   ("faithfulness", "faithfulness", "c", 1.3), ("spec_faithfulness", "specificity: faithfulness (lower = more specific)", "d", 1.3)]):
+    line(ax, mr, key, BLUE, "main tree (same prompt at every level)")
+    if lr:
+        line(ax, lr, key, ORANGE, "level-aware prompt", marker="s", ls="--")
+    ax.set_xticks(range(1, L + 1)); ax.set_xlabel(f"tree level ({L} = root)")
+    if ylim:
+        ax.set_ylim(0, ylim); ax.set_yticks([0, .2, .4, .6, .8, 1])
+    else:
+        ax.set_ylim(0, max([r[key] for r in mr] + [r[key] for r in (lr or [])]) * 1.45)
+    panel(ax, letter, lab); ax.legend(loc="upper center", ncol=2, fontsize=11.5)
+save(fig, "step1_level_aware", "Step 1.  Level-aware prompt vs. the same prompt at every level",
+     "Levels 0-2 are shared; from level 3 on the level-aware prompt asks for broader text at higher levels"
+     if lr else "Level-aware run still in progress - only the main tree is shown")
+
+# E2 - review scores vs areas
+r4 = s4["main"]
+fig, axs = plt.subplots(1, 2, figsize=(16, 9), gridspec_kw={"width_ratios": [1, 1.25]})
+ax = axs[0]
+ks = sorted(r4["by_level"], key=int)
+x = np.arange(len(ks)); w = 0.38
+ax.bar(x - w / 2, [r4["by_level"][k]["rating"]["eta2"] for k in ks], w, color=BLUE, label="tree areas")
+ax.bar(x + w / 2, [r4["by_level"][k]["rating"]["random_mean"] for k in ks], w, color="#c9c8c3", label="random areas (same sizes)")
+for i, k in enumerate(ks):
+    pv = r4["by_level"][k]["rating"]["p_value"]
+    ax.annotate(f"p={pv:.3f}" if pv >= 0.001 else "p<0.001", (i - w / 2, r4["by_level"][k]["rating"]["eta2"]), xytext=(0, 4),
+                textcoords="offset points", ha="center", fontsize=11, fontweight="bold")
+ax.set_xticks(x, [f"L{k}\n{r4['by_level'][k]['areas']} areas" for k in ks]); ax.set_ylabel("share of rating variance explained (η²)")
+ax.set_ylim(0, max(r4["by_level"][k]["rating"]["eta2"] for k in ks) * 1.35 + 1e-3); ax.grid(axis="x", visible=False)
+ax.legend(loc="upper left"); panel(ax, "a", "Do tree areas differ in review score?")
+ax = axs[1]
+ar = r4["areas"]; sel = ar[:5] + ar[-5:]
+y = np.arange(len(sel))[::-1]
+ax.barh(y, [a["mean_rating"] for a in sel], xerr=[a["ci95"] for a in sel], color=[BLUE] * 5 + [ORANGE] * 5, height=0.66,
+        error_kw={"ecolor": INK, "lw": 1.4, "capsize": 4})
+allm = st.mean(v["rating"] for v in scores.values() if v["rating"] is not None)
+ax.axvline(allm, color=RED, lw=1.6, ls=":")
+lo = min(a["mean_rating"] - a["ci95"] for a in sel); hi = max(a["mean_rating"] + a["ci95"] for a in sel)
+ax.set_xlim(lo - 0.3, hi + 0.15)
+ax.set_yticks(y, [(" ".join(a["text"].split()[:7]) + " …")[:52] + f"  (n={a['papers']})" for a in sel], fontsize=10.5)
+ax.set_xlabel("mean reviewer rating (± 95 % CI)"); ax.grid(axis="y", visible=False)
+panel(ax, "b", f"Top and bottom areas (level {AREA_LEVEL})")
+save(fig, "step4_review_scores", "Step 4.  Research areas of the tree vs. NeurIPS review scores",
+     f"η² = share of the rating variance explained by the areas; p from {N_PERM} random relabellings; red line = mean of all papers")
+
+# E3 - baselines
+if s3.get("rows"):
+    rows = s3["rows"]
+    meths = [m for m in ["tree (main)", "tree (level-aware)", "k-means", "Ward"] if any(r["method"] == m for r in rows)]
+    cols = {"tree (main)": BLUE, "tree (level-aware)": ORANGE, "k-means": PURPLE, "Ward": GREEN}
+    Ks = sorted({r["K"] for r in rows})
+    fig, axs = plt.subplots(1, 2, figsize=(16, 9))
+    ax = axs[0]
+    for m in meths:
+        pts = [(K, next(r["silhouette"] for r in rows if r["K"] == K and r["method"] == m)) for K in Ks]
+        ax.plot(*zip(*pts), color=cols[m], lw=2.8, marker="o", ms=9, mec=INK, label=m)
+    ax.set_xscale("log"); ax.set_xticks(Ks, [str(k) for k in Ks]); ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); ax.set_xticks([], minor=True); ax.set_xlabel("number of clusters K (= nodes of a tree level)")
+    ax.set_ylabel("silhouette (cosine, higher = tighter clusters)"); ax.legend(loc="best"); panel(ax, "a", "Cluster quality in embedding space")
+    ax = axs[1]
+    base_k = {r["K"] for r in rows if r["method"].endswith(("LLM summary", "keywords")) and r.get("faithfulness") is not None}
+    llm = [r for r in rows if r.get("faithfulness") is not None and r["K"] in base_k]
+    if llm:
+        names = []
+        for r in llm:
+            nm = f"{r['method']}  K={r['K']}"
+            if nm not in names:
+                names.append(nm)
+        y = np.arange(len(names))[::-1]; h = 0.26
+        for j, (key, c, lab) in enumerate([("faithfulness", BLUE, "faithfulness"), ("informativeness", ORANGE, "informativeness"),
+                                           ("spec_faithfulness", "#c9c8c3", "specificity: faithfulness (lower = better)")]):
+            vals = [next(r[key] for r in llm if f"{r['method']}  K={r['K']}" == nm) for nm in names]
+            ax.barh(y + (1 - j) * h, vals, h, color=c, label=lab)
+        ax.set_yticks(y, names, fontsize=10.5); ax.set_xlim(0, 1); ax.set_xlabel("mean score (Qwen2.5-3B judge)")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=11); ax.grid(axis="y", visible=False)
+    else:
+        ax.axis("off"); ax.text(0.5, 0.5, "LLM evaluation of the baselines is still running", ha="center", fontsize=16, color=INK2)
+    panel(ax, "b", "Same LLM metrics as the tree")
+    save(fig, "step3_baselines", "Step 3.  The tree vs. flat clustering baselines",
+         "k-means and Ward use the same paper embeddings; K matches the node count of a tree level")
+
+# ============================================================== EXPERIMENTS.md
+f2 = lambda v: "–" if v is None else f"{v:.2f}"
+md = ["# Follow-up experiments", "",
+      "Order agreed with the supervisor: **1 → 4 → 3** (the costly \"include original papers\" idea was dropped).",
+      "Everything below is generated by `scripts/experiments_report.py` from the result files.", "",
+      "| Step | Question | Status |", "|---|---|---|",
+      f"| 1 | Does a level-aware prompt keep the top of the tree general and balanced? | {s1['status']} |",
+      "| 4 | Do the research areas of the tree differ in NeurIPS review scores? | finished (main tree) |",
+      f"| 3 | Is the tree better than flat clustering (k-means, Ward, BERTopic-style keywords)? | {s3['status']} |", ""]
+
+md += ["## Step 1 - Level-aware prompt", "",
+       "**What changes:** the NeurIPS common-abstract prompt is kept, and from level 2 on it gets extra rules that depend on "
+       "the level: each input already summarizes about 2^level papers; levels 2-4 ask for the shared sub-field, levels 5-7 "
+       "for the broad research area, levels 8+ for one general theme of at most 25 words, and every level asks to give both "
+       "children equal weight. Levels 0-2 are copied from the main tree, so both trees start from the same papers and pairs.", ""]
+if lr:
+    md += ["![Step 1](experiments/step1_level_aware.svg)", "",
+           "| Level | Words (main / level-aware) | entail₂ | Faithfulness | Informativeness | Spec. faithfulness | Balance gap* |",
+           "|---:|---|---|---|---|---|---|"]
+    bm, bl = s1["main"]["balance"], s1["level_aware"]["balance"]
+    for a, b in zip(mr, lr):
+        k = a["level"]
+        md.append(f"| {k} | {a['words']:.0f} / {b['words']:.0f} | {f2(a['entail_2'])} / {f2(b['entail_2'])} | "
+                  f"{f2(a['faithfulness'])} / {f2(b['faithfulness'])} | {f2(a['informativeness'])} / {f2(b['informativeness'])} | "
+                  f"{f2(a['spec_faithfulness'])} / {f2(b['spec_faithfulness'])} | {f2(bm.get(k))} / {f2(bl.get(k))} |")
+    md += ["", "\\* Balance gap = mean |cos(parent, child A) − cos(parent, child B)| over the parents of that level "
+           "(0 = the parent is equally close to both children).", "",
+           "**Root - main tree:**", f"> {s1['main']['root']}", "", "**Root - level-aware:**", f"> {s1['level_aware']['root']}", ""]
+    if not s1["level_aware"]["eval_finished"]:
+        md += ["*The post-hoc evaluation of the level-aware tree is still running; its columns fill in when it finishes.*", ""]
+else:
+    prog = s1.get("level_aware_progress")
+    md += [f"*Running on the cluster - progress: {prog}.*" if prog else "*Not started yet.*", ""]
+
+r4 = s4["main"]
+md += ["## Step 4 - Research areas vs. NeurIPS review scores", "",
+       "**Method:** every paper keeps its mean reviewer score; the papers under each node of a level form one research area. "
+       f"η² is the share of the score variance that the areas explain; the p-value compares it with {N_PERM} random "
+       "relabellings of the papers into areas of the same sizes.", "",
+       "![Step 4](experiments/step4_review_scores.svg)", "",
+       "| Level | Areas | η² rating (random) | p | η² quality | η² clarity | η² significance | η² originality |",
+       "|---:|---:|---|---|---|---|---|---|"]
+for k in sorted(r4["by_level"], key=int):
+    b = r4["by_level"][k]
+    md.append(f"| {k} | {b['areas']} | {b['rating']['eta2']:.3f} ({b['rating']['random_mean']:.3f}) | {b['rating']['p_value']:.3f} | "
+              + " | ".join(f"{b[f]['eta2']:.3f}" for f in FIELDS[1:]) + " |")
+pt = r4["pairs_level1"]
+md += ["", f"**Level-1 pairs:** the two papers merged first differ by **{pt['mean_abs_diff_pairs']:.2f}** rating points on average, "
+       f"random pairs by **{pt['mean_abs_diff_random']:.2f}** (p = {pt['p_value']:.3f}, {pt['pairs']:,} pairs).", "",
+       f"**Highest and lowest rated areas at level {AREA_LEVEL}** (mean rating ± 95 % CI):", "",
+       "| Rank | Papers | Mean rating | Area summary |", "|---:|---:|---|---|"]
+for i, a in enumerate(r4["areas"]):
+    if i < 5 or i >= len(r4["areas"]) - 5:
+        md.append(f"| {i + 1} | {a['papers']} | {a['mean_rating']:.2f} ± {a['ci95']:.2f} | {' '.join(a['text'].split())[:220]} |")
+md.append("")
+if "level_aware" in s4:
+    md += [f"Level-aware tree: η² rating at the same levels = " +
+           ", ".join(f"L{k}: {s4['level_aware']['by_level'][k]['rating']['eta2']:.3f}" for k in sorted(s4['level_aware']['by_level'], key=int)), ""]
+
+md += ["## Step 3 - Flat clustering baselines", "",
+       "**Method:** k-means and Ward clustering on the same all-mpnet-base-v2 paper embeddings, with K equal to the node count "
+       "of a tree level. Each cluster is described either by a Qwen2.5-7B common abstract of its 8 most central papers or by "
+       "BERTopic-style c-TF-IDF keywords, and is judged by the **same** Qwen2.5-3B post-hoc evaluation as the tree "
+       "(2 sampled papers per cluster + the closest outside paper).", ""]
+if s3.get("rows"):
+    md += ["![Step 3](experiments/step3_baselines.svg)", "",
+           "| K | Method | Silhouette | Cohesion | η² rating | Size balance | Largest cluster | Faithful. | Informat. | Spec. faithful. | Spec. informat. |",
+           "|---:|---|---|---|---|---|---|---|---|---|---|"]
+    for r in s3["rows"]:
+        md.append(f"| {r['K']} | {r['method']} | {r['silhouette']:.3f} | {r['cohesion']:.3f} | {r['eta2_rating']:.3f} | "
+                  f"{r['size_balance']:.2f} | {100 * r['largest_cluster_share']:.0f} % | {f2(r.get('faithfulness'))} | "
+                  f"{f2(r.get('informativeness'))} | {f2(r.get('spec_faithfulness'))} | {f2(r.get('spec_informativeness'))} |")
+    md += ["", "Silhouette / cohesion: tightness in embedding space (higher = tighter). Size balance: normalized entropy of the "
+           "cluster sizes (1 = all equal). Specificity: lower = the description fits its own cluster, not the nearest outside paper.", ""]
+    if s3["status"] != "finished":
+        md += ["*The LLM part of the baselines is still running; the LLM columns fill in when it finishes.*", ""]
+else:
+    md += ["*Running on the cluster.*", ""]
+md += ["## Reproduce", "", "```bash",
+       "python scripts/seed_experiment.py level_aware --keep 2      # step 1: start from the main tree's levels 0-2",
+       "sbatch -J level_aware -o logs/slurm_level_aware_%j.log -e logs/slurm_level_aware_%j.err \\",
+       "       --export=ALL,EXP=level_aware scripts/run_pipeline.sh",
+       "sbatch scripts/run_baselines.sh                             # step 3",
+       "python scripts/experiments_report.py                        # step 4 + this report",
+       "bash scripts/exp_status.sh                                  # progress of the running experiments", "```", ""]
+open(P("docs", "EXPERIMENTS.md"), "w").write("\n".join(md))
+print("wrote docs/EXPERIMENTS.md")
+
+# README block
+readme = P("README.md")
+if os.path.exists(readme):
+    s = open(readme, encoding="utf-8").read()
+    a, b = s.find("<!-- EXPERIMENTS_START"), s.find("<!-- EXPERIMENTS_END -->")
+    if a != -1 and b != -1:
+        top = min(r4["by_level"], key=lambda k: (r4["by_level"][k]["rating"]["p_value"], -r4["by_level"][k]["rating"]["eta2"]))
+        lines = ["<!-- EXPERIMENTS_START (generated by scripts/experiments_report.py - do not edit by hand) -->",
+                 "| Step | Experiment | Status | Headline |", "|---:|---|---|---|",
+                 f"| 1 | Level-aware prompt | {s1['status']} | " +
+                 (f"root: {len(s1['level_aware']['root'].split())} words (main tree: {len(s1['main']['root'].split())})" if lr else "–") + " |",
+                 f"| 4 | Areas vs. review scores | finished | strongest signal at level {top}: η² rating {r4['by_level'][top]['rating']['eta2']:.3f} "
+                 f"(random {r4['by_level'][top]['rating']['random_mean']:.3f}, p = {r4['by_level'][top]['rating']['p_value']:.3f}) |",
+                 f"| 3 | k-means / Ward / keyword baselines | {s3['status']} | see the full report |", "",
+                 "Full write-up with figures and tables: **[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)**",
+                 "<!-- EXPERIMENTS_END -->"]
+        s = s[:a] + "\n".join(lines) + s[b + len("<!-- EXPERIMENTS_END -->"):]
+        open(readme, "w", encoding="utf-8").write(s)
+        print("README.md: experiments block updated")

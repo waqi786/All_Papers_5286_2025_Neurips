@@ -220,7 +220,7 @@ def get_nearest_neighbors_blossom(
     print(f"Active row numbers: {active_idxs}")
     # print(f"Corpus sentences: {corpus_sentences}\n")
     
-    embedding_cache_path = f'outputs/{model_name.replace("/", "_")}_embeddings.pkl'
+    embedding_cache_path = f'{os.environ.get("EMBED_CACHE_DIR", "outputs")}/{model_name.replace("/", "_")}_embeddings.pkl'
 
     # corpus_sentences, corpus_embeddings = generate_embeddings(model, corpus_sentences, embedding_cache_path)
 

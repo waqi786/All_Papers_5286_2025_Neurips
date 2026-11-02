@@ -22,3 +22,7 @@ results/.all_base_*
 .idea/
 .DS_Store
 *.swp
+
+# experiment run markers / caches
+results/experiments/*/.*
+results/experiments/baselines/paper_embeddings.npy

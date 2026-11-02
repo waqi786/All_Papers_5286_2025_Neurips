@@ -21,6 +21,11 @@
 # The tree is saved after every stage, every 15 min, and when SLURM warns 15 min before the
 # time limit (USR1). The job then resubmits itself and continues exactly where it stopped.
 # Progress bars (tqdm) are in logs/slurm_all_base_<jobid>.err;  health check: bash scripts/status.sh
+#
+# Experiment mode (same pipeline, separate output folder):
+#     EXP=level_aware sbatch -J level_aware -o logs/slurm_level_aware_%j.log -e logs/slurm_level_aware_%j.err \
+#         --export=ALL,EXP=level_aware scripts/run_pipeline.sh
+#   -> results/experiments/level_aware/  (tree, evaluation, viewer); the summary prompt mode = $EXP
 
 WORK="${SLURM_SUBMIT_DIR:-$PWD}"
 cd "$WORK" || exit 1
@@ -31,6 +36,20 @@ TREE=results/UF_random_prompts_all_base_blossom.json
 TREE_DONE=results/.all_base_tree_done
 EVAL_DONE=results/.all_base_eval_done
 COUNTER=results/.all_base_resubmits
+EXP=${EXP:-}
+SB_EXTRA=()
+if [ -n "$EXP" ]; then
+    EXPDIR=results/experiments/$EXP
+    TREE=$EXPDIR/UF_random_prompts_all_base_blossom.json
+    TREE_DONE=$EXPDIR/.tree_done; EVAL_DONE=$EXPDIR/.eval_done; COUNTER=$EXPDIR/.resubmits
+    mkdir -p "$EXPDIR"
+    export TREE_OUT="$TREE" EMBED_CACHE_DIR="outputs/$EXP" SUMMARY_PROMPT="$EXP"
+    SB_EXTRA=(-J "$EXP" -o "logs/slurm_${EXP}_%j.log" -e "logs/slurm_${EXP}_%j.err" --export="ALL,EXP=$EXP")
+fi
+# one port pair per job, so two jobs on the same node never collide
+P7=$((8000 + (${SLURM_JOB_ID:-0} % 400) * 2)); P3=$((P7 + 1))
+export GEMMA_BASE_URL="http://localhost:$P7/v1" GEMMA_EVAL_BASE_URL="http://localhost:$P3/v1" VLLM_HEALTH_PORTS="$P7,$P3"
+TAG=${EXP:-all_base}
 
 for m in $MODULES; do module load "$m"; done
 [ -x "$PY" ] || { echo "[ERROR] no Python environment at $PYENV - run: bash scripts/setup_env.sh"; exit 1; }
@@ -47,7 +66,7 @@ resubmit() {   # $1 = reason
         echo "[RESUBMIT] limit of $MAX_RESUBMITS reached ($1) - NOT resubmitting, check the logs"; exit 1
     fi
     echo "$n" > "$COUNTER"
-    echo "[RESUBMIT] #$n/$MAX_RESUBMITS ($1): $(sbatch --chdir="$WORK" "$SELF")"
+    echo "[RESUBMIT] #$n/$MAX_RESUBMITS ($1): $(sbatch --chdir="$WORK" "${SB_EXTRA[@]}" "$SELF")"
     exit 0
 }
 run_py() {     # python runs in the background so the USR1 trap can fire while it works
@@ -75,10 +94,10 @@ if [ -f "$TREE_DONE" ] && [ -f "$EVAL_DONE" ]; then echo "Tree and evaluation al
 echo "=== $(date "+%F %T") job $SLURM_JOB_ID | resubmits so far: $(cat "$COUNTER" 2>/dev/null || echo 0) ==="
 nvidia-smi -L
 
-echo "=== vLLM $SUMMARY_MODEL (summaries, port 8000) ==="
-start_vllm "$SUMMARY_MODEL" 8000 "$GPU_MEM_SUMMARY" vllm_7b_all_base.log; PID_7B=$(cat logs/.pid_8000)
-echo "=== vLLM $EVAL_MODEL (evaluation, port 8001) ==="
-start_vllm "$EVAL_MODEL" 8001 "$GPU_MEM_EVAL" vllm_3b_all_base.log; PID_3B=$(cat logs/.pid_8001)
+echo "=== $TAG: vLLM $SUMMARY_MODEL (summaries, port $P7) ==="
+start_vllm "$SUMMARY_MODEL" $P7 "$GPU_MEM_SUMMARY" "vllm_7b_$TAG.log"; PID_7B=$(cat logs/.pid_$P7)
+echo "=== $TAG: vLLM $EVAL_MODEL (evaluation, port $P3) ==="
+start_vllm "$EVAL_MODEL" $P3 "$GPU_MEM_EVAL" "vllm_3b_$TAG.log"; PID_3B=$(cat logs/.pid_$P3)
 
 if [ ! -f "$TREE_DONE" ]; then
     echo "=== $(date "+%F %T") TREE (resumable) ==="
@@ -93,6 +112,12 @@ echo "[EVAL] exit code $rc after $((SECONDS - T0)) s"
 [ $rc -eq 0 ] || after_py "evaluation" $rc $((SECONDS - T0))
 touch "$EVAL_DONE"; rm -f "$COUNTER"
 
-echo "=== $(date "+%F %T") VIEWER ==="
-python visualisation/build_viewer.py && python scripts/make_figures.py && python scripts/make_diagrams.py
-echo "=== $(date "+%F %T") ALL BASE DONE ==="
+echo "=== $(date "+%F %T") VIEWER + FIGURES ==="
+if [ -n "$EXP" ]; then
+    python visualisation/build_viewer.py --tree "$TREE" --eval "$EXPDIR/eval_outputs/$(basename "$TREE" .json)_eval.json" \
+        --out "$EXPDIR/viewer_$EXP.html"
+    python scripts/experiments_report.py
+else
+    python visualisation/build_viewer.py && python scripts/make_figures.py && python scripts/make_diagrams.py
+fi
+echo "=== $(date "+%F %T") ALL DONE ($TAG) ==="

@@ -13,6 +13,7 @@ faiss-cpu==1.13.0
 networkx==3.2.1
 numpy==2.0.2
 pandas==2.3.3
+scikit-learn==1.6.1        # k-means / Ward baselines, silhouette
 
 # progress bars, figures
 tqdm==4.70.0

@@ -63,7 +63,7 @@
     
 #     model = load_model(model_name)
 
-#     embedding_cache_path = f'outputs/{model_name.replace("/", "_")}_embeddings.pkl'    
+#     embedding_cache_path = f'{os.environ.get("EMBED_CACHE_DIR", "outputs")}/{model_name.replace("/", "_")}_embeddings.pkl'    
 #     if not os.path.exists(embedding_cache_path):
 #         corpus_sentences, corpus_embeddings = generate_embeddings(model, corpus_sentences, embedding_cache_path)
 #     else:
@@ -193,7 +193,7 @@ def find_third(tree:Tree, level_idx:int, model_name='all-mpnet-base-v2'):
     print(f"\nTotal active rows: {len(active_idxs)}")
     print(f"Active row numbers: {active_idxs}")
     
-    embedding_cache_path = f'outputs/{model_name.replace("/", "_")}_embeddings.pkl'
+    embedding_cache_path = f'{os.environ.get("EMBED_CACHE_DIR", "outputs")}/{model_name.replace("/", "_")}_embeddings.pkl'
 
     sentences, embeddings = generate_embeddings(model, corpus_sentences, embedding_cache_path)
     

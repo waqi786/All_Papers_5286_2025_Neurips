@@ -11,6 +11,7 @@ Models (both served locally with vLLM, see .env.example and scripts/run_pipeline
 
 Input : results/UF_random_prompts_all_base.json      (level 0 = the 5,286 papers)
 Output: results/UF_random_prompts_all_base_blossom.json (the full tree, saved continuously)
+        (or $TREE_OUT; experiments set it, together with SUMMARY_PROMPT and EMBED_CACHE_DIR)
 The post-hoc evaluation is a separate step: src/evaluation/evaluate.py
 """
 from pathlib import Path
@@ -173,11 +174,13 @@ def build_hierarchy_tree(json_file: Path = DATA_FILE) -> None:
     Models: summaries + blossom main ideas = gemma (Qwen2.5-7B), evaluation = gemma_eval (Qwen2.5-3B).
     """
     import signal as _signal
-    out_file = _with_suffix(json_file, "_blossom")
+    out_file = Path(os.environ["TREE_OUT"]) if os.environ.get("TREE_OUT") else _with_suffix(json_file, "_blossom")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
     src = out_file if out_file.exists() else json_file
     tree = Tree.load(src)
     prog = dict((tree.config or {}).get("progress") or {})
     tree.config = _tree_config("blossom")
+    tree.config["summary_prompt"] = os.environ.get("SUMMARY_PROMPT", "neurips")   # "neurips" or "level_aware"
     if not prog:
         prog = {"done_levels": 0, "level": 0, "stage": "start", "iter": 0, "post": False}
     tree.config["progress"] = prog

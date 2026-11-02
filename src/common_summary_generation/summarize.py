@@ -76,6 +76,34 @@ def _call_with_timeout(fn, seconds=_AUTO_NODE_TIMEOUT_S):
         ex.shutdown(wait=False)
 
 
+
+# ---------------------------------------------------------------- level-aware prompt (experiment)
+import os as _os_lvl
+_PROMPT_MODE = _os_lvl.environ.get("SUMMARY_PROMPT", "neurips")      # "neurips" (default) or "level_aware"
+
+
+def _level_guidance(level_idx: int) -> str:
+    """Extra rules for the level-aware experiment. The two inputs are nodes of `level_idx`, so each
+    already stands for about 2**level_idx papers. Levels 0-1 get no extra rules (same as the default)."""
+    if level_idx < 2:
+        return ""
+    n = 2 ** level_idx
+    if level_idx <= 4:
+        scope = "the shared research problem or family of methods (a sub-field), in one or two sentences"
+        detail = "Drop specific model names, datasets, numbers and results."
+    elif level_idx <= 7:
+        scope = "the broad research area that both groups belong to, in one or two sentences"
+        detail = "Do not name specific techniques, models or datasets unless BOTH A and B are centrally about them."
+    else:
+        scope = "the most general research theme that both groups share, in ONE sentence of at most 25 words"
+        detail = "Do not list techniques or methods as examples; describe the theme itself."
+    return (f"Level guidance (this summary is a node at level {level_idx + 1} of a bottom-up topic tree):\n"
+            f"- Abstract A and Abstract B each already summarize a group of about {n} papers.\n"
+            f"- Abstract C must describe {scope}.\n"
+            f"- {detail}\n"
+            f"- Give A and B equal weight: Abstract C must fit both groups, not mainly one of them.\n\n")
+
+
 def generate_summary(tree: Tree, level_idx: int, threshold=0, model_name="gemma", api_keys: dict = None):
     """Write the common summary of every matched pair at `level_idx`."""
     if model_name not in ("gemma", "gemma_eval"):
@@ -141,6 +169,8 @@ Abstract B: {story2}
         """
 
         system_prompt = "You are a scientific editor who writes concise, faithful summaries that generalize two scientific abstracts A and B. Every claim must be supported by both abstracts."
+        if _PROMPT_MODE == "level_aware":
+            prompt14 = prompt14.replace("Now carry out this task", _level_guidance(level_idx) + "Now carry out this task", 1)
 
         try:
             response = _call_with_timeout(lambda: client.chat.completions.create(
