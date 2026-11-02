@@ -1,0 +1,4 @@
+# large data and result files are stored with Git LFS
+data/*.csv filter=lfs diff=lfs merge=lfs -text
+results/**/*.json filter=lfs diff=lfs merge=lfs -text
+visualisation/viewer_5286.html filter=lfs diff=lfs merge=lfs -text

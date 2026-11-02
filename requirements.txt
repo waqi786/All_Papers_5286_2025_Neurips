@@ -1,0 +1,19 @@
+# Python 3.10-3.12 (tested with Python 3.11 on Purdue Anvil, CUDA GPU nodes)
+# Install:  bash scripts/setup_env.sh    (or: pip install -r requirements.txt)
+
+# LLM serving (local, free): Qwen2.5-7B and Qwen2.5-3B behind OpenAI-compatible vLLM servers
+vllm==0.11.0
+torch==2.8.0
+transformers==4.57.6
+openai==2.48.0              # client library only - it talks to the LOCAL vLLM servers, no paid API
+
+# embeddings, retrieval and matching
+sentence-transformers==5.1.2
+faiss-cpu==1.13.0
+networkx==3.2.1
+numpy==2.0.2
+pandas==2.3.3
+
+# progress bars, figures
+tqdm==4.70.0
+matplotlib==3.9.4

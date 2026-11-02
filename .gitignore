@@ -1,0 +1,24 @@
+# secrets / local settings
+.env
+src/.env
+scripts/config.local.sh
+
+# environments and model caches
+.venv/
+.cache_hf/
+__pycache__/
+*.pyc
+
+# run-time files (recreated by the pipeline)
+outputs/
+logs/*
+!logs/.gitkeep
+results/.all_base_*
+*.tmp
+*.bak
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
