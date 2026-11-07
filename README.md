@@ -1044,6 +1044,7 @@ Next steps agreed with the supervisor, run in the order **1 → 4 → 3** with t
 | 1 | Level-aware prompt | finished | root: 13 words (main tree: 28) |
 | 4 | Areas vs. review scores | finished | strongest signal at level 6: η² rating 0.031 (random 0.015, p = 0.001) |
 | 3 | k-means / Ward / keyword baselines | finished | see the full report |
+| 5 | Clusters vs. NeurIPS primary areas + keywords | finished | dendrogram purity: tree 0.296, Ward 0.350, random 0.247 |
 
 Full write-up with figures and tables: **[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)**
 <!-- EXPERIMENTS_END -->

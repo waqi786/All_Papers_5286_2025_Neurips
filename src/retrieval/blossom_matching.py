@@ -175,6 +175,34 @@ def load_embeddings(embedding_cache_path):
     return cache_data['sentences'], cache_data['embeddings']
 
 
+
+# ---------------------------------------------------------------- MATCH_ON=centroid (experiment)
+_PAPER_EMB = {}
+
+
+def _centroid_embeddings(tree, level, active_idxs):
+    """mean (normalized) paper embedding of every active node, in the order of active_idxs"""
+    if not _PAPER_EMB:
+        import json as _js
+        base = os.path.join(os.environ.get("PAPER_EMB_DIR", "results/experiments/baselines"))
+        ids = _js.load(open(os.path.join(base, "partitions.json")))["paper_ids"]
+        E = np.load(os.path.join(base, "paper_embeddings.npy"))
+        _PAPER_EMB.update({pid: E[i] for i, pid in enumerate(ids)})
+    by_id = {n.id: n for lv in tree.levels for n in lv.nodes}
+    out = []
+    for idx in active_idxs:
+        stack, vecs = [level.nodes[idx].id], []
+        while stack:
+            u = stack.pop()
+            if u in _PAPER_EMB and not (by_id.get(u) and by_id[u].children):
+                vecs.append(_PAPER_EMB[u])
+            else:
+                stack.extend(by_id[u].children or [])
+        v = np.mean(vecs, axis=0)
+        out.append(v / max(np.linalg.norm(v), 1e-12))
+    return np.vstack(out)
+
+
 def get_nearest_neighbors_blossom(
     tree: Tree,
     level_idx: int,
@@ -227,6 +255,9 @@ def get_nearest_neighbors_blossom(
     print(f'[PHASE] Loading embeddings from {embedding_cache_path}', flush=True)
     corpus_sentences, corpus_embeddings = load_embeddings(embedding_cache_path)
     print(f'[PHASE] Loaded {len(corpus_sentences)} sentences', flush=True)
+    if os.environ.get("MATCH_ON") == "centroid" and not level_is_zero:
+        corpus_embeddings = _centroid_embeddings(tree, level, active_idxs)
+        print(f"[PHASE] MATCH_ON=centroid: {len(active_idxs)} nodes matched by the mean embedding of their papers", flush=True)
     
     num_sentences = len(corpus_sentences)
     print(f'[PHASE] Computing similarity matrix {num_sentences}x{num_sentences}', flush=True)

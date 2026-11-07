@@ -85,6 +85,9 @@ def mean_or_none(xs):
     return round(st.mean(xs), 4) if xs else None
 
 
+ID2PID = {}          # tree paper id -> OpenReview paper id
+
+
 def paper_scores():
     """paper id -> {field: mean over reviewers}; ids follow scripts/make_input.py exactly."""
     import pandas as pd
@@ -95,6 +98,7 @@ def paper_scores():
     out = {}
     for new_id, i in enumerate(order):
         row, sc = df.iloc[i], {}
+        ID2PID[new_id] = str(row["paper_id"]).strip()
         for f in FIELDS:
             v = [float(row[f"{f}_{j}"]) for j in range(1, 6) if f"{f}_{j}" in df.columns and not pd.isna(row[f"{f}_{j}"])]
             sc[f] = st.mean(v) if v else None
@@ -106,9 +110,12 @@ main = TreeRun("main", P("results", "UF_random_prompts_all_base_blossom.json"))
 la_path = P("results", "experiments", "level_aware", "UF_random_prompts_all_base_blossom.json")
 la = TreeRun("level_aware", la_path) if os.path.exists(la_path) else None
 la_done = bool(la and la.finished and la.L >= 3)
+ca_path = P("results", "experiments", "centroid_la", "UF_random_prompts_all_base_blossom.json")
+ca = TreeRun("centroid_la", ca_path) if os.path.exists(ca_path) else None
+ca_done = bool(ca and ca.finished and ca.L >= 3)
 scores = paper_scores()
 L = main.L
-report = {"step1_level_aware": {}, "step4_review_scores": {}, "step3_baselines": {}}
+report = {"step1_level_aware": {}, "step4_review_scores": {}, "step3_baselines": {}, "step5_metadata": {}}
 
 _embedder = []
 def embed(texts):
@@ -227,7 +234,7 @@ def areas(run, k):
 AREA_LEVELS = [k for k in range(max(1, L - 6), L - 1)]      # e.g. levels 6..10 (82 .. 5 areas)
 AREA_LEVEL = L - 4                                           # e.g. level 8 (20 areas) for the ranking
 s4 = report["step4_review_scores"]
-for run in [main] + ([la] if la_done else []):
+for run in [main] + ([la] if la_done else []) + ([ca] if ca_done else []):
     r = {"by_level": {}, "pairs_level1": pair_test(run), "areas_level": AREA_LEVEL, "areas": areas(run, AREA_LEVEL)}
     for k in AREA_LEVELS:
         lab = run.partition(k)
@@ -267,7 +274,7 @@ if have_parts:
     rows = []
     for K, lvl in sorted(parts["tree_levels"].items(), key=lambda x: int(x[0])):
         lvl = int(lvl)
-        cands = [("tree (main)", main)] + ([("tree (level-aware)", la)] if la_done else [])
+        cands = [("tree (main)", main)] + ([("tree (level-aware)", la)] if la_done else []) + ([("tree (centroid+level-aware)", ca)] if ca_done else [])
         for name, run in cands:
             lab = run.partition(lvl)
             row = {"K": int(K), "method": name, **quality([lab[p] for p in pid])}
@@ -285,6 +292,140 @@ if have_parts:
                                      **llm_metrics(e, 1)})
             rows.append(row)
     s3["rows"] = rows
+
+
+# ============================================================== step 5: NeurIPS primary areas + keywords
+META = P("data", "openreview_meta.json")
+s5 = report["step5_metadata"]
+s5["status"] = "not started"
+if os.path.exists(META):
+    from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
+    meta = json.load(open(META))
+    area_of = {i: (meta.get(p) or {}).get("primary_area") for i, p in ID2PID.items()}
+    norm_kw = lambda k: " ".join(k.lower().replace("-", " ").split())
+    kw_of = {i: frozenset(norm_kw(k) for k in (meta.get(p) or {}).get("keywords") or [] if norm_kw(k)) for i, p in ID2PID.items()}
+    # TF-IDF weight of a keyword: every paper lists a keyword at most once (tf = 1), so the weight is its
+    # IDF = log(N / number of papers with that keyword); common keywords count little, rare shared ones a lot
+    from collections import Counter
+    _df = Counter(k for v in kw_of.values() for k in v)
+    _N = sum(1 for v in kw_of.values() if v)
+    IDF = {k: math.log(_N / d) for k, d in _df.items()}
+    lab_ids = sorted(i for i, a in area_of.items() if a)
+    classes = sorted({area_of[i] for i in lab_ids}); cidx = {c: j for j, c in enumerate(classes)}
+    s5.update(status="finished", papers_with_area=len(lab_ids), areas=len(classes),
+              papers_with_keywords=sum(1 for v in kw_of.values() if v),
+              area_sizes={c: sum(1 for i in lab_ids if area_of[i] == c) for c in classes})
+    y_true = [area_of[i] for i in lab_ids]
+
+    def purity(y, lab):
+        tab = defaultdict(lambda: defaultdict(int))
+        for a, l in zip(y, lab):
+            tab[l][a] += 1
+        return sum(max(v.values()) for v in tab.values()) / len(y)
+
+    def kw_overlap(groups, n_pairs=20000, weighted=False):
+        """mean (TF-IDF weighted) Jaccard of the keyword sets of two papers from the same cluster"""
+        rr = random.Random(7)
+        groups = [[i for i in g if kw_of.get(i)] for g in groups]
+        groups = [g for g in groups if len(g) > 1]
+        w = [len(g) * (len(g) - 1) for g in groups]
+        tot = []
+        for g in rr.choices(groups, weights=w, k=n_pairs):
+            a, b = rr.sample(g, 2)
+            A, Bk = kw_of[a], kw_of[b]
+            if weighted:
+                den = sum(IDF[k] for k in A | Bk)
+                tot.append(sum(IDF[k] for k in A & Bk) / den if den else 0.0)
+            else:
+                tot.append(len(A & Bk) / len(A | Bk))
+        return round(float(np.mean(tot)), 4)
+
+    pool = [i for i in ID2PID if kw_of.get(i)]
+    s5["keyword_overlap_random_pairs"] = kw_overlap([pool])
+    s5["keyword_tfidf_random_pairs"] = kw_overlap([pool], weighted=True)
+    s5["top_keywords"] = [[k, d] for k, d in _df.most_common(15)]
+
+    def flat_scores(lab_of):
+        lab = [lab_of[i] for i in lab_ids]
+        groups = defaultdict(list)
+        for i, l in lab_of.items():
+            groups[l].append(i)
+        return {"nmi": round(float(normalized_mutual_info_score(y_true, lab)), 4),
+                "ari": round(float(adjusted_rand_score(y_true, lab)), 4),
+                "purity": round(purity(y_true, lab), 4), "keyword_overlap": kw_overlap(list(groups.values())),
+                "keyword_tfidf": kw_overlap(list(groups.values()), weighted=True)}
+
+    rows5 = []
+    tl = parts["tree_levels"] if have_parts else {str(len(main.levels[k]["nodes"])): k for k in AREA_LEVELS}
+    for K, lvl in sorted(tl.items(), key=lambda x: int(x[0])):
+        lvl = int(lvl)
+        for name, run in [("tree (main)", main)] + ([("tree (level-aware)", la)] if la_done else []) + ([("tree (centroid+level-aware)", ca)] if ca_done else []):
+            rows5.append({"K": int(K), "method": name, **flat_scores(run.partition(lvl))})
+        if have_parts:
+            for m, nm in (("kmeans", "k-means"), ("ward", "Ward")):
+                rows5.append({"K": int(K), "method": nm, **flat_scores({p: l for p, l in zip(parts["paper_ids"], parts[m][K])})})
+        base = main.partition(lvl); ids_ = list(base); labs = [base[i] for i in ids_]
+        rnd = []
+        for t in range(10):
+            sh = labs[:]; random.Random(t).shuffle(sh); rnd.append(flat_scores(dict(zip(ids_, sh))))
+        rows5.append({"K": int(K), "method": "random (same sizes)",
+                      **{k: round(float(np.mean([r[k] for r in rnd])), 4) for k in ("nmi", "ari", "purity", "keyword_overlap", "keyword_tfidf")}})
+    s5["rows"] = rows5
+
+    # dendrogram purity: for two papers of the same primary area, how pure is the smallest subtree containing both?
+    C = len(classes)
+    def dp_from_merges(leaf_vec, merges):
+        """merges: list of (node, [child nodes]) bottom-up; leaf_vec: node -> class-count vector"""
+        cnt = dict(leaf_vec); num = 0.0
+        for node, ch in merges:
+            vecs = [cnt[c] for c in ch if c in cnt]
+            if not vecs:
+                continue
+            tot = np.sum(vecs, axis=0); size = tot.sum()
+            pairs = (tot ** 2 - np.sum([v ** 2 for v in vecs], axis=0)) / 2      # same-class pairs whose LCA is this node
+            if size > 0:
+                num += float((pairs * tot / size).sum())
+            cnt[node] = tot
+        y = np.bincount([cidx[area_of[i]] for i in lab_ids], minlength=C)
+        return round(num / float((y * (y - 1) / 2).sum()), 4)
+
+    def leaf_vectors(ids):
+        out = {}
+        for i in ids:
+            v = np.zeros(C)
+            if area_of.get(i):
+                v[cidx[area_of[i]]] = 1
+            out[i] = v
+        return out
+
+    def tree_merges(run):
+        return [(n["id"], run.kids.get(n["id"], [])) for k in range(1, run.L + 1) for n in run.levels[k]["nodes"]]
+
+    dp = {"tree (main)": dp_from_merges(leaf_vectors(ID2PID), tree_merges(main))}
+    if la_done:
+        dp["tree (level-aware)"] = dp_from_merges(leaf_vectors(ID2PID), tree_merges(la))
+    if ca_done:
+        dp["tree (centroid+level-aware)"] = dp_from_merges(leaf_vectors(ID2PID), tree_merges(ca))
+    if have_parts:
+        from scipy.cluster.hierarchy import linkage
+        Z = linkage(X, method="ward")
+        n = len(pid)
+        lv = {j: leaf_vectors([pid[j]])[pid[j]] for j in range(n)}
+        dp["Ward"] = dp_from_merges(lv, [(n + t, [int(Z[t, 0]), int(Z[t, 1])]) for t in range(len(Z))])
+    rv = []
+    for t in range(5):                                      # random binary tree over the same papers
+        order = list(ID2PID); random.Random(t).shuffle(order)
+        merges, layer, nxt = [], order, 10 ** 7
+        while len(layer) > 1:
+            new = []
+            for j in range(0, len(layer) - 1, 2):
+                merges.append((nxt, [layer[j], layer[j + 1]])); new.append(nxt); nxt += 1
+            if len(layer) % 2:
+                new.append(layer[-1])
+            layer = new
+        rv.append(dp_from_merges(leaf_vectors(ID2PID), merges))
+    dp["random tree"] = round(float(np.mean(rv)), 4)
+    s5["dendrogram_purity"] = dp
 
 json.dump(report, open(P("results", "experiments", "report.json"), "w"), indent=1, ensure_ascii=False)
 
@@ -401,6 +542,37 @@ if s3.get("rows"):
     save(fig, "step3_baselines", "Step 3.  The tree vs. flat clustering baselines",
          "k-means and Ward use the same paper embeddings; K matches the node count of a tree level")
 
+
+# E5 - NeurIPS primary areas + keywords
+if s5.get("rows"):
+    rows = s5["rows"]
+    cols = {"tree (main)": BLUE, "tree (level-aware)": ORANGE, "k-means": PURPLE, "Ward": GREEN, "random (same sizes)": "#9a9a95"}
+    Ks = sorted({r["K"] for r in rows})
+    fig, axs = plt.subplots(1, 3, figsize=(16, 9), gridspec_kw={"width_ratios": [1, 1, 0.9]})
+    for ax, key, lab, letter in [(axs[0], "nmi", "NMI with the NeurIPS primary area", "a"),
+                                 (axs[1], "keyword_tfidf", "TF-IDF weighted keyword overlap", "b")]:
+        for m, c in cols.items():
+            pts = [(r["K"], r[key]) for r in rows if r["method"] == m]
+            if pts:
+                ax.plot(*zip(*pts), color=c, lw=2.8, marker="o", ms=9, mec=INK, label=m, ls="--" if m.startswith("random") else "-")
+        if key == "keyword_tfidf":
+            ax.axhline(s5["keyword_tfidf_random_pairs"], color=RED, lw=1.4, ls=":")
+        ax.set_xscale("log"); ax.set_xticks(Ks, [str(k) for k in Ks]); ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_xticks([], minor=True); ax.set_xlabel("number of clusters K"); ax.set_ylabel(lab)
+        ax.set_ylim(0, max(r[key] for r in rows) * 1.3)
+        panel(ax, letter, ["Match with primary areas", "Shared author keywords"][letter == "b"])
+    axs[0].legend(loc="upper left", fontsize=11)
+    ax = axs[2]
+    dpv = s5["dendrogram_purity"]; names = list(dpv)
+    ax.bar(range(len(names)), [dpv[n] for n in names], 0.66, color=[cols.get(n, "#9a9a95") for n in names])
+    for j, n in enumerate(names):
+        ax.annotate(f"{dpv[n]:.3f}", (j, dpv[n]), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=12, fontweight="bold")
+    ax.set_xticks(range(len(names)), [n.replace(" (", "\n(") for n in names], fontsize=11.5)
+    ax.set_ylim(0, max(dpv.values()) * 1.3); ax.set_ylabel("dendrogram purity"); ax.grid(axis="x", visible=False)
+    panel(ax, "c", "Whole hierarchy")
+    save(fig, "step5_metadata", "Step 5.  Clusters vs. NeurIPS primary areas and author keywords",
+         f"{s5['papers_with_area']:,} papers with one of {s5['areas']} primary areas (OpenReview); higher is better in all panels")
+
 # ============================================================== EXPERIMENTS.md
 f2 = lambda v: "–" if v is None else f"{v:.2f}"
 md = ["# Follow-up experiments", "",
@@ -409,7 +581,8 @@ md = ["# Follow-up experiments", "",
       "| Step | Question | Status |", "|---|---|---|",
       f"| 1 | Does a level-aware prompt keep the top of the tree general and balanced? | {s1['status']} |",
       "| 4 | Do the research areas of the tree differ in NeurIPS review scores? | finished (main tree) |",
-      f"| 3 | Is the tree better than flat clustering (k-means, Ward, BERTopic-style keywords)? | {s3['status']} |", ""]
+      f"| 3 | Is the tree better than flat clustering (k-means, Ward, BERTopic-style keywords)? | {s3['status']} |",
+      f"| 5 | Do the clusters match the NeurIPS primary areas and author keywords? | {s5['status']} |", ""]
 
 md += ["## Step 1 - Level-aware prompt", "",
        "**What changes:** the NeurIPS common-abstract prompt is kept, and from level 2 on it gets extra rules that depend on "
@@ -479,12 +652,33 @@ if s3.get("rows"):
         md += ["*The LLM part of the baselines is still running; the LLM columns fill in when it finishes.*", ""]
 else:
     md += ["*Running on the cluster.*", ""]
+md += ["## Step 5 - NeurIPS primary areas and keywords", "",
+       "**Idea (from the supervisor):** OpenReview gives every paper a NeurIPS *primary area* and author *keywords*. "
+       "They are human labels, independent of the embeddings and of the LLM judge, so they can compare the clusterings "
+       "directly: NMI / ARI / purity with the primary area at every K, the mean keyword overlap (Jaccard) of two papers in "
+       "the same cluster, and **dendrogram purity** for whole hierarchies (for two papers of the same area: how pure is "
+       "the smallest subtree that contains both).", ""]
+if s5.get("rows"):
+    md += [f"Data: {s5['papers_with_area']:,} of {len(ID2PID):,} papers have a primary area ({s5['areas']} areas), "
+           f"{s5['papers_with_keywords']:,} have keywords (`data/openreview_meta.json`, from `scripts/fetch_openreview_meta.py`).", "",
+           "![Step 5](experiments/step5_metadata.svg)", "",
+           "| K | Method | NMI | ARI | Purity | Keyword overlap | Keyword overlap (TF-IDF) |", "|---:|---|---|---|---|---|---|"]
+    for r in s5["rows"]:
+        md.append(f"| {r['K']} | {r['method']} | {r['nmi']:.3f} | {r['ari']:.3f} | {r['purity']:.3f} | {r['keyword_overlap']:.3f} | {r['keyword_tfidf']:.3f} |")
+    md += ["", f"Two random papers: keyword overlap {s5['keyword_overlap_random_pairs']:.3f}, TF-IDF weighted {s5['keyword_tfidf_random_pairs']:.3f}. "
+           "TF-IDF weighting: a keyword's weight is log(N / papers with that keyword), so very common keywords "
+           "(e.g. " + ", ".join(k for k, _ in s5["top_keywords"][:3]) + ") count little and rare shared keywords count a lot.", "",
+           "| Hierarchy | Dendrogram purity |", "|---|---|"] + \
+          [f"| {k} | {v:.3f} |" for k, v in s5["dendrogram_purity"].items()] + [""]
+else:
+    md += ["*Not run yet: `python scripts/fetch_openreview_meta.py`, then `python scripts/experiments_report.py`.*", ""]
 md += ["## Reproduce", "", "```bash",
        "python scripts/seed_experiment.py level_aware --keep 2      # step 1: start from the main tree's levels 0-2",
        "sbatch -J level_aware -o logs/slurm_level_aware_%j.log -e logs/slurm_level_aware_%j.err \\",
        "       --export=ALL,EXP=level_aware scripts/run_pipeline.sh",
        "sbatch scripts/run_baselines.sh                             # step 3",
-       "python scripts/experiments_report.py                        # step 4 + this report",
+       "python scripts/fetch_openreview_meta.py                     # step 5: primary areas + keywords from OpenReview",
+       "python scripts/experiments_report.py                        # steps 4, 5 + this report",
        "bash scripts/exp_status.sh                                  # progress of the running experiments", "```", ""]
 open(P("docs", "EXPERIMENTS.md"), "w").write("\n".join(md))
 print("wrote docs/EXPERIMENTS.md")
@@ -502,7 +696,11 @@ if os.path.exists(readme):
                  (f"root: {len(s1['level_aware']['root'].split())} words (main tree: {len(s1['main']['root'].split())})" if lr else "–") + " |",
                  f"| 4 | Areas vs. review scores | finished | strongest signal at level {top}: η² rating {r4['by_level'][top]['rating']['eta2']:.3f} "
                  f"(random {r4['by_level'][top]['rating']['random_mean']:.3f}, p = {r4['by_level'][top]['rating']['p_value']:.3f}) |",
-                 f"| 3 | k-means / Ward / keyword baselines | {s3['status']} | see the full report |", "",
+                 f"| 3 | k-means / Ward / keyword baselines | {s3['status']} | see the full report |",
+                 f"| 5 | Clusters vs. NeurIPS primary areas + keywords | {s5['status']} | " +
+                 (f"dendrogram purity: tree {s5['dendrogram_purity']['tree (main)']:.3f}" +
+                  (f", Ward {s5['dendrogram_purity']['Ward']:.3f}" if 'Ward' in s5['dendrogram_purity'] else "") +
+                  f", random {s5['dendrogram_purity']['random tree']:.3f}" if s5.get("rows") else "–") + " |", "",
                  "Full write-up with figures and tables: **[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)**",
                  "<!-- EXPERIMENTS_END -->"]
         s = s[:a] + "\n".join(lines) + s[b + len("<!-- EXPERIMENTS_END -->"):]

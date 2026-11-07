@@ -43,7 +43,7 @@ if [ -n "$EXP" ]; then
     TREE=$EXPDIR/UF_random_prompts_all_base_blossom.json
     TREE_DONE=$EXPDIR/.tree_done; EVAL_DONE=$EXPDIR/.eval_done; COUNTER=$EXPDIR/.resubmits
     mkdir -p "$EXPDIR"
-    export TREE_OUT="$TREE" EMBED_CACHE_DIR="outputs/$EXP" SUMMARY_PROMPT="$EXP"
+    export TREE_OUT="$TREE" EMBED_CACHE_DIR="outputs/$EXP" SUMMARY_PROMPT="${PROMPT_MODE:-$EXP}"
     SB_EXTRA=(-J "$EXP" -o "logs/slurm_${EXP}_%j.log" -e "logs/slurm_${EXP}_%j.err" --export="ALL,EXP=$EXP")
 fi
 # one port pair per job, so two jobs on the same node never collide
