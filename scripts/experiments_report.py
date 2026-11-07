@@ -567,7 +567,9 @@ if s5.get("rows"):
     ax.bar(range(len(names)), [dpv[n] for n in names], 0.66, color=[cols.get(n, "#9a9a95") for n in names])
     for j, n in enumerate(names):
         ax.annotate(f"{dpv[n]:.3f}", (j, dpv[n]), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=12, fontweight="bold")
-    ax.set_xticks(range(len(names)), [n.replace(" (", "\n(") for n in names], fontsize=11.5)
+    def _xl(n):
+        return (n.replace("tree (centroid+level-aware)", "tree\ncentroid+\nlevel-\naware").replace("tree (level-aware)", "tree\nlevel-\naware").replace("tree (main)", "tree\nmain").replace("random tree", "random\ntree"))
+    ax.set_xticks(range(len(names)), [_xl(n) for n in names], fontsize=9.5)
     ax.set_ylim(0, max(dpv.values()) * 1.3); ax.set_ylabel("dendrogram purity"); ax.grid(axis="x", visible=False)
     panel(ax, "c", "Whole hierarchy")
     save(fig, "step5_metadata", "Step 5.  Clusters vs. NeurIPS primary areas and author keywords",
