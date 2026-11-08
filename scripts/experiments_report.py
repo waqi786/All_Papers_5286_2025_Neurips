@@ -584,7 +584,7 @@ md = ["# Follow-up experiments", "",
       f"| 1 | Does a level-aware prompt keep the top of the tree general and balanced? | {s1['status']} |",
       "| 4 | Do the research areas of the tree differ in NeurIPS review scores? | finished (main tree) |",
       f"| 3 | Is the tree better than flat clustering (k-means, Ward, BERTopic-style keywords)? | {s3['status']} |",
-      f"| 5 | Do the clusters match the NeurIPS primary areas and author keywords? | {s5['status']} |", ""]
+      f"| 5 | Do the clusters match the NeurIPS primary areas and author keywords? | {s5['status']} |"] + (["| 6a | Do balanced baselines and a K-free metric change the picture? | finished |"] if os.path.exists(P("results", "experiments", "option1", "option1_report.json")) else []) + [""]
 
 md += ["## Step 1 - Level-aware prompt", "",
        "**What changes:** the NeurIPS common-abstract prompt is kept, and from level 2 on it gets extra rules that depend on "
@@ -674,13 +674,43 @@ if s5.get("rows"):
           [f"| {k} | {v:.3f} |" for k, v in s5["dendrogram_purity"].items()] + [""]
 else:
     md += ["*Not run yet: `python scripts/fetch_openreview_meta.py`, then `python scripts/experiments_report.py`.*", ""]
+_o1_path = P("results", "experiments", "option1", "option1_report.json")
+if os.path.exists(_o1_path):
+    import json as _json
+    o1 = _json.load(open(_o1_path))
+    md += ["## Step 6a - Balanced baselines and a K-free metric", "",
+           "Suggested by the supervisor. (1) Balanced baselines show whether the gap to k-means / Ward comes from the "
+           "equal-size constraint of the tree. (2) A K-free metric removes the number of clusters K. CPU only, no LLM: "
+           "`scripts/option1_kfree_balanced.py`, full tables in `results/experiments/option1/option1_report.md`. "
+           "Primary areas and keywords are used only to score, never to build a clustering.", "",
+           "**K-free metric.** For every primary area, every node of a hierarchy is scored with "
+           "intersection / union (leaves of the node vs. papers of the area) and the best node is kept. "
+           "Macro = mean over the areas, micro = weighted by area size. Keywords: those used by at least 10 papers.", "",
+           "| Hierarchy | Areas (macro) | Areas (micro) | Keywords (macro) | Keywords (micro) |", "|---|---|---|---|---|"]
+    md += [f"| {k} | {v['area_macro']:.3f} | {v['area_micro']:.3f} | {v['kw_macro']:.3f} | {v['kw_micro']:.3f} |"
+           for k, v in o1["kfree"].items()]
+    md += ["", "**Balanced baselines** (same metrics as step 5). Balanced k-means has equal-size clusters; "
+           "size-capped Ward does not let a cluster grow beyond about 1.25 n/K.", "",
+           "| K | Method | NMI | ARI | Purity | Keyword overlap | Keyword overlap (TF-IDF) | Cluster sizes |",
+           "|---:|---|---|---|---|---|---|---|"]
+    for r in o1["flat"]:
+        if r["K_target"] in (41, 82):
+            md.append(f"| {r['K_target']} | {r['method']} | {r['nmi']:.3f} | {r['ari']:.3f} | {r['purity']:.3f} | "
+                      f"{r['kw']:.3f} | {r['kw_tfidf']:.3f} | {r['size_min']}-{r['size_max']} |")
+    _f41 = {r["method"]: r for r in o1["flat"] if r["K_target"] == 41}
+    if all(m in _f41 for m in ("k-means", "balanced k-means", "tree (centroid+level-aware)")):
+        md += ["", f"At K=41, making k-means balanced lowers its NMI by {_f41['k-means']['nmi'] - _f41['balanced k-means']['nmi']:.3f}; "
+               f"balanced k-means is {_f41['balanced k-means']['nmi'] - _f41['tree (centroid+level-aware)']['nmi']:.3f} NMI above the tree. "
+               "So the equal-size constraint is not the main reason for the gap."]
+    md += [""]
 md += ["## Reproduce", "", "```bash",
        "python scripts/seed_experiment.py level_aware --keep 2      # step 1: start from the main tree's levels 0-2",
        "sbatch -J level_aware -o logs/slurm_level_aware_%j.log -e logs/slurm_level_aware_%j.err \\",
        "       --export=ALL,EXP=level_aware scripts/run_pipeline.sh",
        "sbatch scripts/run_baselines.sh                             # step 3",
        "python scripts/fetch_openreview_meta.py                     # step 5: primary areas + keywords from OpenReview",
-       "python scripts/experiments_report.py                        # steps 4, 5 + this report",
+       "python scripts/option1_kfree_balanced.py                    # step 6a: balanced baselines + K-free metric (CPU only)",
+       "python scripts/experiments_report.py                        # steps 4, 5, 6a + this report",
        "bash scripts/exp_status.sh                                  # progress of the running experiments", "```", ""]
 open(P("docs", "EXPERIMENTS.md"), "w").write("\n".join(md))
 print("wrote docs/EXPERIMENTS.md")
