@@ -1,0 +1,30 @@
+[Thu Nov 12 17:09:37 EST 2026] node=g006.anvil.rcac.purdue.edu model=Qwen/Qwen2.5-3B-Instruct tp=1 dtype=bfloat16 port=8448
+name, memory.total [MiB]
+NVIDIA A100-SXM4-40GB, 40960 MiB
+[Thu Nov 12 17:12:07 EST 2026] vLLM ready
+[qwen3b] items=300 calls=2398 cached=0 todo=2398
+  100/2398 done | 12s | spent $0.000
+  200/2398 done | 20s | spent $0.000
+  300/2398 done | 27s | spent $0.000
+  400/2398 done | 34s | spent $0.000
+  500/2398 done | 40s | spent $0.000
+  600/2398 done | 46s | spent $0.000
+  700/2398 done | 53s | spent $0.000
+  800/2398 done | 59s | spent $0.000
+  900/2398 done | 65s | spent $0.000
+  1000/2398 done | 71s | spent $0.000
+  1100/2398 done | 78s | spent $0.000
+  1200/2398 done | 84s | spent $0.000
+  1300/2398 done | 90s | spent $0.000
+  1400/2398 done | 96s | spent $0.000
+  1500/2398 done | 102s | spent $0.000
+  1600/2398 done | 108s | spent $0.000
+  1700/2398 done | 114s | spent $0.000
+  1800/2398 done | 120s | spent $0.000
+  1900/2398 done | 126s | spent $0.000
+  2000/2398 done | 132s | spent $0.000
+  2100/2398 done | 138s | spent $0.000
+  2200/2398 done | 144s | spent $0.000
+  2300/2398 done | 150s | spent $0.000
+[qwen3b] finished: 2398 attempted, 0 failed, spent $0.000, 156s
+[Thu Nov 12 17:14:49 EST 2026] done rc=0

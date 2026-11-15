@@ -1,0 +1,7 @@
+nohup: ignoring input
+[luna] items=59 calls=470 cached=0 todo=470
+  100/470 done | 48s | spent $0.027
+  200/470 done | 92s | spent $0.053
+  300/470 done | 134s | spent $0.079
+  400/470 done | 176s | spent $0.106
+[luna] finished: 470 attempted, 0 failed, spent $0.125, 207s
