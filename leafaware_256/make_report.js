@@ -69,6 +69,17 @@ for (const f of F.slice(1)) {
 }
 const w7 = [1110, 1375, 1375, 1375, 1375, 1375, 1375];
 
+const KA = JSON.parse(fs.readFileSync(path.join(D, "kmeans_agreement.json")));
+const kaRows = [];
+for (const k of ["2","3","4","5","6","7"]) {
+  const S = KA.summary;
+  kaRows.push([`L${k} (${K[k]})`, f4(S.ari.kmeans.a1[k]), f4(S.ari.kmeans["a0.5"][k]), f4(S.ari.kmeans.aadaptive[k]),
+    f4(S.ari.balanced_kmeans.a1[k]), f4(S.ari.balanced_kmeans["a0.5"][k]), f4(S.ari.ref_kmeans_vs_ward[k]), f4(S.ari.ref_kmeans_self[k])]);
+}
+const kaP = [];
+for (const [m, mn] of [["kmeans","k-means"],["balanced_kmeans","balanced k-means"],["ward","Ward"]]) for (const met of ["ari","nmi"]) {
+  const v = KA.paired[`a0.5|${m}|${met}`]; kaP.push([`${met.toUpperCase()} with ${mn}`, `${v.pos}/${v.n}`, (v.mean>=0?"+":"")+f4(v.mean), v.p.toFixed(4)]);
+}
 const children = [
   new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun("Leaf-Aware Similarity for the Blossom Tree: 256-Paper Subset Experiments")] }),
   P([new TextRun({ text: "Waqar Ali  |  For Prof. Haw-Shiuan Chang  |  NeurIPS 2025 entailment hierarchy", color: "555555" })]),
@@ -124,23 +135,34 @@ const children = [
   table(["Level (K)", ...M.map(m => NM[m])], t6rows, w7),
   CAP("Table 7. NMI between each level's clusters and the OpenReview primary area, mean over 3 seeds."),
 
+  H2("5.4 Direct agreement with k-means (ARI / NMI)"),
+  P("To test \"closer to k-means\" directly, compare_kmeans.py measures ARI and NMI between every tree level and the k-means, balanced k-means and Ward partitions with the same K. It first recomputes the rating η² of every partition and checks it against results.json: 145 of 147 values match exactly. The 2 that differ are k-means (K = 128) and the balanced k-means built from it at level 1 of seed 3, where floating-point differences between machines move a few papers, so level 1 is left out. Level 1 is identical for all trees anyway."),
+  img("fig_kmeans_agreement.png", 624, 224),
+  CAP("Figure 3. ARI between tree levels and k-means (left) or balanced k-means (right), mean over 3 seeds, with reference lines (k-means vs Ward, k-means vs itself from 5 other random starts)."),
+  table(["Level (K)", "old vs k-means", "new vs k-means", "adaptive vs k-means", "old vs bal.", "new vs bal.", "k-means vs Ward", "k-means vs itself"], kaRows, [1080, 1180, 1180, 1220, 1180, 1180, 1170, 1170]),
+  CAP("Table 8. ARI, mean over 3 seeds."),
+  table(["Agreement of a = 0.5 with", "new > old", "mean diff.", "Wilcoxon p"], kaP, [3660, 1900, 1900, 1900]),
+  CAP("Table 9. a = 0.5 vs a = 1, 18 pairs (3 seeds × levels 2-7)."),
+  P("a = 0.5 agrees more with k-means than a = 1 in 14/18 cases by ARI (p = 0.014) and 16/18 by NMI (p = 0.009), and is higher on average at every level from 2 to 6. Level 7 is the exception (0.1286 vs 0.2016). Adaptive alpha is not clearly closer than a = 1 (11/18, p = 0.44). In the seed 1 sweep, a = 0.25 gives the highest ARI with k-means (0.3111, against 0.2631 for a = 0.5)."),
+
   H1("6. Limitations (stated plainly)"),
   BL("256 papers is small, so the noise is large. In seed 2, most tree levels are not significant even for rating (|z| < 2), for every method."),
   BL("Significance and originality carry very little cluster signal for any method (0-4 significant cases out of 21). Most of the gain is in rating, with some in quality and clarity."),
   BL("The alpha sweep was run on one seed only."),
-  BL("\"Closer to k-means\" is supported here only indirectly, by higher review-score η² and higher NMI with primary areas. I did not compute a direct agreement score (for example ARI) between the tree levels and the k-means partitions."),
+  BL("The direct agreement with k-means (Section 5.4) improves at levels 2-6 but not at level 7 (2 groups), and the tree is still less similar to k-means than k-means is to itself from other random starts."),
   BL("These results are for 256-paper subsets. The new similarity has not yet been run on all 5,286 papers."),
 
   H1("7. Suggested next steps"),
   BL("Run a = 0.5 on the full 5,286 papers and repeat the L3-L10 comparison against k-means, Ward and balanced k-means."),
-  BL("Add a direct partition-agreement measure (ARI/NMI between the tree levels and k-means) to test the \"closer to k-means\" goal itself."),
+  BL("Also try a = 0.25 on the full data: it gave the highest agreement with k-means in the seed 1 sweep."),
   BL("If time allows, add 2-3 more seeds for a = 1 and a = 0.5 to tighten the paired test."),
 
   H1("8. Files"),
   P("Everything is in the new folder leafaware_256/ in the repository (on HPC, and on the GitHub branch leafaware-256). Nothing outside that folder was changed."),
   BL("analysis/results.json: the raw per-run, per-level numbers (η², random, excess, z, p for 5 scores; text quality; NMI; purity; baselines)."),
   BL("analysis/summary.md and summary_tables.json: every table in this report, plus per-seed tables for all 5 scores."),
-  BL("analysis/fig_*.png: the figures. Scripts: make_subsets.py, setup_src.py, run_tree.sh, analyze.py, summarize.py, make_report.js."),
+  BL("analysis/kmeans_agreement.md / .json: direct ARI/NMI agreement with k-means, balanced k-means and Ward."),
+  BL("analysis/fig_*.png: the figures. Scripts: make_subsets.py, setup_src.py, run_tree.sh, analyze.py, summarize.py, compare_kmeans.py, make_report.js."),
 
   H1("Appendix: the other four scores (η² / excess, mean over 3 seeds)"),
   ...appx,

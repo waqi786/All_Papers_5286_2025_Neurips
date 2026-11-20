@@ -59,12 +59,13 @@ Head-to-head over 3 seeds x levels 2-7 x 5 scores (90 cases):
 | Tree a=0.5 > Tree a=1 | 64 / 90 (rating: 16 / 18, Wilcoxon p = 0.0003) |
 | Tree a=1 > k-means / Ward / balanced k-means | 35 / 39 / 35 of 90 |
 | Tree a=0.5 > k-means / Ward / balanced k-means | 50 / 56 / 51 of 90 |
+| Tree a=0.5 agrees more with k-means than Tree a=1 (direct check) | ARI 14 / 18 (p = 0.014), NMI 16 / 18 (p = 0.009) |
 
 - **Part 1:** on 256 papers the old tree (a = 1) is close to the clustering baselines but usually below them, the same picture as on all 5,286 papers.
-- **Part 2:** a = 0.5 improves the review-score signal over the old tree and closes the gap to the baselines. NMI with the primary area rises at every level from L2 to L7. Summary quality is not hurt (entail_2 0.7077 vs 0.7035).
+- **Part 2:** a = 0.5 improves the review-score signal over the old tree and closes the gap to the baselines. NMI with the primary area rises at every level from L2 to L7, and the direct ARI/NMI agreement with k-means, balanced k-means and Ward is higher at L2-L6 (not at L7). See `leafaware_256/analysis/kmeans_agreement.md`. Summary quality is not hurt (entail_2 0.7077 vs 0.7035).
 - **Adaptive alpha** is best at L3 but not better than a = 0.5 overall (40 / 90).
 - **Alpha sweep** (seed 1 only): a = 0.5 gives the largest mean excess eta^2; the curve is not smooth.
-- **Limitations:** 256 papers is noisy (seed 2 is weak for every method), significance and originality carry little signal for any method, the alpha sweep is one seed, and a = 0.5 has not yet been run on all 5,286 papers.
+- **Limitations:** 256 papers is noisy (seed 2 is weak for every method), significance and originality carry little signal for any method, the alpha sweep is one seed, the tree is still less similar to k-means than k-means is to itself, and a = 0.5 has not yet been run on all 5,286 papers.
 
 ## 4. Folder structure
 
@@ -81,7 +82,9 @@ leafaware_256/
 ├── submit_all.sh             the submit pattern for all 12 runs (baseline first, others reuse its levels 0-1)
 ├── analyze.py                CPU: eta^2 / random / z / p for 5 scores, NMI, purity, text quality, baselines
 ├── summarize.py              CPU: all summary tables (mean over seeds, wins, paired tests) and figures
-├── make_report.js            builds the .docx report from analysis/summary_tables.json
+├── compare_kmeans.py         CPU: direct ARI/NMI agreement of every tree level with k-means / balanced k-means / Ward
+├── make_report.js            builds the technical .docx report
+├── make_report_sir.js        builds the report written for Prof. Chang
 │
 ├── src/                      patched copy of the main pipeline (only retrieval/blossom_matching.py changed)
 ├── subsets/
@@ -98,6 +101,9 @@ leafaware_256/
     ├── fig_rating_mean.png   rating, mean over seeds
     ├── fig_mean_eta2.png     all 5 scores, mean over seeds
     ├── fig_alpha_sweep_s1.png
+    ├── fig_nmi_levels.png    NMI with primary area per level
+    ├── kmeans_agreement.md / .json, fig_kmeans_agreement.png   direct agreement with k-means
+    ├── Report_for_Sir_LeafAware_256.docx / .pdf   report written for Prof. Chang
     └── LeafAware_256_Report.docx / .pdf
 ```
 
@@ -122,7 +128,7 @@ sbatch -J la_s1_a0.5 --export=ALL,NAME=s1_a0.5,SEED=1,ALPHA=0.5,FROM=s1_a1 --dep
 
 # analysis (CPU work, 1 minute) and summary
 .venv/bin/python analyze.py --perm 1000   # submitted as a short Slurm job
-python summarize.py && node make_report.js
+python summarize.py && python compare_kmeans.py && node make_report.js && node make_report_sir.js
 ```
 
 Slurm job IDs of the runs used here: baselines 22266264 (s1_a1), 22266265 (s2_a1), 22266266 (s3_a1); seed 1 sweep 22266270-22266274; seeds 2-3 22266275-22266278; analysis 22316671. All finished as COMPLETED with exit code 0:0. `analysis/results.json` md5: `f5a695e52cf99e39110bb728fbf85adc`.
