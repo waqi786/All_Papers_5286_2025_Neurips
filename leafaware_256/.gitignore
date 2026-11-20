@@ -1,0 +1,7 @@
+# large / local-only files (not pushed)
+.venv/
+hf_cache/
+.pip_cache/
+*.tgz
+__pycache__/
+*.pyc

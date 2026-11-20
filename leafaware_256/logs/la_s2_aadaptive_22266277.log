@@ -1,0 +1,2887 @@
+=== 2026-11-18 21:50:41 job 22266277 | NAME=s2_aadaptive SEED=2 ALPHA=adaptive FROM=s2_a1 ===
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-a179ada0-f510-8ed9-0d52-1c7a57288f33)
+seeded /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/results/tree.json from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_a1/results/tree.json: levels 0-1 shared (256, 128 nodes)
+Qwen/Qwen2.5-7B-Instruct READY on 8554
+Qwen/Qwen2.5-3B-Instruct READY on 8555
+=== 2026-11-18 21:53:07 TREE ===
+[INFO] no .env found at /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/src/.env -- using the defaults (localhost:8000 / localhost:8001)
+[SAFE] All model configs use local vLLM (gemma/gemma_eval)
+[RESUME] /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/results/tree.json: 1 level(s) finished, level 1 at stage 'start'
+[AUTO-SAVE-15M] Background thread started (every 15 min)
+[HEALTH] vLLM OK, processing level 1 (128 nodes, stage 'start')
+Loading SentenceTransformer model: all-mpnet-base-v2
+
+Processing rows:
+
+Total active rows: 128
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127]
+Encoding the corpus. This might take a while...
+Encoding sentences:   0%|          | 0/128 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+Batches: 100%|██████████| 1/1 [00:00<00:00,  6.19it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00,  6.18it/s]
+Encoding sentences:   1%|          | 1/128 [00:00<00:20,  6.09it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 135.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.11it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.00it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.24it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.59it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.00it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.57it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.85it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.43it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.98it/s]
+Encoding sentences:  10%|█         | 13/128 [00:00<00:01, 58.08it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 142.33it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 141.44it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.35it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.53it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.96it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.33it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.64it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.55it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.72it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.42it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.15it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.91it/s]
+Encoding sentences:  20%|█▉        | 25/128 [00:00<00:01, 81.15it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.99it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.01it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.13it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.61it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.35it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.46it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.63it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 143.94it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.51it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.09it/s]
+Encoding sentences:  29%|██▉       | 37/128 [00:00<00:00, 93.99it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.37it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.73it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.01it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.74it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.40it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.89it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.68it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.80it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.56it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.32it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.06it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.95it/s]
+Encoding sentences:  38%|███▊      | 49/128 [00:00<00:00, 102.10it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.19it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.12it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.96it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.50it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.33it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.39it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.21it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.74it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.89it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.26it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.91it/s]
+Encoding sentences:  48%|████▊     | 61/128 [00:00<00:00, 106.81it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 22.65it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.75it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.93it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.22it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.67it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.98it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.24it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.25it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.34it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.44it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.33it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.28it/s]
+Encoding sentences:  57%|█████▋    | 73/128 [00:00<00:00, 98.37it/s] 
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.03it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.82it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.67it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.70it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.25it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.17it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.46it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.24it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.05it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.28it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.59it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.63it/s]
+Encoding sentences:  66%|██████▋   | 85/128 [00:00<00:00, 103.79it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.84it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.54it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 143.91it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.39it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.48it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.25it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.88it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.33it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.98it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.19it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.45it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.76it/s]
+Encoding sentences:  76%|███████▌  | 97/128 [00:01<00:00, 107.58it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.45it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.67it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.93it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.04it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.07it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.47it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 145.98it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.60it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.46it/s]
+Encoding sentences:  85%|████████▌ | 109/128 [00:01<00:00, 110.26it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.59it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.43it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.68it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 141.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.04it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.93it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.34it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.28it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 145.52it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.69it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.65it/s]
+Encoding sentences:  95%|█████████▍| 121/128 [00:01<00:00, 111.75it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.40it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.45it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.19it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.46it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.75it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.76it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.46it/s]
+Encoding sentences: 100%|██████████| 128/128 [00:01<00:00, 98.96it/s] 
+Storing embeddings on disk...
+Embeddings stored successfully
+Loading SentenceTransformer model: all-mpnet-base-v2 on device=cpu (USE_CUDA=False, cuda_available=True)
+do_custom:  False
+level_is_zero:  False
+
+Processing rows:
+
+Total active rows: 128
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127]
+[PHASE] Loading embeddings from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/outputs/all-mpnet-base-v2_embeddings.pkl
+Loading precomputed embeddings...
+Embeddings loaded successfully
+[PHASE] Loaded 128 sentences
+[PHASE] Computing similarity matrix 128x128
+[LEAF-AWARE] level 1: sim = 0.875 * cos(text) + 0.125 * cos(mean leaf emb), 128 nodes
+[PHASE] Building similarity graph for 128 nodes
+[TOPK] Top-K mode (K=30, N=128)
+[TOPK] Building: 100/128 nodes, edges=1,808
+[TOPK] Top-K graph built: nodes=128 edges=1,884 (dense would be 8,128)
+
+Running blossom algorithm
+[PHASE] Running blossom max_weight_matching (this is the slow O(N^3) step — patience)
+[PHASE] Blossom done in 0.2s — 64 pairs matched
+
+ID mapping: {0: 256, 1: 257, 2: 258, 3: 259, 4: 260, 5: 261, 6: 262, 7: 263, 8: 264, 9: 265, 10: 266, 11: 267, 12: 268, 13: 269, 14: 270, 15: 271, 16: 272, 17: 273, 18: 274, 19: 275, 20: 276, 21: 277, 22: 278, 23: 279, 24: 280, 25: 281, 26: 282, 27: 283, 28: 284, 29: 285, 30: 286, 31: 287, 32: 288, 33: 289, 34: 290, 35: 291, 36: 292, 37: 293, 38: 294, 39: 295, 40: 296, 41: 297, 42: 298, 43: 299, 44: 300, 45: 301, 46: 302, 47: 303, 48: 304, 49: 305, 50: 306, 51: 307, 52: 308, 53: 309, 54: 310, 55: 311, 56: 312, 57: 313, 58: 314, 59: 315, 60: 316, 61: 317, 62: 318, 63: 319, 64: 320, 65: 321, 66: 322, 67: 323, 68: 324, 69: 325, 70: 326, 71: 327, 72: 328, 73: 329, 74: 330, 75: 331, 76: 332, 77: 333, 78: 334, 79: 335, 80: 336, 81: 337, 82: 338, 83: 339, 84: 340, 85: 341, 86: 342, 87: 343, 88: 344, 89: 345, 90: 346, 91: 347, 92: 348, 93: 349, 94: 350, 95: 351, 96: 352, 97: 353, 98: 354, 99: 355, 100: 356, 101: 357, 102: 358, 103: 359, 104: 360, 105: 361, 106: 362, 107: 363, 108: 364, 109: 365, 110: 366, 111: 367, 112: 368, 113: 369, 114: 370, 115: 371, 116: 372, 117: 373, 118: 374, 119: 375, 120: 376, 121: 377, 122: 378, 123: 379, 124: 380, 125: 381, 126: 382, 127: 383}
+
+Writing results:
+Pair: Node 322 (row 66) ↔ Node 347 (row 91) | Text Sim: 0.6106 | Idea Sim: N/A | Assigned Score: 0.6106
+Pair: Node 273 (row 17) ↔ Node 308 (row 52) | Text Sim: 0.5384 | Idea Sim: N/A | Assigned Score: 0.5384
+Pair: Node 312 (row 56) ↔ Node 382 (row 126) | Text Sim: 0.6175 | Idea Sim: N/A | Assigned Score: 0.6175
+Pair: Node 356 (row 100) ↔ Node 379 (row 123) | Text Sim: 0.3297 | Idea Sim: N/A | Assigned Score: 0.3297
+Pair: Node 271 (row 15) ↔ Node 298 (row 42) | Text Sim: 0.4297 | Idea Sim: N/A | Assigned Score: 0.4297
+Pair: Node 274 (row 18) ↔ Node 315 (row 59) | Text Sim: 0.5632 | Idea Sim: N/A | Assigned Score: 0.5632
+Pair: Node 291 (row 35) ↔ Node 365 (row 109) | Text Sim: 0.4904 | Idea Sim: N/A | Assigned Score: 0.4904
+Pair: Node 343 (row 87) ↔ Node 348 (row 92) | Text Sim: 0.6899 | Idea Sim: N/A | Assigned Score: 0.6899
+Pair: Node 316 (row 60) ↔ Node 327 (row 71) | Text Sim: 0.6816 | Idea Sim: N/A | Assigned Score: 0.6816
+Pair: Node 346 (row 90) ↔ Node 377 (row 121) | Text Sim: 0.5190 | Idea Sim: N/A | Assigned Score: 0.5190
+Pair: Node 297 (row 41) ↔ Node 338 (row 82) | Text Sim: 0.6961 | Idea Sim: N/A | Assigned Score: 0.6961
+Pair: Node 267 (row 11) ↔ Node 269 (row 13) | Text Sim: 0.7534 | Idea Sim: N/A | Assigned Score: 0.7534
+Pair: Node 313 (row 57) ↔ Node 380 (row 124) | Text Sim: 0.6267 | Idea Sim: N/A | Assigned Score: 0.6267
+Pair: Node 353 (row 97) ↔ Node 364 (row 108) | Text Sim: 0.5020 | Idea Sim: N/A | Assigned Score: 0.5020
+Pair: Node 290 (row 34) ↔ Node 354 (row 98) | Text Sim: 0.4233 | Idea Sim: N/A | Assigned Score: 0.4233
+Pair: Node 283 (row 27) ↔ Node 288 (row 32) | Text Sim: 0.5169 | Idea Sim: N/A | Assigned Score: 0.5169
+Pair: Node 293 (row 37) ↔ Node 301 (row 45) | Text Sim: 0.6024 | Idea Sim: N/A | Assigned Score: 0.6024
+Pair: Node 292 (row 36) ↔ Node 299 (row 43) | Text Sim: 0.6149 | Idea Sim: N/A | Assigned Score: 0.6149
+Pair: Node 342 (row 86) ↔ Node 370 (row 114) | Text Sim: 0.4106 | Idea Sim: N/A | Assigned Score: 0.4106
+Pair: Node 331 (row 75) ↔ Node 337 (row 81) | Text Sim: 0.6963 | Idea Sim: N/A | Assigned Score: 0.6963
+Pair: Node 268 (row 12) ↔ Node 311 (row 55) | Text Sim: 0.7389 | Idea Sim: N/A | Assigned Score: 0.7389
+Pair: Node 282 (row 26) ↔ Node 324 (row 68) | Text Sim: 0.5130 | Idea Sim: N/A | Assigned Score: 0.5130
+Pair: Node 286 (row 30) ↔ Node 295 (row 39) | Text Sim: 0.5031 | Idea Sim: N/A | Assigned Score: 0.5031
+Pair: Node 284 (row 28) ↔ Node 310 (row 54) | Text Sim: 0.4763 | Idea Sim: N/A | Assigned Score: 0.4763
+Pair: Node 296 (row 40) ↔ Node 336 (row 80) | Text Sim: 0.4281 | Idea Sim: N/A | Assigned Score: 0.4281
+Pair: Node 257 (row 1) ↔ Node 289 (row 33) | Text Sim: 0.4444 | Idea Sim: N/A | Assigned Score: 0.4444
+Pair: Node 325 (row 69) ↔ Node 375 (row 119) | Text Sim: 0.6613 | Idea Sim: N/A | Assigned Score: 0.6613
+Pair: Node 280 (row 24) ↔ Node 294 (row 38) | Text Sim: 0.5901 | Idea Sim: N/A | Assigned Score: 0.5901
+Pair: Node 287 (row 31) ↔ Node 345 (row 89) | Text Sim: 0.4175 | Idea Sim: N/A | Assigned Score: 0.4175
+Pair: Node 303 (row 47) ↔ Node 335 (row 79) | Text Sim: 0.3598 | Idea Sim: N/A | Assigned Score: 0.3598
+Pair: Node 259 (row 3) ↔ Node 277 (row 21) | Text Sim: 0.5337 | Idea Sim: N/A | Assigned Score: 0.5337
+Pair: Node 307 (row 51) ↔ Node 320 (row 64) | Text Sim: 0.6685 | Idea Sim: N/A | Assigned Score: 0.6685
+Pair: Node 340 (row 84) ↔ Node 357 (row 101) | Text Sim: 0.7102 | Idea Sim: N/A | Assigned Score: 0.7102
+Pair: Node 258 (row 2) ↔ Node 321 (row 65) | Text Sim: 0.5657 | Idea Sim: N/A | Assigned Score: 0.5657
+Pair: Node 306 (row 50) ↔ Node 334 (row 78) | Text Sim: 0.5322 | Idea Sim: N/A | Assigned Score: 0.5322
+Pair: Node 261 (row 5) ↔ Node 266 (row 10) | Text Sim: 0.6473 | Idea Sim: N/A | Assigned Score: 0.6473
+Pair: Node 279 (row 23) ↔ Node 350 (row 94) | Text Sim: 0.3418 | Idea Sim: N/A | Assigned Score: 0.3418
+Pair: Node 369 (row 113) ↔ Node 381 (row 125) | Text Sim: 0.5268 | Idea Sim: N/A | Assigned Score: 0.5268
+Pair: Node 317 (row 61) ↔ Node 360 (row 104) | Text Sim: 0.3943 | Idea Sim: N/A | Assigned Score: 0.3943
+Pair: Node 264 (row 8) ↔ Node 276 (row 20) | Text Sim: 0.5157 | Idea Sim: N/A | Assigned Score: 0.5157
+Pair: Node 300 (row 44) ↔ Node 326 (row 70) | Text Sim: 0.7101 | Idea Sim: N/A | Assigned Score: 0.7101
+Pair: Node 272 (row 16) ↔ Node 302 (row 46) | Text Sim: 0.5524 | Idea Sim: N/A | Assigned Score: 0.5524
+Pair: Node 270 (row 14) ↔ Node 362 (row 106) | Text Sim: 0.5395 | Idea Sim: N/A | Assigned Score: 0.5395
+Pair: Node 262 (row 6) ↔ Node 373 (row 117) | Text Sim: 0.5404 | Idea Sim: N/A | Assigned Score: 0.5404
+Pair: Node 339 (row 83) ↔ Node 349 (row 93) | Text Sim: 0.5155 | Idea Sim: N/A | Assigned Score: 0.5155
+Pair: Node 304 (row 48) ↔ Node 330 (row 74) | Text Sim: 0.5275 | Idea Sim: N/A | Assigned Score: 0.5275
+Pair: Node 305 (row 49) ↔ Node 341 (row 85) | Text Sim: 0.5644 | Idea Sim: N/A | Assigned Score: 0.5644
+Pair: Node 352 (row 96) ↔ Node 358 (row 102) | Text Sim: 0.6350 | Idea Sim: N/A | Assigned Score: 0.6350
+Pair: Node 367 (row 111) ↔ Node 383 (row 127) | Text Sim: 0.4699 | Idea Sim: N/A | Assigned Score: 0.4699
+Pair: Node 332 (row 76) ↔ Node 361 (row 105) | Text Sim: 0.4184 | Idea Sim: N/A | Assigned Score: 0.4184
+Pair: Node 256 (row 0) ↔ Node 265 (row 9) | Text Sim: 0.3300 | Idea Sim: N/A | Assigned Score: 0.3300
+Pair: Node 363 (row 107) ↔ Node 376 (row 120) | Text Sim: 0.4150 | Idea Sim: N/A | Assigned Score: 0.4150
+Pair: Node 314 (row 58) ↔ Node 355 (row 99) | Text Sim: 0.3980 | Idea Sim: N/A | Assigned Score: 0.3980
+Pair: Node 309 (row 53) ↔ Node 378 (row 122) | Text Sim: 0.6007 | Idea Sim: N/A | Assigned Score: 0.6007
+Pair: Node 278 (row 22) ↔ Node 372 (row 116) | Text Sim: 0.6025 | Idea Sim: N/A | Assigned Score: 0.6025
+Pair: Node 263 (row 7) ↔ Node 359 (row 103) | Text Sim: 0.4460 | Idea Sim: N/A | Assigned Score: 0.4460
+Pair: Node 351 (row 95) ↔ Node 368 (row 112) | Text Sim: 0.6999 | Idea Sim: N/A | Assigned Score: 0.6999
+Pair: Node 260 (row 4) ↔ Node 281 (row 25) | Text Sim: 0.4495 | Idea Sim: N/A | Assigned Score: 0.4495
+Pair: Node 323 (row 67) ↔ Node 344 (row 88) | Text Sim: 0.2316 | Idea Sim: N/A | Assigned Score: 0.2316
+Pair: Node 275 (row 19) ↔ Node 333 (row 77) | Text Sim: 0.5792 | Idea Sim: N/A | Assigned Score: 0.5792
+Pair: Node 285 (row 29) ↔ Node 374 (row 118) | Text Sim: 0.4382 | Idea Sim: N/A | Assigned Score: 0.4382
+Pair: Node 318 (row 62) ↔ Node 319 (row 63) | Text Sim: 0.7019 | Idea Sim: N/A | Assigned Score: 0.7019
+Pair: Node 328 (row 72) ↔ Node 329 (row 73) | Text Sim: 0.5440 | Idea Sim: N/A | Assigned Score: 0.5440
+Pair: Node 366 (row 110) ↔ Node 371 (row 115) | Text Sim: 0.5543 | Idea Sim: N/A | Assigned Score: 0.5543
+[SUMMARY] level 1 pass 1/2
+L1 summaries (7B):   0%|          | 0/128 [00:00<?, ?it/s]Level 1 │ Node 0 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 1 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 2 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 3 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 4 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 5 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 6 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 7 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 8 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 11 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 12 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 14 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 15 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 16 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 17 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 18 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 19 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 22 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 23 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 24 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 26 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 27 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 28 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 29 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 30 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 31 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 34 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 35 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 36 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 37 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 40 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 41 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 44 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 47 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 48 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 49 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 50 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 51 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 53 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 56 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 57 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 58 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 60 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 61 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 62 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 66 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 67 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 69 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 72 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 75 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 76 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 83 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 84 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 86 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 87 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 90 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 95 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 96 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 97 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 100 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 107 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 110 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 111 │ Summary generation between prompts with entail_2 score: None
+Level 1 │ Node 113 │ Summary generation between prompts with entail_2 score: None
+L1 summaries (7B): 100%|██████████| 128/128 [00:32<00:00,  3.96it/s]
+L1 eval (3B):   0%|          | 0/128 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=False
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=False
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=False
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=False
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=False
+[LLM-A-START] idx=7
+[LLM-B-START] idx=7
+[EVAL-PRE] idx=8 specificity=False
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=False
+[EVAL-PRE] idx=10 specificity=False
+[EVAL-PRE] idx=11 specificity=False
+[LLM-A-START] idx=11
+[LLM-B-START] idx=11
+L1 eval (3B):   9%|▉         | 12/128 [01:04<10:20,  5.35s/it][EVAL-PRE] idx=12 specificity=False
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+[EVAL-PRE] idx=13 specificity=False
+[EVAL-PRE] idx=14 specificity=False
+[LLM-A-START] idx=14
+[LLM-B-START] idx=14
+L1 eval (3B):   9%|▉         | 12/128 [01:15<10:20,  5.35s/it][EVAL-PRE] idx=15 specificity=False
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+[EVAL-PRE] idx=16 specificity=False
+[LLM-A-START] idx=16
+[LLM-B-START] idx=16
+[EVAL-PRE] idx=17 specificity=False
+[LLM-A-START] idx=17
+[LLM-B-START] idx=17
+[EVAL-PRE] idx=18 specificity=False
+[LLM-A-START] idx=18
+[LLM-B-START] idx=18
+[EVAL-PRE] idx=19 specificity=False
+[LLM-A-START] idx=19
+[LLM-B-START] idx=19
+[EVAL-PRE] idx=20 specificity=False
+[EVAL-PRE] idx=21 specificity=False
+[EVAL-PRE] idx=22 specificity=False
+[LLM-A-START] idx=22
+[LLM-B-START] idx=22
+[EVAL-PRE] idx=23 specificity=False
+[LLM-A-START] idx=23
+[LLM-B-START] idx=23
+[EVAL-PRE] idx=24 specificity=False
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+L1 eval (3B):  20%|█▉        | 25/128 [02:10<08:53,  5.18s/it][EVAL-PRE] idx=25 specificity=False
+[EVAL-PRE] idx=26 specificity=False
+[LLM-A-START] idx=26
+[LLM-B-START] idx=26
+[EVAL-PRE] idx=27 specificity=False
+[LLM-A-START] idx=27
+[LLM-B-START] idx=27
+[EVAL-PRE] idx=28 specificity=False
+[LLM-A-START] idx=28
+[LLM-B-START] idx=28
+L1 eval (3B):  20%|█▉        | 25/128 [02:25<08:53,  5.18s/it][EVAL-PRE] idx=29 specificity=False
+[LLM-A-START] idx=29
+[LLM-B-START] idx=29
+[EVAL-PRE] idx=30 specificity=False
+[LLM-A-START] idx=30
+[LLM-B-START] idx=30
+[EVAL-PRE] idx=31 specificity=False
+[LLM-A-START] idx=31
+[LLM-B-START] idx=31
+[EVAL-PRE] idx=32 specificity=False
+[EVAL-PRE] idx=33 specificity=False
+[EVAL-PRE] idx=34 specificity=False
+[LLM-A-START] idx=34
+[LLM-B-START] idx=34
+[EVAL-PRE] idx=35 specificity=False
+[LLM-A-START] idx=35
+[LLM-B-START] idx=35
+[EVAL-PRE] idx=36 specificity=False
+[LLM-A-START] idx=36
+[LLM-B-START] idx=36
+L1 eval (3B):  29%|██▉       | 37/128 [03:11<07:47,  5.14s/it][EVAL-PRE] idx=37 specificity=False
+[LLM-A-START] idx=37
+[LLM-B-START] idx=37
+[EVAL-PRE] idx=38 specificity=False
+[EVAL-PRE] idx=39 specificity=False
+[EVAL-PRE] idx=40 specificity=False
+[LLM-A-START] idx=40
+[LLM-B-START] idx=40
+[EVAL-PRE] idx=41 specificity=False
+[LLM-A-START] idx=41
+L1 eval (3B):  29%|██▉       | 37/128 [03:25<07:47,  5.14s/it][LLM-B-START] idx=41
+[EVAL-PRE] idx=42 specificity=False
+[EVAL-PRE] idx=43 specificity=False
+[EVAL-PRE] idx=44 specificity=False
+[LLM-A-START] idx=44
+[LLM-B-START] idx=44
+[EVAL-PRE] idx=45 specificity=False
+[EVAL-PRE] idx=46 specificity=False
+[EVAL-PRE] idx=47 specificity=False
+[LLM-A-START] idx=47
+[LLM-B-START] idx=47
+[EVAL-PRE] idx=48 specificity=False
+[LLM-A-START] idx=48
+[LLM-B-START] idx=48
+[EVAL-PRE] idx=49 specificity=False
+[LLM-A-START] idx=49
+[LLM-B-START] idx=49
+[EVAL-PRE] idx=50 specificity=False
+[LLM-A-START] idx=50
+[LLM-B-START] idx=50
+[EVAL-PRE] idx=51 specificity=False
+[LLM-A-START] idx=51
+[LLM-B-START] idx=51
+[EVAL-PRE] idx=52 specificity=False
+[EVAL-PRE] idx=53 specificity=False
+[LLM-A-START] idx=53
+[LLM-B-START] idx=53
+L1 eval (3B):  42%|████▏     | 54/128 [04:18<05:38,  4.57s/it][EVAL-PRE] idx=54 specificity=False
+[EVAL-PRE] idx=55 specificity=False
+[EVAL-PRE] idx=56 specificity=False
+[LLM-A-START] idx=56
+[LLM-B-START] idx=56
+[EVAL-PRE] idx=57 specificity=False
+[LLM-A-START] idx=57
+[LLM-B-START] idx=57
+[EVAL-PRE] idx=58 specificity=False
+[LLM-A-START] idx=58
+[LLM-B-START] idx=58
+L1 eval (3B):  42%|████▏     | 54/128 [04:35<05:38,  4.57s/it][EVAL-PRE] idx=59 specificity=False
+[EVAL-PRE] idx=60 specificity=False
+[LLM-A-START] idx=60
+[LLM-B-START] idx=60
+[EVAL-PRE] idx=61 specificity=False
+[LLM-A-START] idx=61
+[LLM-B-START] idx=61
+[EVAL-PRE] idx=62 specificity=False
+[LLM-A-START] idx=62
+[LLM-B-START] idx=62
+[EVAL-PRE] idx=63 specificity=False
+[EVAL-PRE] idx=64 specificity=False
+[EVAL-PRE] idx=65 specificity=False
+[EVAL-PRE] idx=66 specificity=False
+[LLM-A-START] idx=66
+[LLM-B-START] idx=66
+[EVAL-PRE] idx=67 specificity=False
+[LLM-A-START] idx=67
+[LLM-B-START] idx=67
+[EVAL-PRE] idx=68 specificity=False
+[EVAL-PRE] idx=69 specificity=False
+[LLM-A-START] idx=69
+[LLM-B-START] idx=69
+[EVAL-PRE] idx=70 specificity=False
+[EVAL-PRE] idx=71 specificity=False
+[EVAL-PRE] idx=72 specificity=False
+[LLM-A-START] idx=72
+[LLM-B-START] idx=72
+L1 eval (3B):  57%|█████▋    | 73/128 [05:18<03:38,  3.98s/it][EVAL-PRE] idx=73 specificity=False
+[EVAL-PRE] idx=74 specificity=False
+[EVAL-PRE] idx=75 specificity=False
+[LLM-A-START] idx=75
+[LLM-B-START] idx=75
+[EVAL-PRE] idx=76 specificity=False
+[LLM-A-START] idx=76
+[LLM-B-START] idx=76
+[EVAL-PRE] idx=77 specificity=False
+[EVAL-PRE] idx=78 specificity=False
+[EVAL-PRE] idx=79 specificity=False
+[EVAL-PRE] idx=80 specificity=False
+[EVAL-PRE] idx=81 specificity=False
+[EVAL-PRE] idx=82 specificity=False
+[EVAL-PRE] idx=83 specificity=False
+[LLM-A-START] idx=83
+[LLM-B-START] idx=83
+L1 eval (3B):  57%|█████▋    | 73/128 [05:35<03:38,  3.98s/it][EVAL-PRE] idx=84 specificity=False
+[LLM-A-START] idx=84
+[LLM-B-START] idx=84
+[EVAL-PRE] idx=85 specificity=False
+[EVAL-PRE] idx=86 specificity=False
+[LLM-A-START] idx=86
+[LLM-B-START] idx=86
+[EVAL-PRE] idx=87 specificity=False
+[LLM-A-START] idx=87
+[LLM-B-START] idx=87
+[EVAL-PRE] idx=88 specificity=False
+[EVAL-PRE] idx=89 specificity=False
+[EVAL-PRE] idx=90 specificity=False
+[LLM-A-START] idx=90
+[LLM-B-START] idx=90
+[EVAL-PRE] idx=91 specificity=False
+[EVAL-PRE] idx=92 specificity=False
+[EVAL-PRE] idx=93 specificity=False
+[EVAL-PRE] idx=94 specificity=False
+[EVAL-PRE] idx=95 specificity=False
+[LLM-A-START] idx=95
+[LLM-B-START] idx=95
+[EVAL-PRE] idx=96 specificity=False
+[LLM-A-START] idx=96
+[LLM-B-START] idx=96
+[EVAL-PRE] idx=97 specificity=False
+[LLM-A-START] idx=97
+[LLM-B-START] idx=97
+L1 eval (3B):  77%|███████▋  | 98/128 [06:23<01:40,  3.35s/it][EVAL-PRE] idx=98 specificity=False
+[EVAL-PRE] idx=99 specificity=False
+[EVAL-PRE] idx=100 specificity=False
+[LLM-A-START] idx=100
+[LLM-B-START] idx=100
+[EVAL-PRE] idx=101 specificity=False
+[EVAL-PRE] idx=102 specificity=False
+[EVAL-PRE] idx=103 specificity=False
+[EVAL-PRE] idx=104 specificity=False
+[EVAL-PRE] idx=105 specificity=False
+[EVAL-PRE] idx=106 specificity=False
+[EVAL-PRE] idx=107 specificity=False
+[LLM-A-START] idx=107
+[LLM-B-START] idx=107
+L1 eval (3B):  77%|███████▋  | 98/128 [06:35<01:40,  3.35s/it][EVAL-PRE] idx=108 specificity=False
+[EVAL-PRE] idx=109 specificity=False
+[EVAL-PRE] idx=110 specificity=False
+[LLM-A-START] idx=110
+[LLM-B-START] idx=110
+[EVAL-PRE] idx=111 specificity=False
+[LLM-A-START] idx=111
+[LLM-B-START] idx=111
+[EVAL-PRE] idx=112 specificity=False
+[EVAL-PRE] idx=113 specificity=False
+[LLM-A-START] idx=113
+[LLM-B-START] idx=113
+[EVAL-PRE] idx=114 specificity=False
+[EVAL-PRE] idx=115 specificity=False
+[EVAL-PRE] idx=116 specificity=False
+[EVAL-PRE] idx=117 specificity=False
+[EVAL-PRE] idx=118 specificity=False
+[EVAL-PRE] idx=119 specificity=False
+[EVAL-PRE] idx=120 specificity=False
+[EVAL-PRE] idx=121 specificity=False
+[EVAL-PRE] idx=122 specificity=False
+[EVAL-PRE] idx=123 specificity=False
+[EVAL-PRE] idx=124 specificity=False
+[EVAL-PRE] idx=125 specificity=False
+[EVAL-PRE] idx=126 specificity=False
+[EVAL-PRE] idx=127 specificity=False
+L1 eval (3B): 100%|██████████| 128/128 [06:56<00:00,  3.25s/it]
+This work explores scalable neural methods for enhancing and processing visual features in dense downstream applications.
+0.75
+[SUMMARY] level 1 pass 2/2
+L1 summaries (7B):   0%|          | 0/128 [00:00<?, ?it/s]Level 1 │ Node 4 │ Summary generation between prompts with entail_2 score: 0.4
+Level 1 │ Node 15 │ Summary generation between prompts with entail_2 score: 0.25
+Level 1 │ Node 16 │ Summary generation between prompts with entail_2 score: 0.25
+Level 1 │ Node 47 │ Summary generation between prompts with entail_2 score: 0.4
+Level 1 │ Node 50 │ Summary generation between prompts with entail_2 score: 0.3
+Level 1 │ Node 61 │ Summary generation between prompts with entail_2 score: 0.4
+Level 1 │ Node 66 │ Summary generation between prompts with entail_2 score: 0.3
+Level 1 │ Node 69 │ Summary generation between prompts with entail_2 score: 0.3
+Level 1 │ Node 72 │ Summary generation between prompts with entail_2 score: 0.3
+Level 1 │ Node 97 │ Summary generation between prompts with entail_2 score: 0.3
+Level 1 │ Node 100 │ Summary generation between prompts with entail_2 score: 0.3
+Level 1 │ Node 111 │ Summary generation between prompts with entail_2 score: 0.4
+L1 summaries (7B): 100%|██████████| 128/128 [00:05<00:00, 22.90it/s]
+L1 eval (3B):   0%|          | 0/128 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[EVAL-PRE] idx=1 specificity=False
+[EVAL-PRE] idx=2 specificity=False
+[EVAL-PRE] idx=3 specificity=False
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[EVAL-PRE] idx=6 specificity=False
+[EVAL-PRE] idx=7 specificity=False
+[EVAL-PRE] idx=8 specificity=False
+[EVAL-PRE] idx=9 specificity=False
+[EVAL-PRE] idx=10 specificity=False
+[EVAL-PRE] idx=11 specificity=False
+[EVAL-PRE] idx=12 specificity=False
+[EVAL-PRE] idx=13 specificity=False
+[EVAL-PRE] idx=14 specificity=False
+[EVAL-PRE] idx=15 specificity=False
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+[EVAL-PRE] idx=16 specificity=False
+[LLM-A-START] idx=16
+[LLM-B-START] idx=16
+[EVAL-PRE] idx=17 specificity=False
+[EVAL-PRE] idx=18 specificity=False
+[EVAL-PRE] idx=19 specificity=False
+[EVAL-PRE] idx=20 specificity=False
+[EVAL-PRE] idx=21 specificity=False
+[EVAL-PRE] idx=22 specificity=False
+[EVAL-PRE] idx=23 specificity=False
+[EVAL-PRE] idx=24 specificity=False
+[EVAL-PRE] idx=25 specificity=False
+[EVAL-PRE] idx=26 specificity=False
+[EVAL-PRE] idx=27 specificity=False
+[EVAL-PRE] idx=28 specificity=False
+[EVAL-PRE] idx=29 specificity=False
+[EVAL-PRE] idx=30 specificity=False
+[EVAL-PRE] idx=31 specificity=False
+[EVAL-PRE] idx=32 specificity=False
+[EVAL-PRE] idx=33 specificity=False
+[EVAL-PRE] idx=34 specificity=False
+[EVAL-PRE] idx=35 specificity=False
+[EVAL-PRE] idx=36 specificity=False
+[EVAL-PRE] idx=37 specificity=False
+[EVAL-PRE] idx=38 specificity=False
+[EVAL-PRE] idx=39 specificity=False
+[EVAL-PRE] idx=40 specificity=False
+[EVAL-PRE] idx=41 specificity=False
+[EVAL-PRE] idx=42 specificity=False
+[EVAL-PRE] idx=43 specificity=False
+[EVAL-PRE] idx=44 specificity=False
+[EVAL-PRE] idx=45 specificity=False
+[EVAL-PRE] idx=46 specificity=False
+[EVAL-PRE] idx=47 specificity=False
+[LLM-A-START] idx=47
+[LLM-B-START] idx=47
+[EVAL-PRE] idx=48 specificity=False
+[EVAL-PRE] idx=49 specificity=False
+[EVAL-PRE] idx=50 specificity=False
+[LLM-A-START] idx=50
+[LLM-B-START] idx=50
+[EVAL-PRE] idx=51 specificity=False
+[EVAL-PRE] idx=52 specificity=False
+[EVAL-PRE] idx=53 specificity=False
+[EVAL-PRE] idx=54 specificity=False
+[EVAL-PRE] idx=55 specificity=False
+[EVAL-PRE] idx=56 specificity=False
+[EVAL-PRE] idx=57 specificity=False
+[EVAL-PRE] idx=58 specificity=False
+[EVAL-PRE] idx=59 specificity=False
+[EVAL-PRE] idx=60 specificity=False
+[EVAL-PRE] idx=61 specificity=False
+[LLM-A-START] idx=61
+[LLM-B-START] idx=61
+[EVAL-PRE] idx=62 specificity=False
+[EVAL-PRE] idx=63 specificity=False
+[EVAL-PRE] idx=64 specificity=False
+[EVAL-PRE] idx=65 specificity=False
+[EVAL-PRE] idx=66 specificity=False
+[LLM-A-START] idx=66
+[LLM-B-START] idx=66
+[EVAL-PRE] idx=67 specificity=False
+[EVAL-PRE] idx=68 specificity=False
+[EVAL-PRE] idx=69 specificity=False
+[LLM-A-START] idx=69
+[LLM-B-START] idx=69
+[EVAL-PRE] idx=70 specificity=False
+[EVAL-PRE] idx=71 specificity=False
+[EVAL-PRE] idx=72 specificity=False
+[LLM-A-START] idx=72
+[LLM-B-START] idx=72
+[EVAL-PRE] idx=73 specificity=False
+[EVAL-PRE] idx=74 specificity=False
+[EVAL-PRE] idx=75 specificity=False
+[EVAL-PRE] idx=76 specificity=False
+[EVAL-PRE] idx=77 specificity=False
+[EVAL-PRE] idx=78 specificity=False
+[EVAL-PRE] idx=79 specificity=False
+[EVAL-PRE] idx=80 specificity=False
+[EVAL-PRE] idx=81 specificity=False
+[EVAL-PRE] idx=82 specificity=False
+[EVAL-PRE] idx=83 specificity=False
+[EVAL-PRE] idx=84 specificity=False
+[EVAL-PRE] idx=85 specificity=False
+[EVAL-PRE] idx=86 specificity=False
+[EVAL-PRE] idx=87 specificity=False
+[EVAL-PRE] idx=88 specificity=False
+[EVAL-PRE] idx=89 specificity=False
+[EVAL-PRE] idx=90 specificity=False
+[EVAL-PRE] idx=91 specificity=False
+[EVAL-PRE] idx=92 specificity=False
+[EVAL-PRE] idx=93 specificity=False
+[EVAL-PRE] idx=94 specificity=False
+[EVAL-PRE] idx=95 specificity=False
+[EVAL-PRE] idx=96 specificity=False
+[EVAL-PRE] idx=97 specificity=False
+[LLM-A-START] idx=97
+[LLM-B-START] idx=97
+L1 eval (3B):  77%|███████▋  | 98/128 [01:03<00:19,  1.55it/s][EVAL-PRE] idx=98 specificity=False
+[EVAL-PRE] idx=99 specificity=False
+[EVAL-PRE] idx=100 specificity=False
+[LLM-A-START] idx=100
+[LLM-B-START] idx=100
+[EVAL-PRE] idx=101 specificity=False
+[EVAL-PRE] idx=102 specificity=False
+[EVAL-PRE] idx=103 specificity=False
+[EVAL-PRE] idx=104 specificity=False
+[EVAL-PRE] idx=105 specificity=False
+[EVAL-PRE] idx=106 specificity=False
+[EVAL-PRE] idx=107 specificity=False
+[EVAL-PRE] idx=108 specificity=False
+[EVAL-PRE] idx=109 specificity=False
+[EVAL-PRE] idx=110 specificity=False
+[EVAL-PRE] idx=111 specificity=False
+[LLM-A-START] idx=111
+[LLM-B-START] idx=111
+L1 eval (3B):  77%|███████▋  | 98/128 [01:14<00:19,  1.55it/s][EVAL-PRE] idx=112 specificity=False
+[EVAL-PRE] idx=113 specificity=False
+[EVAL-PRE] idx=114 specificity=False
+[EVAL-PRE] idx=115 specificity=False
+[EVAL-PRE] idx=116 specificity=False
+[EVAL-PRE] idx=117 specificity=False
+[EVAL-PRE] idx=118 specificity=False
+[EVAL-PRE] idx=119 specificity=False
+[EVAL-PRE] idx=120 specificity=False
+[EVAL-PRE] idx=121 specificity=False
+[EVAL-PRE] idx=122 specificity=False
+[EVAL-PRE] idx=123 specificity=False
+[EVAL-PRE] idx=124 specificity=False
+[EVAL-PRE] idx=125 specificity=False
+[EVAL-PRE] idx=126 specificity=False
+[EVAL-PRE] idx=127 specificity=False
+L1 eval (3B): 100%|██████████| 128/128 [01:15<00:00,  1.70it/s]
+This work explores scalable neural methods for enhancing and processing visual features in dense downstream applications.
+0.75
+L1 specificity (3B):   0%|          | 0/128 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=True
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=True
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=True
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=True
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=True
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=True
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=True
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=True
+[LLM-A-START] idx=7
+[LLM-B-START] idx=7
+[EVAL-PRE] idx=8 specificity=True
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=True
+[LLM-A-START] idx=9
+[LLM-B-START] idx=9
+L1 specificity (3B):   8%|▊         | 10/128 [01:02<12:12,  6.21s/it][EVAL-PRE] idx=10 specificity=True
+[LLM-A-START] idx=10
+[LLM-B-START] idx=10
+[EVAL-PRE] idx=11 specificity=True
+[LLM-A-START] idx=11
+[LLM-B-START] idx=11
+[EVAL-PRE] idx=12 specificity=True
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+L1 specificity (3B):   8%|▊         | 10/128 [01:18<12:12,  6.21s/it][EVAL-PRE] idx=13 specificity=True
+[LLM-A-START] idx=13
+[LLM-B-START] idx=13
+[EVAL-PRE] idx=14 specificity=True
+[LLM-A-START] idx=14
+[LLM-B-START] idx=14
+[EVAL-PRE] idx=15 specificity=True
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+[EVAL-PRE] idx=16 specificity=True
+[LLM-A-START] idx=16
+[LLM-B-START] idx=16
+[EVAL-PRE] idx=17 specificity=True
+[LLM-A-START] idx=17
+[LLM-B-START] idx=17
+[EVAL-PRE] idx=18 specificity=True
+[LLM-A-START] idx=18
+[LLM-B-START] idx=18
+[EVAL-PRE] idx=19 specificity=True
+[LLM-A-START] idx=19
+[LLM-B-START] idx=19
+L1 specificity (3B):  16%|█▌        | 20/128 [02:05<11:19,  6.29s/it][EVAL-PRE] idx=20 specificity=True
+[LLM-A-START] idx=20
+[LLM-B-START] idx=20
+[EVAL-PRE] idx=21 specificity=True
+[LLM-A-START] idx=21
+[LLM-B-START] idx=21
+[EVAL-PRE] idx=22 specificity=True
+[LLM-A-START] idx=22
+L1 specificity (3B):  16%|█▌        | 20/128 [02:18<11:19,  6.29s/it][LLM-B-START] idx=22
+[EVAL-PRE] idx=23 specificity=True
+[LLM-A-START] idx=23
+[LLM-B-START] idx=23
+[EVAL-PRE] idx=24 specificity=True
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+[EVAL-PRE] idx=25 specificity=True
+[LLM-A-START] idx=25
+[LLM-B-START] idx=25
+[EVAL-PRE] idx=26 specificity=True
+[LLM-A-START] idx=26
+[LLM-B-START] idx=26
+[EVAL-PRE] idx=27 specificity=True
+[LLM-A-START] idx=27
+[LLM-B-START] idx=27
+[EVAL-PRE] idx=28 specificity=True
+[LLM-A-START] idx=28
+[LLM-B-START] idx=28
+[EVAL-PRE] idx=29 specificity=True
+[LLM-A-START] idx=29
+[LLM-B-START] idx=29
+[EVAL-PRE] idx=30 specificity=True
+[LLM-A-START] idx=30
+[LLM-B-START] idx=30
+L1 specificity (3B):  24%|██▍       | 31/128 [03:11<09:56,  6.15s/it][EVAL-PRE] idx=31 specificity=True
+[LLM-A-START] idx=31
+[LLM-B-START] idx=31
+[EVAL-PRE] idx=32 specificity=True
+[LLM-A-START] idx=32
+[LLM-B-START] idx=32
+[EVAL-PRE] idx=33 specificity=True
+[LLM-A-START] idx=33
+[LLM-B-START] idx=33
+L1 specificity (3B):  24%|██▍       | 31/128 [03:28<09:56,  6.15s/it][EVAL-PRE] idx=34 specificity=True
+[LLM-A-START] idx=34
+[LLM-B-START] idx=34
+[EVAL-PRE] idx=35 specificity=True
+[LLM-A-START] idx=35
+[LLM-B-START] idx=35
+[EVAL-PRE] idx=36 specificity=True
+[LLM-A-START] idx=36
+[LLM-B-START] idx=36
+[EVAL-PRE] idx=37 specificity=True
+[LLM-A-START] idx=37
+[LLM-B-START] idx=37
+[EVAL-PRE] idx=38 specificity=True
+[LLM-A-START] idx=38
+[LLM-B-START] idx=38
+[EVAL-PRE] idx=39 specificity=True
+[LLM-A-START] idx=39
+[LLM-B-START] idx=39
+[EVAL-PRE] idx=40 specificity=True
+[LLM-A-START] idx=40
+[LLM-B-START] idx=40
+L1 specificity (3B):  32%|███▏      | 41/128 [04:13<08:58,  6.19s/it][EVAL-PRE] idx=41 specificity=True
+[LLM-A-START] idx=41
+[LLM-B-START] idx=41
+[EVAL-PRE] idx=42 specificity=True
+[LLM-A-START] idx=42
+[LLM-B-START] idx=42
+[EVAL-PRE] idx=43 specificity=True
+[LLM-A-START] idx=43
+[LLM-B-START] idx=43
+L1 specificity (3B):  32%|███▏      | 41/128 [04:28<08:58,  6.19s/it][EVAL-PRE] idx=44 specificity=True
+[LLM-A-START] idx=44
+[LLM-B-START] idx=44
+[EVAL-PRE] idx=45 specificity=True
+[LLM-A-START] idx=45
+[LLM-B-START] idx=45
+[EVAL-PRE] idx=46 specificity=True
+[LLM-A-START] idx=46
+[LLM-B-START] idx=46
+[EVAL-PRE] idx=47 specificity=True
+[LLM-A-START] idx=47
+[LLM-B-START] idx=47
+[EVAL-PRE] idx=48 specificity=True
+[LLM-A-START] idx=48
+[LLM-B-START] idx=48
+[EVAL-PRE] idx=49 specificity=True
+[LLM-A-START] idx=49
+[LLM-B-START] idx=49
+[EVAL-PRE] idx=50 specificity=True
+[LLM-A-START] idx=50
+[LLM-B-START] idx=50
+L1 specificity (3B):  40%|███▉      | 51/128 [05:17<08:01,  6.25s/it][EVAL-PRE] idx=51 specificity=True
+[LLM-A-START] idx=51
+[LLM-B-START] idx=51
+[EVAL-PRE] idx=52 specificity=True
+[LLM-A-START] idx=52
+[LLM-B-START] idx=52
+L1 specificity (3B):  40%|███▉      | 51/128 [05:28<08:01,  6.25s/it][EVAL-PRE] idx=53 specificity=True
+[LLM-A-START] idx=53
+[LLM-B-START] idx=53
+[EVAL-PRE] idx=54 specificity=True
+[LLM-A-START] idx=54
+[LLM-B-START] idx=54
+[EVAL-PRE] idx=55 specificity=True
+[LLM-A-START] idx=55
+[LLM-B-START] idx=55
+[EVAL-PRE] idx=56 specificity=True
+[LLM-A-START] idx=56
+[LLM-B-START] idx=56
+[EVAL-PRE] idx=57 specificity=True
+[LLM-A-START] idx=57
+[LLM-B-START] idx=57
+[EVAL-PRE] idx=58 specificity=True
+[LLM-A-START] idx=58
+[LLM-B-START] idx=58
+[AUTO-SAVE-15M] Attempt at 22:08:22...
+[AUTO-SAVE-15M] Saved to /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/results/tree.json at 22:08:22 (took 0.0s)
+[EVAL-PRE] idx=59 specificity=True
+[LLM-A-START] idx=59
+[LLM-B-START] idx=59
+[EVAL-PRE] idx=60 specificity=True
+[LLM-A-START] idx=60
+[LLM-B-START] idx=60
+L1 specificity (3B):  48%|████▊     | 61/128 [06:22<07:04,  6.33s/it][EVAL-PRE] idx=61 specificity=True
+[LLM-A-START] idx=61
+[LLM-B-START] idx=61
+[EVAL-PRE] idx=62 specificity=True
+[LLM-A-START] idx=62
+[LLM-B-START] idx=62
+[EVAL-PRE] idx=63 specificity=True
+[LLM-A-START] idx=63
+[LLM-B-START] idx=63
+L1 specificity (3B):  48%|████▊     | 61/128 [06:38<07:04,  6.33s/it][EVAL-PRE] idx=64 specificity=True
+[LLM-A-START] idx=64
+[LLM-B-START] idx=64
+[EVAL-PRE] idx=65 specificity=True
+[LLM-A-START] idx=65
+[LLM-B-START] idx=65
+[EVAL-PRE] idx=66 specificity=True
+[LLM-A-START] idx=66
+[LLM-B-START] idx=66
+[EVAL-PRE] idx=67 specificity=True
+[LLM-A-START] idx=67
+[LLM-B-START] idx=67
+[EVAL-PRE] idx=68 specificity=True
+[LLM-A-START] idx=68
+[LLM-B-START] idx=68
+[EVAL-PRE] idx=69 specificity=True
+[LLM-A-START] idx=69
+[LLM-B-START] idx=69
+[EVAL-PRE] idx=70 specificity=True
+[LLM-A-START] idx=70
+[LLM-B-START] idx=70
+L1 specificity (3B):  55%|█████▌    | 71/128 [07:23<05:56,  6.26s/it][EVAL-PRE] idx=71 specificity=True
+[LLM-A-START] idx=71
+[LLM-B-START] idx=71
+[EVAL-PRE] idx=72 specificity=True
+[LLM-A-START] idx=72
+[LLM-B-START] idx=72
+[EVAL-PRE] idx=73 specificity=True
+[LLM-A-START] idx=73
+L1 specificity (3B):  55%|█████▌    | 71/128 [07:38<05:56,  6.26s/it][LLM-B-START] idx=73
+[EVAL-PRE] idx=74 specificity=True
+[LLM-A-START] idx=74
+[LLM-B-START] idx=74
+[EVAL-PRE] idx=75 specificity=True
+[LLM-A-START] idx=75
+[LLM-B-START] idx=75
+[EVAL-PRE] idx=76 specificity=True
+[LLM-A-START] idx=76
+[LLM-B-START] idx=76
+[EVAL-PRE] idx=77 specificity=True
+[LLM-A-START] idx=77
+[LLM-B-START] idx=77
+[EVAL-PRE] idx=78 specificity=True
+[LLM-A-START] idx=78
+[LLM-B-START] idx=78
+[EVAL-PRE] idx=79 specificity=True
+[LLM-A-START] idx=79
+[LLM-B-START] idx=79
+L1 specificity (3B):  62%|██████▎   | 80/128 [08:25<05:08,  6.43s/it][EVAL-PRE] idx=80 specificity=True
+[LLM-A-START] idx=80
+[LLM-B-START] idx=80
+[EVAL-PRE] idx=81 specificity=True
+[LLM-A-START] idx=81
+[LLM-B-START] idx=81
+L1 specificity (3B):  62%|██████▎   | 80/128 [08:38<05:08,  6.43s/it][EVAL-PRE] idx=82 specificity=True
+[LLM-A-START] idx=82
+[LLM-B-START] idx=82
+[EVAL-PRE] idx=83 specificity=True
+[LLM-A-START] idx=83
+[LLM-B-START] idx=83
+[EVAL-PRE] idx=84 specificity=True
+[LLM-A-START] idx=84
+[LLM-B-START] idx=84
+[EVAL-PRE] idx=85 specificity=True
+[LLM-A-START] idx=85
+[LLM-B-START] idx=85
+[EVAL-PRE] idx=86 specificity=True
+[LLM-A-START] idx=86
+[LLM-B-START] idx=86
+[EVAL-PRE] idx=87 specificity=True
+[LLM-A-START] idx=87
+[LLM-B-START] idx=87
+[EVAL-PRE] idx=88 specificity=True
+[LLM-A-START] idx=88
+[LLM-B-START] idx=88
+[EVAL-PRE] idx=89 specificity=True
+[LLM-A-START] idx=89
+[LLM-B-START] idx=89
+L1 specificity (3B):  70%|███████   | 90/128 [09:30<04:06,  6.47s/it][EVAL-PRE] idx=90 specificity=True
+[LLM-A-START] idx=90
+[LLM-B-START] idx=90
+[EVAL-PRE] idx=91 specificity=True
+[LLM-A-START] idx=91
+[LLM-B-START] idx=91
+[EVAL-PRE] idx=92 specificity=True
+[LLM-A-START] idx=92
+[LLM-B-START] idx=92
+[EVAL-PRE] idx=93 specificity=True
+[LLM-A-START] idx=93
+L1 specificity (3B):  70%|███████   | 90/128 [09:48<04:06,  6.47s/it][LLM-B-START] idx=93
+[EVAL-PRE] idx=94 specificity=True
+[LLM-A-START] idx=94
+[LLM-B-START] idx=94
+[EVAL-PRE] idx=95 specificity=True
+[LLM-A-START] idx=95
+[LLM-B-START] idx=95
+[EVAL-PRE] idx=96 specificity=True
+[LLM-A-START] idx=96
+[LLM-B-START] idx=96
+[EVAL-PRE] idx=97 specificity=True
+[LLM-A-START] idx=97
+[LLM-B-START] idx=97
+[EVAL-PRE] idx=98 specificity=True
+[LLM-A-START] idx=98
+[LLM-B-START] idx=98
+[EVAL-PRE] idx=99 specificity=True
+[LLM-A-START] idx=99
+[LLM-B-START] idx=99
+L1 specificity (3B):  78%|███████▊  | 100/128 [10:31<02:57,  6.34s/it][EVAL-PRE] idx=100 specificity=True
+[LLM-A-START] idx=100
+[LLM-B-START] idx=100
+[EVAL-PRE] idx=101 specificity=True
+[LLM-A-START] idx=101
+[LLM-B-START] idx=101
+[EVAL-PRE] idx=102 specificity=True
+[LLM-A-START] idx=102
+[LLM-B-START] idx=102
+L1 specificity (3B):  78%|███████▊  | 100/128 [10:48<02:57,  6.34s/it][EVAL-PRE] idx=103 specificity=True
+[LLM-A-START] idx=103
+[LLM-B-START] idx=103
+[EVAL-PRE] idx=104 specificity=True
+[LLM-A-START] idx=104
+[LLM-B-START] idx=104
+[EVAL-PRE] idx=105 specificity=True
+[LLM-A-START] idx=105
+[LLM-B-START] idx=105
+[EVAL-PRE] idx=106 specificity=True
+[LLM-A-START] idx=106
+[LLM-B-START] idx=106
+[EVAL-PRE] idx=107 specificity=True
+[LLM-A-START] idx=107
+[LLM-B-START] idx=107
+[EVAL-PRE] idx=108 specificity=True
+[LLM-A-START] idx=108
+[LLM-B-START] idx=108
+[EVAL-PRE] idx=109 specificity=True
+[LLM-A-START] idx=109
+[LLM-B-START] idx=109
+L1 specificity (3B):  86%|████████▌ | 110/128 [11:36<01:55,  6.41s/it][EVAL-PRE] idx=110 specificity=True
+[LLM-A-START] idx=110
+[LLM-B-START] idx=110
+[EVAL-PRE] idx=111 specificity=True
+[LLM-A-START] idx=111
+[LLM-B-START] idx=111
+L1 specificity (3B):  86%|████████▌ | 110/128 [11:48<01:55,  6.41s/it][EVAL-PRE] idx=112 specificity=True
+[LLM-A-START] idx=112
+[LLM-B-START] idx=112
+[EVAL-PRE] idx=113 specificity=True
+[LLM-A-START] idx=113
+[LLM-B-START] idx=113
+[EVAL-PRE] idx=114 specificity=True
+[LLM-A-START] idx=114
+[LLM-B-START] idx=114
+[EVAL-PRE] idx=115 specificity=True
+[LLM-A-START] idx=115
+[LLM-B-START] idx=115
+[EVAL-PRE] idx=116 specificity=True
+[LLM-A-START] idx=116
+[LLM-B-START] idx=116
+[EVAL-PRE] idx=117 specificity=True
+[LLM-A-START] idx=117
+[LLM-B-START] idx=117
+[EVAL-PRE] idx=118 specificity=True
+[LLM-A-START] idx=118
+[LLM-B-START] idx=118
+[EVAL-PRE] idx=119 specificity=True
+[LLM-A-START] idx=119
+[LLM-B-START] idx=119
+L1 specificity (3B):  94%|█████████▍| 120/128 [12:42<00:51,  6.44s/it][EVAL-PRE] idx=120 specificity=True
+[LLM-A-START] idx=120
+[LLM-B-START] idx=120
+[EVAL-PRE] idx=121 specificity=True
+[LLM-A-START] idx=121
+[LLM-B-START] idx=121
+[EVAL-PRE] idx=122 specificity=True
+[LLM-A-START] idx=122
+[LLM-B-START] idx=122
+L1 specificity (3B):  94%|█████████▍| 120/128 [12:58<00:51,  6.44s/it][EVAL-PRE] idx=123 specificity=True
+[LLM-A-START] idx=123
+[LLM-B-START] idx=123
+[EVAL-PRE] idx=124 specificity=True
+[LLM-A-START] idx=124
+[LLM-B-START] idx=124
+[EVAL-PRE] idx=125 specificity=True
+[LLM-A-START] idx=125
+[LLM-B-START] idx=125
+[EVAL-PRE] idx=126 specificity=True
+[LLM-A-START] idx=126
+[LLM-B-START] idx=126
+[EVAL-PRE] idx=127 specificity=True
+[LLM-A-START] idx=127
+[LLM-B-START] idx=127
+L1 specificity (3B): 100%|██████████| 128/128 [13:29<00:00,  6.32s/it]
+Level 1 │ total: 128 │ survivors: 64
+Getting stat for level 1
+Adding additional edges between nodes and parents for level 1 and 2
+[PROGRESS] level 1 done -> 2 level(s) finished, next level has 64 node(s)
+[HEALTH] vLLM OK, processing level 2 (64 nodes, stage 'start')
+Loading SentenceTransformer model: all-mpnet-base-v2
+
+Processing rows:
+
+Total active rows: 64
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+Encoding the corpus. This might take a while...
+Encoding sentences:   0%|          | 0/64 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 133.07it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.09it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.11it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.36it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.63it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.91it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.07it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.91it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.05it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.94it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.98it/s]
+Encoding sentences:  19%|█▉        | 12/64 [00:00<00:00, 116.48it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.60it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.94it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.10it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.14it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.43it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.73it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 155.47it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.99it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.02it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.68it/s]
+Encoding sentences:  38%|███▊      | 24/64 [00:00<00:00, 117.02it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.83it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.83it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.39it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.23it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.72it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.74it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.98it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.21it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.87it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 155.26it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.51it/s]
+Encoding sentences:  56%|█████▋    | 36/64 [00:00<00:00, 117.65it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.87it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.16it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.35it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.46it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 142.82it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 143.96it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.53it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.85it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.50it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.64it/s]
+Encoding sentences:  75%|███████▌  | 48/64 [00:00<00:00, 117.18it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.60it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.95it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.30it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.23it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.19it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.64it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.50it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.42it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.58it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.96it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.34it/s]
+Encoding sentences:  94%|█████████▍| 60/64 [00:00<00:00, 117.70it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.33it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.25it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 154.06it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 155.53it/s]
+Encoding sentences: 100%|██████████| 64/64 [00:00<00:00, 117.49it/s]
+Storing embeddings on disk...
+Embeddings stored successfully
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 64 points to 2 centroids: please provide at least 78 training points
+Loading SentenceTransformer model: all-mpnet-base-v2 on device=cpu (USE_CUDA=False, cuda_available=True)
+do_custom:  False
+level_is_zero:  False
+
+Processing rows:
+
+Total active rows: 64
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+[PHASE] Loading embeddings from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/outputs/all-mpnet-base-v2_embeddings.pkl
+Loading precomputed embeddings...
+Embeddings loaded successfully
+[PHASE] Loaded 64 sentences
+[PHASE] Computing similarity matrix 64x64
+[LEAF-AWARE] level 2: sim = 0.750 * cos(text) + 0.250 * cos(mean leaf emb), 64 nodes
+[PHASE] Building similarity graph for 64 nodes
+[TOPK] Top-K mode (K=30, N=64)
+[TOPK] Top-K graph built: nodes=64 edges=960 (dense would be 2,016)
+
+Running blossom algorithm
+[PHASE] Running blossom max_weight_matching (this is the slow O(N^3) step — patience)
+[PHASE] Blossom done in 0.0s — 32 pairs matched
+
+ID mapping: {0: 384, 1: 385, 2: 386, 3: 387, 4: 388, 5: 389, 6: 390, 7: 391, 8: 392, 9: 393, 10: 394, 11: 395, 12: 396, 13: 397, 14: 398, 15: 399, 16: 400, 17: 401, 18: 402, 19: 403, 20: 404, 21: 405, 22: 406, 23: 407, 24: 408, 25: 409, 26: 410, 27: 411, 28: 412, 29: 413, 30: 414, 31: 415, 32: 416, 33: 417, 34: 418, 35: 419, 36: 420, 37: 421, 38: 422, 39: 423, 40: 424, 41: 425, 42: 426, 43: 427, 44: 428, 45: 429, 46: 430, 47: 431, 48: 432, 49: 433, 50: 434, 51: 435, 52: 436, 53: 437, 54: 438, 55: 439, 56: 440, 57: 441, 58: 442, 59: 443, 60: 444, 61: 445, 62: 446, 63: 447}
+
+Writing results:
+Pair: Node 385 (row 1) ↔ Node 421 (row 37) | Text Sim: 0.5027 | Idea Sim: N/A | Assigned Score: 0.5027
+Pair: Node 387 (row 3) ↔ Node 391 (row 7) | Text Sim: 0.5500 | Idea Sim: N/A | Assigned Score: 0.5500
+Pair: Node 392 (row 8) ↔ Node 439 (row 55) | Text Sim: 0.4876 | Idea Sim: N/A | Assigned Score: 0.4876
+Pair: Node 402 (row 18) ↔ Node 434 (row 50) | Text Sim: 0.3503 | Idea Sim: N/A | Assigned Score: 0.3503
+Pair: Node 424 (row 40) ↔ Node 425 (row 41) | Text Sim: 0.6891 | Idea Sim: N/A | Assigned Score: 0.6891
+Pair: Node 398 (row 14) ↔ Node 412 (row 28) | Text Sim: 0.6012 | Idea Sim: N/A | Assigned Score: 0.6012
+Pair: Node 433 (row 49) ↔ Node 440 (row 56) | Text Sim: 0.8447 | Idea Sim: N/A | Assigned Score: 0.8447
+Pair: Node 389 (row 5) ↔ Node 428 (row 44) | Text Sim: 0.8712 | Idea Sim: N/A | Assigned Score: 0.8712
+Pair: Node 427 (row 43) ↔ Node 438 (row 54) | Text Sim: 0.5421 | Idea Sim: N/A | Assigned Score: 0.5421
+Pair: Node 441 (row 57) ↔ Node 444 (row 60) | Text Sim: 0.4833 | Idea Sim: N/A | Assigned Score: 0.4833
+Pair: Node 386 (row 2) ↔ Node 447 (row 63) | Text Sim: 0.5222 | Idea Sim: N/A | Assigned Score: 0.5222
+Pair: Node 384 (row 0) ↔ Node 395 (row 11) | Text Sim: 0.4530 | Idea Sim: N/A | Assigned Score: 0.4530
+Pair: Node 393 (row 9) ↔ Node 419 (row 35) | Text Sim: 0.4127 | Idea Sim: N/A | Assigned Score: 0.4127
+Pair: Node 394 (row 10) ↔ Node 417 (row 33) | Text Sim: 0.4683 | Idea Sim: N/A | Assigned Score: 0.4683
+Pair: Node 390 (row 6) ↔ Node 416 (row 32) | Text Sim: 0.7014 | Idea Sim: N/A | Assigned Score: 0.7014
+Pair: Node 404 (row 20) ↔ Node 406 (row 22) | Text Sim: 0.6416 | Idea Sim: N/A | Assigned Score: 0.6416
+Pair: Node 422 (row 38) ↔ Node 436 (row 52) | Text Sim: 0.8077 | Idea Sim: N/A | Assigned Score: 0.8077
+Pair: Node 399 (row 15) ↔ Node 435 (row 51) | Text Sim: 0.4265 | Idea Sim: N/A | Assigned Score: 0.4265
+Pair: Node 420 (row 36) ↔ Node 431 (row 47) | Text Sim: 0.6103 | Idea Sim: N/A | Assigned Score: 0.6103
+Pair: Node 413 (row 29) ↔ Node 414 (row 30) | Text Sim: 0.4098 | Idea Sim: N/A | Assigned Score: 0.4098
+Pair: Node 400 (row 16) ↔ Node 405 (row 21) | Text Sim: 0.5167 | Idea Sim: N/A | Assigned Score: 0.5167
+Pair: Node 426 (row 42) ↔ Node 430 (row 46) | Text Sim: 0.4236 | Idea Sim: N/A | Assigned Score: 0.4236
+Pair: Node 410 (row 26) ↔ Node 418 (row 34) | Text Sim: 0.5611 | Idea Sim: N/A | Assigned Score: 0.5611
+Pair: Node 401 (row 17) ↔ Node 429 (row 45) | Text Sim: 0.5865 | Idea Sim: N/A | Assigned Score: 0.5865
+Pair: Node 411 (row 27) ↔ Node 446 (row 62) | Text Sim: 0.4829 | Idea Sim: N/A | Assigned Score: 0.4829
+Pair: Node 388 (row 4) ↔ Node 397 (row 13) | Text Sim: 0.5266 | Idea Sim: N/A | Assigned Score: 0.5266
+Pair: Node 408 (row 24) ↔ Node 445 (row 61) | Text Sim: 0.6323 | Idea Sim: N/A | Assigned Score: 0.6323
+Pair: Node 403 (row 19) ↔ Node 409 (row 25) | Text Sim: 0.4931 | Idea Sim: N/A | Assigned Score: 0.4931
+Pair: Node 423 (row 39) ↔ Node 442 (row 58) | Text Sim: 0.6969 | Idea Sim: N/A | Assigned Score: 0.6969
+Pair: Node 415 (row 31) ↔ Node 432 (row 48) | Text Sim: 0.6730 | Idea Sim: N/A | Assigned Score: 0.6730
+Pair: Node 396 (row 12) ↔ Node 437 (row 53) | Text Sim: 0.4264 | Idea Sim: N/A | Assigned Score: 0.4264
+Pair: Node 407 (row 23) ↔ Node 443 (row 59) | Text Sim: 0.6005 | Idea Sim: N/A | Assigned Score: 0.6005
+[SUMMARY] level 2 pass 1/2
+L2 summaries (7B):   0%|          | 0/64 [00:00<?, ?it/s]Level 2 │ Node 0 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 1 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 2 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 3 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 4 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 5 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 6 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 8 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 9 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 10 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 12 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 14 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 15 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 16 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 17 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 18 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 19 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 20 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 23 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 24 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 26 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 27 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 29 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 31 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 36 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 38 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 39 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 40 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 42 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 43 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 49 │ Summary generation between prompts with entail_2 score: None
+Level 2 │ Node 57 │ Summary generation between prompts with entail_2 score: None
+L2 summaries (7B): 100%|██████████| 64/64 [00:14<00:00,  4.28it/s]
+L2 eval (3B):   0%|          | 0/64 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=False
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=False
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=False
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=False
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=False
+[EVAL-PRE] idx=8 specificity=False
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=False
+[LLM-A-START] idx=9
+[LLM-B-START] idx=9
+[EVAL-PRE] idx=10 specificity=False
+[LLM-A-START] idx=10
+[LLM-B-START] idx=10
+L2 eval (3B):  17%|█▋        | 11/64 [01:05<05:14,  5.93s/it][EVAL-PRE] idx=11 specificity=False
+[EVAL-PRE] idx=12 specificity=False
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+[EVAL-PRE] idx=13 specificity=False
+[EVAL-PRE] idx=14 specificity=False
+[LLM-A-START] idx=14
+[LLM-B-START] idx=14
+[EVAL-PRE] idx=15 specificity=False
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+L2 eval (3B):  17%|█▋        | 11/64 [01:23<05:14,  5.93s/it][EVAL-PRE] idx=16 specificity=False
+[LLM-A-START] idx=16
+[LLM-B-START] idx=16
+[EVAL-PRE] idx=17 specificity=False
+[LLM-A-START] idx=17
+[LLM-B-START] idx=17
+[EVAL-PRE] idx=18 specificity=False
+[LLM-A-START] idx=18
+[LLM-B-START] idx=18
+[EVAL-PRE] idx=19 specificity=False
+[LLM-A-START] idx=19
+[LLM-B-START] idx=19
+[EVAL-PRE] idx=20 specificity=False
+[LLM-A-START] idx=20
+[LLM-B-START] idx=20
+[EVAL-PRE] idx=21 specificity=False
+[EVAL-PRE] idx=22 specificity=False
+[EVAL-PRE] idx=23 specificity=False
+[LLM-A-START] idx=23
+[LLM-B-START] idx=23
+[EVAL-PRE] idx=24 specificity=False
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+L2 eval (3B):  39%|███▉      | 25/64 [02:10<03:20,  5.13s/it][EVAL-PRE] idx=25 specificity=False
+[EVAL-PRE] idx=26 specificity=False
+[LLM-A-START] idx=26
+[LLM-B-START] idx=26
+[EVAL-PRE] idx=27 specificity=False
+[LLM-A-START] idx=27
+[LLM-B-START] idx=27
+[EVAL-PRE] idx=28 specificity=False
+[EVAL-PRE] idx=29 specificity=False
+[LLM-A-START] idx=29
+L2 eval (3B):  39%|███▉      | 25/64 [02:23<03:20,  5.13s/it][LLM-B-START] idx=29
+[EVAL-PRE] idx=30 specificity=False
+[EVAL-PRE] idx=31 specificity=False
+[LLM-A-START] idx=31
+[LLM-B-START] idx=31
+[EVAL-PRE] idx=32 specificity=False
+[EVAL-PRE] idx=33 specificity=False
+[EVAL-PRE] idx=34 specificity=False
+[EVAL-PRE] idx=35 specificity=False
+[EVAL-PRE] idx=36 specificity=False
+[LLM-A-START] idx=36
+[LLM-B-START] idx=36
+[EVAL-PRE] idx=37 specificity=False
+[EVAL-PRE] idx=38 specificity=False
+[LLM-A-START] idx=38
+[LLM-B-START] idx=38
+[EVAL-PRE] idx=39 specificity=False
+[LLM-A-START] idx=39
+[LLM-B-START] idx=39
+[EVAL-PRE] idx=40 specificity=False
+[LLM-A-START] idx=40
+[LLM-B-START] idx=40
+[EVAL-PRE] idx=41 specificity=False
+[EVAL-PRE] idx=42 specificity=False
+[LLM-A-START] idx=42
+[LLM-B-START] idx=42
+[EVAL-PRE] idx=43 specificity=False
+[LLM-A-START] idx=43
+[LLM-B-START] idx=43
+L2 eval (3B):  69%|██████▉   | 44/64 [03:13<01:22,  4.10s/it][EVAL-PRE] idx=44 specificity=False
+[EVAL-PRE] idx=45 specificity=False
+[EVAL-PRE] idx=46 specificity=False
+[EVAL-PRE] idx=47 specificity=False
+[EVAL-PRE] idx=48 specificity=False
+[EVAL-PRE] idx=49 specificity=False
+[LLM-A-START] idx=49
+[LLM-B-START] idx=49
+[EVAL-PRE] idx=50 specificity=False
+[EVAL-PRE] idx=51 specificity=False
+[EVAL-PRE] idx=52 specificity=False
+[EVAL-PRE] idx=53 specificity=False
+[EVAL-PRE] idx=54 specificity=False
+[EVAL-PRE] idx=55 specificity=False
+[EVAL-PRE] idx=56 specificity=False
+[EVAL-PRE] idx=57 specificity=False
+[LLM-A-START] idx=57
+[LLM-B-START] idx=57
+L2 eval (3B):  69%|██████▉   | 44/64 [03:23<01:22,  4.10s/it][EVAL-PRE] idx=58 specificity=False
+[EVAL-PRE] idx=59 specificity=False
+[EVAL-PRE] idx=60 specificity=False
+[EVAL-PRE] idx=61 specificity=False
+[EVAL-PRE] idx=62 specificity=False
+[EVAL-PRE] idx=63 specificity=False
+L2 eval (3B): 100%|██████████| 64/64 [03:25<00:00,  3.21s/it]
+This work focuses on improving deep neural networks for robust and reliable performance in dense visual applications using advanced optimization and detection methods.
+0.75
+[SUMMARY] level 2 pass 2/2
+L2 summaries (7B):   0%|          | 0/64 [00:00<?, ?it/s]Level 2 │ Node 4 │ Summary generation between prompts with entail_2 score: 0.4
+Level 2 │ Node 8 │ Summary generation between prompts with entail_2 score: 0.3
+Level 2 │ Node 10 │ Summary generation between prompts with entail_2 score: 0.3
+Level 2 │ Node 24 │ Summary generation between prompts with entail_2 score: 0.3
+Level 2 │ Node 27 │ Summary generation between prompts with entail_2 score: 0.3
+Level 2 │ Node 29 │ Summary generation between prompts with entail_2 score: 0.3
+Level 2 │ Node 39 │ Summary generation between prompts with entail_2 score: 0.4
+L2 summaries (7B): 100%|██████████| 64/64 [00:02<00:00, 21.46it/s]
+L2 eval (3B):   0%|          | 0/64 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[EVAL-PRE] idx=1 specificity=False
+[EVAL-PRE] idx=2 specificity=False
+[EVAL-PRE] idx=3 specificity=False
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[EVAL-PRE] idx=6 specificity=False
+[EVAL-PRE] idx=7 specificity=False
+[EVAL-PRE] idx=8 specificity=False
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=False
+[EVAL-PRE] idx=10 specificity=False
+[LLM-A-START] idx=10
+[LLM-B-START] idx=10
+[EVAL-PRE] idx=11 specificity=False
+[EVAL-PRE] idx=12 specificity=False
+[EVAL-PRE] idx=13 specificity=False
+[EVAL-PRE] idx=14 specificity=False
+[EVAL-PRE] idx=15 specificity=False
+[EVAL-PRE] idx=16 specificity=False
+[EVAL-PRE] idx=17 specificity=False
+[EVAL-PRE] idx=18 specificity=False
+[EVAL-PRE] idx=19 specificity=False
+[EVAL-PRE] idx=20 specificity=False
+[EVAL-PRE] idx=21 specificity=False
+[EVAL-PRE] idx=22 specificity=False
+[EVAL-PRE] idx=23 specificity=False
+[EVAL-PRE] idx=24 specificity=False
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+[EVAL-PRE] idx=25 specificity=False
+[EVAL-PRE] idx=26 specificity=False
+[EVAL-PRE] idx=27 specificity=False
+[LLM-A-START] idx=27
+[LLM-B-START] idx=27
+[EVAL-PRE] idx=28 specificity=False
+[EVAL-PRE] idx=29 specificity=False
+[LLM-A-START] idx=29
+[LLM-B-START] idx=29
+[EVAL-PRE] idx=30 specificity=False
+[EVAL-PRE] idx=31 specificity=False
+[EVAL-PRE] idx=32 specificity=False
+[EVAL-PRE] idx=33 specificity=False
+[EVAL-PRE] idx=34 specificity=False
+[EVAL-PRE] idx=35 specificity=False
+[EVAL-PRE] idx=36 specificity=False
+[EVAL-PRE] idx=37 specificity=False
+[EVAL-PRE] idx=38 specificity=False
+[EVAL-PRE] idx=39 specificity=False
+[LLM-A-START] idx=39
+[LLM-B-START] idx=39
+[EVAL-PRE] idx=40 specificity=False
+[EVAL-PRE] idx=41 specificity=False
+[EVAL-PRE] idx=42 specificity=False
+[EVAL-PRE] idx=43 specificity=False
+[EVAL-PRE] idx=44 specificity=False
+[EVAL-PRE] idx=45 specificity=False
+[EVAL-PRE] idx=46 specificity=False
+[EVAL-PRE] idx=47 specificity=False
+[EVAL-PRE] idx=48 specificity=False
+[EVAL-PRE] idx=49 specificity=False
+[EVAL-PRE] idx=50 specificity=False
+[EVAL-PRE] idx=51 specificity=False
+[EVAL-PRE] idx=52 specificity=False
+[EVAL-PRE] idx=53 specificity=False
+[EVAL-PRE] idx=54 specificity=False
+[EVAL-PRE] idx=55 specificity=False
+[EVAL-PRE] idx=56 specificity=False
+[EVAL-PRE] idx=57 specificity=False
+[EVAL-PRE] idx=58 specificity=False
+[EVAL-PRE] idx=59 specificity=False
+[EVAL-PRE] idx=60 specificity=False
+[EVAL-PRE] idx=61 specificity=False
+[EVAL-PRE] idx=62 specificity=False
+[EVAL-PRE] idx=63 specificity=False
+L2 eval (3B): 100%|██████████| 64/64 [00:40<00:00,  1.59it/s]
+This work focuses on improving deep neural networks for robust and reliable performance in dense visual applications using advanced optimization and detection methods.
+0.75
+L2 specificity (3B):   0%|          | 0/64 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=True
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=True
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=True
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=True
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=True
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=True
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=True
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=True
+[LLM-A-START] idx=7
+[LLM-B-START] idx=7
+[EVAL-PRE] idx=8 specificity=True
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=True
+[LLM-A-START] idx=9
+[LLM-B-START] idx=9
+L2 specificity (3B):  16%|█▌        | 10/64 [01:01<05:33,  6.18s/it][EVAL-PRE] idx=10 specificity=True
+[LLM-A-START] idx=10
+[LLM-B-START] idx=10
+[EVAL-PRE] idx=11 specificity=True
+[LLM-A-START] idx=11
+[LLM-B-START] idx=11
+L2 specificity (3B):  16%|█▌        | 10/64 [01:14<05:33,  6.18s/it][EVAL-PRE] idx=12 specificity=True
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+[EVAL-PRE] idx=13 specificity=True
+[LLM-A-START] idx=13
+[LLM-B-START] idx=13
+[EVAL-PRE] idx=14 specificity=True
+[LLM-A-START] idx=14
+[LLM-B-START] idx=14
+[EVAL-PRE] idx=15 specificity=True
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+[EVAL-PRE] idx=16 specificity=True
+[LLM-A-START] idx=16
+[LLM-B-START] idx=16
+[EVAL-PRE] idx=17 specificity=True
+[LLM-A-START] idx=17
+[LLM-B-START] idx=17
+[EVAL-PRE] idx=18 specificity=True
+[LLM-A-START] idx=18
+[LLM-B-START] idx=18
+[EVAL-PRE] idx=19 specificity=True
+[LLM-A-START] idx=19
+[LLM-B-START] idx=19
+L2 specificity (3B):  31%|███▏      | 20/64 [02:02<04:29,  6.12s/it][EVAL-PRE] idx=20 specificity=True
+[LLM-A-START] idx=20
+[LLM-B-START] idx=20
+[EVAL-PRE] idx=21 specificity=True
+[LLM-A-START] idx=21
+[LLM-B-START] idx=21
+L2 specificity (3B):  31%|███▏      | 20/64 [02:14<04:29,  6.12s/it][EVAL-PRE] idx=22 specificity=True
+[LLM-A-START] idx=22
+[LLM-B-START] idx=22
+[EVAL-PRE] idx=23 specificity=True
+[LLM-A-START] idx=23
+[LLM-B-START] idx=23
+[EVAL-PRE] idx=24 specificity=True
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+[EVAL-PRE] idx=25 specificity=True
+[LLM-A-START] idx=25
+[LLM-B-START] idx=25
+[EVAL-PRE] idx=26 specificity=True
+[LLM-A-START] idx=26
+[LLM-B-START] idx=26
+[EVAL-PRE] idx=27 specificity=True
+[LLM-A-START] idx=27
+[LLM-B-START] idx=27
+[EVAL-PRE] idx=28 specificity=True
+[LLM-A-START] idx=28
+[LLM-B-START] idx=28
+[EVAL-PRE] idx=29 specificity=True
+[LLM-A-START] idx=29
+[LLM-B-START] idx=29
+L2 specificity (3B):  47%|████▋     | 30/64 [03:04<03:28,  6.13s/it][EVAL-PRE] idx=30 specificity=True
+[LLM-A-START] idx=30
+[LLM-B-START] idx=30
+[EVAL-PRE] idx=31 specificity=True
+[LLM-A-START] idx=31
+[LLM-B-START] idx=31
+[AUTO-SAVE-15M] Attempt at 22:23:22...
+[AUTO-SAVE-15M] Saved to /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/results/tree.json at 22:23:22 (took 0.1s)
+L2 specificity (3B):  47%|████▋     | 30/64 [03:14<03:28,  6.13s/it][EVAL-PRE] idx=32 specificity=True
+[LLM-A-START] idx=32
+[LLM-B-START] idx=32
+[EVAL-PRE] idx=33 specificity=True
+[LLM-A-START] idx=33
+[LLM-B-START] idx=33
+[EVAL-PRE] idx=34 specificity=True
+[LLM-A-START] idx=34
+[LLM-B-START] idx=34
+[EVAL-PRE] idx=35 specificity=True
+[LLM-A-START] idx=35
+[LLM-B-START] idx=35
+[EVAL-PRE] idx=36 specificity=True
+[LLM-A-START] idx=36
+[LLM-B-START] idx=36
+[EVAL-PRE] idx=37 specificity=True
+[LLM-A-START] idx=37
+[LLM-B-START] idx=37
+[EVAL-PRE] idx=38 specificity=True
+[LLM-A-START] idx=38
+[LLM-B-START] idx=38
+[EVAL-PRE] idx=39 specificity=True
+[LLM-A-START] idx=39
+[LLM-B-START] idx=39
+L2 specificity (3B):  62%|██████▎   | 40/64 [04:04<02:26,  6.10s/it][EVAL-PRE] idx=40 specificity=True
+[LLM-A-START] idx=40
+[LLM-B-START] idx=40
+[EVAL-PRE] idx=41 specificity=True
+[LLM-A-START] idx=41
+[LLM-B-START] idx=41
+[EVAL-PRE] idx=42 specificity=True
+[LLM-A-START] idx=42
+[LLM-B-START] idx=42
+[EVAL-PRE] idx=43 specificity=True
+[LLM-A-START] idx=43
+L2 specificity (3B):  62%|██████▎   | 40/64 [04:24<02:26,  6.10s/it][LLM-B-START] idx=43
+[EVAL-PRE] idx=44 specificity=True
+[LLM-A-START] idx=44
+[LLM-B-START] idx=44
+[EVAL-PRE] idx=45 specificity=True
+[LLM-A-START] idx=45
+[LLM-B-START] idx=45
+[EVAL-PRE] idx=46 specificity=True
+[LLM-A-START] idx=46
+[LLM-B-START] idx=46
+[EVAL-PRE] idx=47 specificity=True
+[LLM-A-START] idx=47
+[LLM-B-START] idx=47
+[EVAL-PRE] idx=48 specificity=True
+[LLM-A-START] idx=48
+[LLM-B-START] idx=48
+[EVAL-PRE] idx=49 specificity=True
+[LLM-A-START] idx=49
+[LLM-B-START] idx=49
+L2 specificity (3B):  78%|███████▊  | 50/64 [05:07<01:26,  6.18s/it][EVAL-PRE] idx=50 specificity=True
+[LLM-A-START] idx=50
+[LLM-B-START] idx=50
+[EVAL-PRE] idx=51 specificity=True
+[LLM-A-START] idx=51
+[LLM-B-START] idx=51
+[EVAL-PRE] idx=52 specificity=True
+[LLM-A-START] idx=52
+[LLM-B-START] idx=52
+L2 specificity (3B):  78%|███████▊  | 50/64 [05:24<01:26,  6.18s/it][EVAL-PRE] idx=53 specificity=True
+[LLM-A-START] idx=53
+[LLM-B-START] idx=53
+[EVAL-PRE] idx=54 specificity=True
+[LLM-A-START] idx=54
+[LLM-B-START] idx=54
+[EVAL-PRE] idx=55 specificity=True
+[LLM-A-START] idx=55
+[LLM-B-START] idx=55
+[EVAL-PRE] idx=56 specificity=True
+[LLM-A-START] idx=56
+[LLM-B-START] idx=56
+[EVAL-PRE] idx=57 specificity=True
+[LLM-A-START] idx=57
+[LLM-B-START] idx=57
+[EVAL-PRE] idx=58 specificity=True
+[LLM-A-START] idx=58
+[LLM-B-START] idx=58
+[EVAL-PRE] idx=59 specificity=True
+[LLM-A-START] idx=59
+[LLM-B-START] idx=59
+L2 specificity (3B):  94%|█████████▍| 60/64 [06:10<00:24,  6.23s/it][EVAL-PRE] idx=60 specificity=True
+[LLM-A-START] idx=60
+[LLM-B-START] idx=60
+[EVAL-PRE] idx=61 specificity=True
+[LLM-A-START] idx=61
+[LLM-B-START] idx=61
+[EVAL-PRE] idx=62 specificity=True
+[LLM-A-START] idx=62
+[LLM-B-START] idx=62
+L2 specificity (3B):  94%|█████████▍| 60/64 [06:24<00:24,  6.23s/it][EVAL-PRE] idx=63 specificity=True
+[LLM-A-START] idx=63
+[LLM-B-START] idx=63
+L2 specificity (3B): 100%|██████████| 64/64 [06:34<00:00,  6.16s/it]
+Level 2 │ total: 64 │ survivors: 32
+Getting stat for level 2
+Adding additional edges between nodes and parents for level 2 and 3
+[PROGRESS] level 2 done -> 3 level(s) finished, next level has 32 node(s)
+[HEALTH] vLLM OK, processing level 3 (32 nodes, stage 'start')
+Loading SentenceTransformer model: all-mpnet-base-v2
+
+Processing rows:
+
+Total active rows: 32
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+Encoding the corpus. This might take a while...
+Encoding sentences:   0%|          | 0/32 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 81.10it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 141.22it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 141.98it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.32it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.07it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.73it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.52it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.30it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.37it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.40it/s]
+Encoding sentences:  34%|███▍      | 11/32 [00:00<00:00, 101.96it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.08it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.92it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.28it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.35it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.35it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.82it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.64it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 144.75it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.60it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.89it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.02it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.44it/s]
+Encoding sentences:  72%|███████▏  | 23/32 [00:00<00:00, 107.77it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 153.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.43it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.75it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 145.03it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 143.99it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.81it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.76it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.23it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 146.95it/s]
+Encoding sentences: 100%|██████████| 32/32 [00:00<00:00, 108.92it/s]
+Storing embeddings on disk...
+Embeddings stored successfully
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 32 points to 2 centroids: please provide at least 78 training points
+Loading SentenceTransformer model: all-mpnet-base-v2 on device=cpu (USE_CUDA=False, cuda_available=True)
+do_custom:  False
+level_is_zero:  False
+
+Processing rows:
+
+Total active rows: 32
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+[PHASE] Loading embeddings from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/outputs/all-mpnet-base-v2_embeddings.pkl
+Loading precomputed embeddings...
+Embeddings loaded successfully
+[PHASE] Loaded 32 sentences
+[PHASE] Computing similarity matrix 32x32
+[LEAF-AWARE] level 3: sim = 0.625 * cos(text) + 0.375 * cos(mean leaf emb), 32 nodes
+[PHASE] Building similarity graph for 32 nodes
+[TOPK] Top-K mode (K=30, N=32)
+[TOPK] Top-K graph built: nodes=32 edges=476 (dense would be 496)
+
+Running blossom algorithm
+[PHASE] Running blossom max_weight_matching (this is the slow O(N^3) step — patience)
+[PHASE] Blossom done in 0.0s — 16 pairs matched
+
+ID mapping: {0: 448, 1: 449, 2: 450, 3: 451, 4: 452, 5: 453, 6: 454, 7: 455, 8: 456, 9: 457, 10: 458, 11: 459, 12: 460, 13: 461, 14: 462, 15: 463, 16: 464, 17: 465, 18: 466, 19: 467, 20: 468, 21: 469, 22: 470, 23: 471, 24: 472, 25: 473, 26: 474, 27: 475, 28: 476, 29: 477, 30: 478, 31: 479}
+
+Writing results:
+Pair: Node 469 (row 21) ↔ Node 470 (row 22) | Text Sim: 0.4924 | Idea Sim: N/A | Assigned Score: 0.4924
+Pair: Node 475 (row 27) ↔ Node 478 (row 30) | Text Sim: 0.7436 | Idea Sim: N/A | Assigned Score: 0.7436
+Pair: Node 449 (row 1) ↔ Node 459 (row 11) | Text Sim: 0.5726 | Idea Sim: N/A | Assigned Score: 0.5726
+Pair: Node 461 (row 13) ↔ Node 474 (row 26) | Text Sim: 0.6604 | Idea Sim: N/A | Assigned Score: 0.6604
+Pair: Node 448 (row 0) ↔ Node 467 (row 19) | Text Sim: 0.6438 | Idea Sim: N/A | Assigned Score: 0.6438
+Pair: Node 455 (row 7) ↔ Node 464 (row 16) | Text Sim: 0.4881 | Idea Sim: N/A | Assigned Score: 0.4881
+Pair: Node 451 (row 3) ↔ Node 458 (row 10) | Text Sim: 0.5891 | Idea Sim: N/A | Assigned Score: 0.5891
+Pair: Node 472 (row 24) ↔ Node 477 (row 29) | Text Sim: 0.5745 | Idea Sim: N/A | Assigned Score: 0.5745
+Pair: Node 460 (row 12) ↔ Node 471 (row 23) | Text Sim: 0.6361 | Idea Sim: N/A | Assigned Score: 0.6361
+Pair: Node 465 (row 17) ↔ Node 473 (row 25) | Text Sim: 0.7171 | Idea Sim: N/A | Assigned Score: 0.7171
+Pair: Node 453 (row 5) ↔ Node 454 (row 6) | Text Sim: 0.7949 | Idea Sim: N/A | Assigned Score: 0.7949
+Pair: Node 450 (row 2) ↔ Node 466 (row 18) | Text Sim: 0.4079 | Idea Sim: N/A | Assigned Score: 0.4079
+Pair: Node 456 (row 8) ↔ Node 476 (row 28) | Text Sim: 0.3371 | Idea Sim: N/A | Assigned Score: 0.3371
+Pair: Node 462 (row 14) ↔ Node 479 (row 31) | Text Sim: 0.6275 | Idea Sim: N/A | Assigned Score: 0.6275
+Pair: Node 463 (row 15) ↔ Node 468 (row 20) | Text Sim: 0.4369 | Idea Sim: N/A | Assigned Score: 0.4369
+Pair: Node 452 (row 4) ↔ Node 457 (row 9) | Text Sim: 0.5590 | Idea Sim: N/A | Assigned Score: 0.5590
+[SUMMARY] level 3 pass 1/2
+L3 summaries (7B):   0%|          | 0/32 [00:00<?, ?it/s]Level 3 │ Node 0 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 1 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 2 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 3 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 4 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 5 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 7 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 8 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 12 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 13 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 14 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 15 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 17 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 21 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 24 │ Summary generation between prompts with entail_2 score: None
+Level 3 │ Node 27 │ Summary generation between prompts with entail_2 score: None
+L3 summaries (7B): 100%|██████████| 32/32 [00:07<00:00,  4.20it/s]
+L3 eval (3B):   0%|          | 0/32 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=False
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=False
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=False
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=False
+[EVAL-PRE] idx=7 specificity=False
+[LLM-A-START] idx=7
+[LLM-B-START] idx=7
+[EVAL-PRE] idx=8 specificity=False
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=False
+[EVAL-PRE] idx=10 specificity=False
+[EVAL-PRE] idx=11 specificity=False
+[EVAL-PRE] idx=12 specificity=False
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+[EVAL-PRE] idx=13 specificity=False
+[LLM-A-START] idx=13
+[LLM-B-START] idx=13
+L3 eval (3B):  44%|████▍     | 14/32 [01:01<01:18,  4.37s/it][EVAL-PRE] idx=14 specificity=False
+[LLM-A-START] idx=14
+[LLM-B-START] idx=14
+[EVAL-PRE] idx=15 specificity=False
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+L3 eval (3B):  44%|████▍     | 14/32 [01:11<01:18,  4.37s/it][EVAL-PRE] idx=16 specificity=False
+[EVAL-PRE] idx=17 specificity=False
+[LLM-A-START] idx=17
+[LLM-B-START] idx=17
+[EVAL-PRE] idx=18 specificity=False
+[EVAL-PRE] idx=19 specificity=False
+[EVAL-PRE] idx=20 specificity=False
+[EVAL-PRE] idx=21 specificity=False
+[LLM-A-START] idx=21
+[LLM-B-START] idx=21
+[EVAL-PRE] idx=22 specificity=False
+[EVAL-PRE] idx=23 specificity=False
+[EVAL-PRE] idx=24 specificity=False
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+[EVAL-PRE] idx=25 specificity=False
+[EVAL-PRE] idx=26 specificity=False
+[EVAL-PRE] idx=27 specificity=False
+[LLM-A-START] idx=27
+[LLM-B-START] idx=27
+[EVAL-PRE] idx=28 specificity=False
+[EVAL-PRE] idx=29 specificity=False
+[EVAL-PRE] idx=30 specificity=False
+[EVAL-PRE] idx=31 specificity=False
+L3 eval (3B): 100%|██████████| 32/32 [01:39<00:00,  3.12s/it]
+This work examines optimization techniques and model enhancements for deep neural networks to improve their performance in dense visual applications.
+0.6
+[SUMMARY] level 3 pass 2/2
+L3 summaries (7B):   0%|          | 0/32 [00:00<?, ?it/s]Level 3 │ Node 13 │ Summary generation between prompts with entail_2 score: 0.4
+Level 3 │ Node 17 │ Summary generation between prompts with entail_2 score: 0.25
+Level 3 │ Node 24 │ Summary generation between prompts with entail_2 score: 0.4
+L3 summaries (7B): 100%|██████████| 32/32 [00:01<00:00, 22.50it/s]
+L3 eval (3B):   0%|          | 0/32 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[EVAL-PRE] idx=1 specificity=False
+[EVAL-PRE] idx=2 specificity=False
+[EVAL-PRE] idx=3 specificity=False
+[EVAL-PRE] idx=4 specificity=False
+[EVAL-PRE] idx=5 specificity=False
+[EVAL-PRE] idx=6 specificity=False
+[EVAL-PRE] idx=7 specificity=False
+[EVAL-PRE] idx=8 specificity=False
+[EVAL-PRE] idx=9 specificity=False
+[EVAL-PRE] idx=10 specificity=False
+[EVAL-PRE] idx=11 specificity=False
+[EVAL-PRE] idx=12 specificity=False
+[EVAL-PRE] idx=13 specificity=False
+[LLM-A-START] idx=13
+[LLM-B-START] idx=13
+[EVAL-PRE] idx=14 specificity=False
+[EVAL-PRE] idx=15 specificity=False
+[EVAL-PRE] idx=16 specificity=False
+[EVAL-PRE] idx=17 specificity=False
+[LLM-A-START] idx=17
+[LLM-B-START] idx=17
+[EVAL-PRE] idx=18 specificity=False
+[EVAL-PRE] idx=19 specificity=False
+[EVAL-PRE] idx=20 specificity=False
+[EVAL-PRE] idx=21 specificity=False
+[EVAL-PRE] idx=22 specificity=False
+[EVAL-PRE] idx=23 specificity=False
+[EVAL-PRE] idx=24 specificity=False
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+[EVAL-PRE] idx=25 specificity=False
+[EVAL-PRE] idx=26 specificity=False
+[EVAL-PRE] idx=27 specificity=False
+[EVAL-PRE] idx=28 specificity=False
+[EVAL-PRE] idx=29 specificity=False
+[EVAL-PRE] idx=30 specificity=False
+[EVAL-PRE] idx=31 specificity=False
+L3 eval (3B): 100%|██████████| 32/32 [00:19<00:00,  1.65it/s]
+This work examines optimization techniques and model enhancements for deep neural networks to improve their performance in dense visual applications.
+0.6
+L3 specificity (3B):   0%|          | 0/32 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=True
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=True
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=True
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=True
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=True
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=True
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=True
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=True
+[LLM-A-START] idx=7
+[LLM-B-START] idx=7
+[EVAL-PRE] idx=8 specificity=True
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=True
+[LLM-A-START] idx=9
+[LLM-B-START] idx=9
+L3 specificity (3B):  31%|███▏      | 10/32 [01:04<02:22,  6.47s/it][EVAL-PRE] idx=10 specificity=True
+[LLM-A-START] idx=10
+[LLM-B-START] idx=10
+[EVAL-PRE] idx=11 specificity=True
+[LLM-A-START] idx=11
+[LLM-B-START] idx=11
+[EVAL-PRE] idx=12 specificity=True
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+L3 specificity (3B):  31%|███▏      | 10/32 [01:20<02:22,  6.47s/it][EVAL-PRE] idx=13 specificity=True
+[LLM-A-START] idx=13
+[LLM-B-START] idx=13
+[EVAL-PRE] idx=14 specificity=True
+[LLM-A-START] idx=14
+[LLM-B-START] idx=14
+[EVAL-PRE] idx=15 specificity=True
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+[EVAL-PRE] idx=16 specificity=True
+[LLM-A-START] idx=16
+[LLM-B-START] idx=16
+[EVAL-PRE] idx=17 specificity=True
+[LLM-A-START] idx=17
+[LLM-B-START] idx=17
+[EVAL-PRE] idx=18 specificity=True
+[LLM-A-START] idx=18
+[LLM-B-START] idx=18
+[EVAL-PRE] idx=19 specificity=True
+[LLM-A-START] idx=19
+[LLM-B-START] idx=19
+L3 specificity (3B):  62%|██████▎   | 20/32 [02:07<01:16,  6.34s/it][EVAL-PRE] idx=20 specificity=True
+[LLM-A-START] idx=20
+[LLM-B-START] idx=20
+[EVAL-PRE] idx=21 specificity=True
+[LLM-A-START] idx=21
+[LLM-B-START] idx=21
+[EVAL-PRE] idx=22 specificity=True
+[LLM-A-START] idx=22
+L3 specificity (3B):  62%|██████▎   | 20/32 [02:20<01:16,  6.34s/it][LLM-B-START] idx=22
+[EVAL-PRE] idx=23 specificity=True
+[LLM-A-START] idx=23
+[LLM-B-START] idx=23
+[EVAL-PRE] idx=24 specificity=True
+[LLM-A-START] idx=24
+[LLM-B-START] idx=24
+[EVAL-PRE] idx=25 specificity=True
+[LLM-A-START] idx=25
+[LLM-B-START] idx=25
+[EVAL-PRE] idx=26 specificity=True
+[LLM-A-START] idx=26
+[LLM-B-START] idx=26
+[EVAL-PRE] idx=27 specificity=True
+[LLM-A-START] idx=27
+[LLM-B-START] idx=27
+[EVAL-PRE] idx=28 specificity=True
+[LLM-A-START] idx=28
+[LLM-B-START] idx=28
+[EVAL-PRE] idx=29 specificity=True
+[LLM-A-START] idx=29
+[LLM-B-START] idx=29
+L3 specificity (3B):  94%|█████████▍| 30/32 [03:08<00:12,  6.26s/it][EVAL-PRE] idx=30 specificity=True
+[LLM-A-START] idx=30
+[LLM-B-START] idx=30
+[EVAL-PRE] idx=31 specificity=True
+[LLM-A-START] idx=31
+[LLM-B-START] idx=31
+L3 specificity (3B):  94%|█████████▍| 30/32 [03:20<00:12,  6.26s/it]L3 specificity (3B): 100%|██████████| 32/32 [03:21<00:00,  6.31s/it]
+Level 3 │ total: 32 │ survivors: 16
+Getting stat for level 3
+Adding additional edges between nodes and parents for level 3 and 4
+[PROGRESS] level 3 done -> 4 level(s) finished, next level has 16 node(s)
+[HEALTH] vLLM OK, processing level 4 (16 nodes, stage 'start')
+Loading SentenceTransformer model: all-mpnet-base-v2
+
+Processing rows:
+
+Total active rows: 16
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Encoding the corpus. This might take a while...
+Encoding sentences:   0%|          | 0/16 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 100.82it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.44it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.70it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.81it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.97it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 147.77it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.53it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.24it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.53it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.66it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.00it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 140.05it/s]
+Encoding sentences:  75%|███████▌  | 12/16 [00:00<00:00, 111.67it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.15it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 152.07it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.03it/s]
+Encoding sentences: 100%|██████████| 16/16 [00:00<00:00, 112.90it/s]
+Storing embeddings on disk...
+Embeddings stored successfully
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 16 points to 2 centroids: please provide at least 78 training points
+Loading SentenceTransformer model: all-mpnet-base-v2 on device=cpu (USE_CUDA=False, cuda_available=True)
+do_custom:  False
+level_is_zero:  False
+
+Processing rows:
+
+Total active rows: 16
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+[PHASE] Loading embeddings from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/outputs/all-mpnet-base-v2_embeddings.pkl
+Loading precomputed embeddings...
+Embeddings loaded successfully
+[PHASE] Loaded 16 sentences
+[PHASE] Computing similarity matrix 16x16
+[LEAF-AWARE] level 4: sim = 0.500 * cos(text) + 0.500 * cos(mean leaf emb), 16 nodes
+[PHASE] Building similarity graph for 16 nodes
+[TOPK] Dense mode (top_k=30, N=16)
+[TOPK] Dense graph built: nodes=16 edges=120
+
+Running blossom algorithm
+[PHASE] Running blossom max_weight_matching (this is the slow O(N^3) step — patience)
+[PHASE] Blossom done in 0.0s — 8 pairs matched
+
+ID mapping: {0: 480, 1: 481, 2: 482, 3: 483, 4: 484, 5: 485, 6: 486, 7: 487, 8: 488, 9: 489, 10: 490, 11: 491, 12: 492, 13: 493, 14: 494, 15: 495}
+
+Writing results:
+Pair: Node 489 (row 9) ↔ Node 490 (row 10) | Text Sim: 0.5838 | Idea Sim: N/A | Assigned Score: 0.5838
+Pair: Node 484 (row 4) ↔ Node 485 (row 5) | Text Sim: 0.7937 | Idea Sim: N/A | Assigned Score: 0.7937
+Pair: Node 486 (row 6) ↔ Node 491 (row 11) | Text Sim: 0.5591 | Idea Sim: N/A | Assigned Score: 0.5591
+Pair: Node 493 (row 13) ↔ Node 494 (row 14) | Text Sim: 0.4970 | Idea Sim: N/A | Assigned Score: 0.4970
+Pair: Node 480 (row 0) ↔ Node 482 (row 2) | Text Sim: 0.6493 | Idea Sim: N/A | Assigned Score: 0.6493
+Pair: Node 483 (row 3) ↔ Node 488 (row 8) | Text Sim: 0.5208 | Idea Sim: N/A | Assigned Score: 0.5208
+Pair: Node 481 (row 1) ↔ Node 487 (row 7) | Text Sim: 0.5272 | Idea Sim: N/A | Assigned Score: 0.5272
+Pair: Node 492 (row 12) ↔ Node 495 (row 15) | Text Sim: 0.7276 | Idea Sim: N/A | Assigned Score: 0.7276
+[SUMMARY] level 4 pass 1/2
+L4 summaries (7B):   0%|          | 0/16 [00:00<?, ?it/s]Level 4 │ Node 0 │ Summary generation between prompts with entail_2 score: None
+Level 4 │ Node 1 │ Summary generation between prompts with entail_2 score: None
+Level 4 │ Node 3 │ Summary generation between prompts with entail_2 score: None
+Level 4 │ Node 4 │ Summary generation between prompts with entail_2 score: None
+Level 4 │ Node 6 │ Summary generation between prompts with entail_2 score: None
+Level 4 │ Node 9 │ Summary generation between prompts with entail_2 score: None
+Level 4 │ Node 12 │ Summary generation between prompts with entail_2 score: None
+Level 4 │ Node 13 │ Summary generation between prompts with entail_2 score: None
+L4 summaries (7B): 100%|██████████| 16/16 [00:03<00:00,  4.33it/s]
+L4 eval (3B):   0%|          | 0/16 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=False
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=False
+[EVAL-PRE] idx=3 specificity=False
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[EVAL-PRE] idx=6 specificity=False
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=False
+[EVAL-PRE] idx=8 specificity=False
+[EVAL-PRE] idx=9 specificity=False
+[LLM-A-START] idx=9
+[LLM-B-START] idx=9
+[EVAL-PRE] idx=10 specificity=False
+[EVAL-PRE] idx=11 specificity=False
+[EVAL-PRE] idx=12 specificity=False
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+[EVAL-PRE] idx=13 specificity=False
+[LLM-A-START] idx=13
+[LLM-B-START] idx=13
+[EVAL-PRE] idx=14 specificity=False
+[EVAL-PRE] idx=15 specificity=False
+L4 eval (3B): 100%|██████████| 16/16 [00:51<00:00,  3.25s/it]
+This work investigates optimization techniques and methods to enhance the performance and efficiency of deep neural networks and machine learning models in various computational tasks.
+0.85
+[SUMMARY] level 4 pass 2/2
+L4 summaries (7B):   0%|          | 0/16 [00:00<?, ?it/s]Level 4 │ Node 1 │ Summary generation between prompts with entail_2 score: 0.3
+Level 4 │ Node 3 │ Summary generation between prompts with entail_2 score: 0.3
+Level 4 │ Node 6 │ Summary generation between prompts with entail_2 score: 0.25
+L4 summaries (7B): 100%|██████████| 16/16 [00:01<00:00, 11.40it/s]
+L4 eval (3B):   0%|          | 0/16 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[EVAL-PRE] idx=1 specificity=False
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=False
+[EVAL-PRE] idx=3 specificity=False
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=False
+[EVAL-PRE] idx=5 specificity=False
+[EVAL-PRE] idx=6 specificity=False
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=False
+[EVAL-PRE] idx=8 specificity=False
+[EVAL-PRE] idx=9 specificity=False
+[EVAL-PRE] idx=10 specificity=False
+[EVAL-PRE] idx=11 specificity=False
+[EVAL-PRE] idx=12 specificity=False
+[EVAL-PRE] idx=13 specificity=False
+[EVAL-PRE] idx=14 specificity=False
+[EVAL-PRE] idx=15 specificity=False
+L4 eval (3B): 100%|██████████| 16/16 [00:19<00:00,  1.21s/it]
+This work investigates optimization techniques and methods to enhance the performance and efficiency of deep neural networks and machine learning models in various computational tasks.
+0.85
+L4 specificity (3B):   0%|          | 0/16 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=True
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=True
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=True
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=True
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=True
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=True
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=True
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=True
+[LLM-A-START] idx=7
+[LLM-B-START] idx=7
+[EVAL-PRE] idx=8 specificity=True
+[LLM-A-START] idx=8
+[LLM-B-START] idx=8
+[EVAL-PRE] idx=9 specificity=True
+[LLM-A-START] idx=9
+[LLM-B-START] idx=9
+L4 specificity (3B):  62%|██████▎   | 10/16 [01:01<00:36,  6.13s/it][EVAL-PRE] idx=10 specificity=True
+[LLM-A-START] idx=10
+[LLM-B-START] idx=10
+[EVAL-PRE] idx=11 specificity=True
+[LLM-A-START] idx=11
+[LLM-B-START] idx=11
+L4 specificity (3B):  62%|██████▎   | 10/16 [01:11<00:36,  6.13s/it][EVAL-PRE] idx=12 specificity=True
+[LLM-A-START] idx=12
+[LLM-B-START] idx=12
+[EVAL-PRE] idx=13 specificity=True
+[LLM-A-START] idx=13
+[LLM-B-START] idx=13
+[EVAL-PRE] idx=14 specificity=True
+[LLM-A-START] idx=14
+[LLM-B-START] idx=14
+[EVAL-PRE] idx=15 specificity=True
+[LLM-A-START] idx=15
+[LLM-B-START] idx=15
+L4 specificity (3B): 100%|██████████| 16/16 [01:38<00:00,  6.17s/it]
+Level 4 │ total: 16 │ survivors: 8
+Getting stat for level 4
+Adding additional edges between nodes and parents for level 4 and 5
+[PROGRESS] level 4 done -> 5 level(s) finished, next level has 8 node(s)
+[HEALTH] vLLM OK, processing level 5 (8 nodes, stage 'start')
+Loading SentenceTransformer model: all-mpnet-base-v2
+
+Processing rows:
+
+Total active rows: 8
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7]
+Encoding the corpus. This might take a while...
+Encoding sentences:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 125.71it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.90it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.45it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.29it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.62it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.50it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.22it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 150.03it/s]
+Encoding sentences: 100%|██████████| 8/8 [00:00<00:00, 114.09it/s]
+Storing embeddings on disk...
+Embeddings stored successfully
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 8 points to 2 centroids: please provide at least 78 training points
+Loading SentenceTransformer model: all-mpnet-base-v2 on device=cpu (USE_CUDA=False, cuda_available=True)
+do_custom:  False
+level_is_zero:  False
+
+Processing rows:
+
+Total active rows: 8
+Active row numbers: [0, 1, 2, 3, 4, 5, 6, 7]
+[PHASE] Loading embeddings from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/outputs/all-mpnet-base-v2_embeddings.pkl
+Loading precomputed embeddings...
+Embeddings loaded successfully
+[PHASE] Loaded 8 sentences
+[PHASE] Computing similarity matrix 8x8
+[LEAF-AWARE] level 5: sim = 0.375 * cos(text) + 0.625 * cos(mean leaf emb), 8 nodes
+[PHASE] Building similarity graph for 8 nodes
+[TOPK] Dense mode (top_k=30, N=8)
+[TOPK] Dense graph built: nodes=8 edges=28
+
+Running blossom algorithm
+[PHASE] Running blossom max_weight_matching (this is the slow O(N^3) step — patience)
+[PHASE] Blossom done in 0.0s — 4 pairs matched
+
+ID mapping: {0: 496, 1: 497, 2: 498, 3: 499, 4: 500, 5: 501, 6: 502, 7: 503}
+
+Writing results:
+Pair: Node 496 (row 0) ↔ Node 498 (row 2) | Text Sim: 0.6991 | Idea Sim: N/A | Assigned Score: 0.6991
+Pair: Node 499 (row 3) ↔ Node 502 (row 6) | Text Sim: 0.8153 | Idea Sim: N/A | Assigned Score: 0.8153
+Pair: Node 500 (row 4) ↔ Node 503 (row 7) | Text Sim: 0.6232 | Idea Sim: N/A | Assigned Score: 0.6232
+Pair: Node 497 (row 1) ↔ Node 501 (row 5) | Text Sim: 0.7010 | Idea Sim: N/A | Assigned Score: 0.7010
+[SUMMARY] level 5 pass 1/2
+L5 summaries (7B):   0%|          | 0/8 [00:00<?, ?it/s]Level 5 │ Node 0 │ Summary generation between prompts with entail_2 score: None
+Level 5 │ Node 1 │ Summary generation between prompts with entail_2 score: None
+Level 5 │ Node 3 │ Summary generation between prompts with entail_2 score: None
+Level 5 │ Node 4 │ Summary generation between prompts with entail_2 score: None
+L5 summaries (7B): 100%|██████████| 8/8 [00:01<00:00,  4.13it/s]
+L5 eval (3B):   0%|          | 0/8 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=False
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=False
+[EVAL-PRE] idx=3 specificity=False
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[EVAL-PRE] idx=6 specificity=False
+[EVAL-PRE] idx=7 specificity=False
+L5 eval (3B): 100%|██████████| 8/8 [00:25<00:00,  3.24s/it]
+This work examines neural network theories, architectures, and optimization techniques to improve the performance and generalization capabilities of deep learning models in computational tasks.
+0.85
+[SUMMARY] level 5 pass 2/2
+L5 summaries (7B):   0%|          | 0/8 [00:00<?, ?it/s]Level 5 │ Node 4 │ Summary generation between prompts with entail_2 score: 0.3
+L5 summaries (7B): 100%|██████████| 8/8 [00:00<00:00, 13.75it/s]
+L5 eval (3B):   0%|          | 0/8 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[EVAL-PRE] idx=1 specificity=False
+[EVAL-PRE] idx=2 specificity=False
+[EVAL-PRE] idx=3 specificity=False
+[EVAL-PRE] idx=4 specificity=False
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=False
+[EVAL-PRE] idx=6 specificity=False
+[EVAL-PRE] idx=7 specificity=False
+L5 eval (3B): 100%|██████████| 8/8 [00:06<00:00,  1.26it/s]
+This work examines neural network theories, architectures, and optimization techniques to improve the performance and generalization capabilities of deep learning models in computational tasks.
+0.85
+L5 specificity (3B):   0%|          | 0/8 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=True
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=True
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=True
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=True
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+[EVAL-PRE] idx=4 specificity=True
+[LLM-A-START] idx=4
+[LLM-B-START] idx=4
+[EVAL-PRE] idx=5 specificity=True
+[LLM-A-START] idx=5
+[LLM-B-START] idx=5
+[EVAL-PRE] idx=6 specificity=True
+[LLM-A-START] idx=6
+[LLM-B-START] idx=6
+[EVAL-PRE] idx=7 specificity=True
+[LLM-A-START] idx=7
+[LLM-B-START] idx=7
+L5 specificity (3B): 100%|██████████| 8/8 [00:50<00:00,  6.32s/it]
+Level 5 │ total: 8 │ survivors: 4
+Getting stat for level 5
+Adding additional edges between nodes and parents for level 5 and 6
+[PROGRESS] level 5 done -> 6 level(s) finished, next level has 4 node(s)
+[HEALTH] vLLM OK, processing level 6 (4 nodes, stage 'start')
+Loading SentenceTransformer model: all-mpnet-base-v2
+
+Processing rows:
+
+Total active rows: 4
+Active row numbers: [0, 1, 2, 3]
+Encoding the corpus. This might take a while...
+Encoding sentences:   0%|          | 0/4 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 118.20it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.68it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 151.16it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 149.89it/s]
+Encoding sentences: 100%|██████████| 4/4 [00:00<00:00, 109.19it/s]
+Storing embeddings on disk...
+Embeddings stored successfully
+WARNING clustering 4 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 4 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 4 points to 2 centroids: please provide at least 78 training points
+WARNING clustering 4 points to 2 centroids: please provide at least 78 training points
+Loading SentenceTransformer model: all-mpnet-base-v2 on device=cpu (USE_CUDA=False, cuda_available=True)
+do_custom:  False
+level_is_zero:  False
+
+Processing rows:
+
+Total active rows: 4
+Active row numbers: [0, 1, 2, 3]
+[PHASE] Loading embeddings from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/outputs/all-mpnet-base-v2_embeddings.pkl
+Loading precomputed embeddings...
+Embeddings loaded successfully
+[PHASE] Loaded 4 sentences
+[PHASE] Computing similarity matrix 4x4
+[LEAF-AWARE] level 6: sim = 0.250 * cos(text) + 0.750 * cos(mean leaf emb), 4 nodes
+[PHASE] Building similarity graph for 4 nodes
+[TOPK] Dense mode (top_k=30, N=4)
+[TOPK] Dense graph built: nodes=4 edges=6
+
+Running blossom algorithm
+[PHASE] Running blossom max_weight_matching (this is the slow O(N^3) step — patience)
+[PHASE] Blossom done in 0.0s — 2 pairs matched
+
+ID mapping: {0: 504, 1: 505, 2: 506, 3: 507}
+
+Writing results:
+Pair: Node 504 (row 0) ↔ Node 505 (row 1) | Text Sim: 0.8292 | Idea Sim: N/A | Assigned Score: 0.8292
+Pair: Node 506 (row 2) ↔ Node 507 (row 3) | Text Sim: 0.5602 | Idea Sim: N/A | Assigned Score: 0.5602
+[SUMMARY] level 6 pass 1/2
+L6 summaries (7B):   0%|          | 0/4 [00:00<?, ?it/s]Level 6 │ Node 0 │ Summary generation between prompts with entail_2 score: None
+Level 6 │ Node 2 │ Summary generation between prompts with entail_2 score: None
+L6 summaries (7B): 100%|██████████| 4/4 [00:00<00:00,  4.41it/s]
+L6 eval (3B):   0%|          | 0/4 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=False
+[EVAL-PRE] idx=2 specificity=False
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=False
+L6 eval (3B): 100%|██████████| 4/4 [00:14<00:00,  3.57s/it]
+This work investigates neural network theories, architectures, and techniques to enhance performance and data representation for various computational and real-world applications.
+0.85
+[SUMMARY] level 6 pass 2/2
+L6 summaries (7B):   0%|          | 0/4 [00:00<?, ?it/s]Level 6 │ Node 2 │ Summary generation between prompts with entail_2 score: 0.4
+L6 summaries (7B): 100%|██████████| 4/4 [00:00<00:00,  8.17it/s]
+L6 eval (3B):   0%|          | 0/4 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[EVAL-PRE] idx=1 specificity=False
+[EVAL-PRE] idx=2 specificity=False
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=False
+L6 eval (3B): 100%|██████████| 4/4 [00:07<00:00,  1.79s/it]
+This work investigates neural network theories, architectures, and techniques to enhance performance and data representation for various computational and real-world applications.
+0.85
+L6 specificity (3B):   0%|          | 0/4 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=True
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=True
+[LLM-A-START] idx=1
+[LLM-B-START] idx=1
+[EVAL-PRE] idx=2 specificity=True
+[LLM-A-START] idx=2
+[LLM-B-START] idx=2
+[EVAL-PRE] idx=3 specificity=True
+[LLM-A-START] idx=3
+[LLM-B-START] idx=3
+L6 specificity (3B): 100%|██████████| 4/4 [00:24<00:00,  6.07s/it]
+Level 6 │ total: 4 │ survivors: 2
+Getting stat for level 6
+Adding additional edges between nodes and parents for level 6 and 7
+[PROGRESS] level 6 done -> 7 level(s) finished, next level has 2 node(s)
+[HEALTH] vLLM OK, processing level 7 (2 nodes, stage 'start')
+Loading SentenceTransformer model: all-mpnet-base-v2
+
+Processing rows:
+
+Total active rows: 2
+Active row numbers: [0, 1]
+Encoding the corpus. This might take a while...
+Encoding sentences:   0%|          | 0/2 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 128.64it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][ABatches: 100%|██████████| 1/1 [00:00<00:00, 148.63it/s]
+Encoding sentences: 100%|██████████| 2/2 [00:00<00:00, 107.27it/s]
+Storing embeddings on disk...
+Embeddings stored successfully
+Loading SentenceTransformer model: all-mpnet-base-v2 on device=cpu (USE_CUDA=False, cuda_available=True)
+do_custom:  False
+level_is_zero:  False
+
+Processing rows:
+
+Total active rows: 2
+Active row numbers: [0, 1]
+[PHASE] Loading embeddings from /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/outputs/all-mpnet-base-v2_embeddings.pkl
+Loading precomputed embeddings...
+Embeddings loaded successfully
+[PHASE] Loaded 2 sentences
+[PHASE] Computing similarity matrix 2x2
+[LEAF-AWARE] level 7: sim = 0.125 * cos(text) + 0.875 * cos(mean leaf emb), 2 nodes
+[PHASE] Building similarity graph for 2 nodes
+[TOPK] Dense mode (top_k=30, N=2)
+[TOPK] Dense graph built: nodes=2 edges=1
+
+Running blossom algorithm
+[PHASE] Running blossom max_weight_matching (this is the slow O(N^3) step — patience)
+[PHASE] Blossom done in 0.0s — 1 pairs matched
+
+ID mapping: {0: 508, 1: 509}
+
+Writing results:
+Pair: Node 508 (row 0) ↔ Node 509 (row 1) | Text Sim: 0.8232 | Idea Sim: N/A | Assigned Score: 0.8232
+[SUMMARY] level 7 pass 1/2
+L7 summaries (7B):   0%|          | 0/2 [00:00<?, ?it/s]Level 7 │ Node 0 │ Summary generation between prompts with entail_2 score: None
+L7 summaries (7B): 100%|██████████| 2/2 [00:00<00:00,  4.29it/s]
+L7 eval (3B):   0%|          | 0/2 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=False
+[LLM-A-START] idx=0
+[LLM-B-START] idx=0
+[EVAL-PRE] idx=1 specificity=False
+L7 eval (3B): 100%|██████████| 2/2 [00:06<00:00,  3.06s/it]
+This work explores neural network theories, architectures, and techniques to improve machine learning performance, efficiency, and reliability, particularly in low-resource settings.
+0.7
+L7 specificity (3B):   0%|          | 0/2 [00:00<?, ?it/s][EVAL-PRE] idx=0 specificity=True
+[EVAL-PRE] idx=1 specificity=True
+L7 specificity (3B): 100%|██████████| 2/2 [00:00<00:00, 38657.18it/s]
+Level 7 │ total: 2 │ survivors: 1
+Getting stat for level 7
+Adding additional edges between nodes and parents for level 7 and 8
+[PROGRESS] level 7 done -> 8 level(s) finished, next level has 1 node(s)
+[DONE] tree complete: 9 levels, root id 510 -> /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/results/tree.json
+=== 2026-11-18 22:37:33 POST-HOC EVALUATION ===
+[WARN] no .env found at /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/src/.env -- API keys will be empty
+Loading /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/results/tree.json...
+post-hoc eval (3B):   0%|          | 0/255 [00:00<?, ?it/s]post-hoc eval (3B):   3%|▎         | 8/255 [01:00<31:07,  7.56s/it]Evaluated 10/255 parents...
+post-hoc eval (3B):   4%|▍         | 10/255 [01:18<30:52,  7.56s/it]post-hoc eval (3B):   6%|▋         | 16/255 [02:04<31:12,  7.83s/it]post-hoc eval (3B):   7%|▋         | 17/255 [02:18<31:04,  7.83s/it]Evaluated 20/255 parents...
+post-hoc eval (3B):   9%|▉         | 24/255 [03:08<30:22,  7.89s/it]post-hoc eval (3B):  10%|▉         | 25/255 [03:18<30:14,  7.89s/it]Evaluated 30/255 parents...
+post-hoc eval (3B):  12%|█▏        | 31/255 [04:09<30:36,  8.20s/it]post-hoc eval (3B):  13%|█▎        | 33/255 [04:28<30:20,  8.20s/it]post-hoc eval (3B):  15%|█▍        | 38/255 [05:09<30:06,  8.33s/it]Evaluated 40/255 parents...
+post-hoc eval (3B):  16%|█▌        | 40/255 [05:28<29:50,  8.33s/it]post-hoc eval (3B):  18%|█▊        | 46/255 [06:14<28:43,  8.25s/it]post-hoc eval (3B):  18%|█▊        | 47/255 [06:28<28:35,  8.25s/it]Evaluated 50/255 parents...
+post-hoc eval (3B):  21%|██        | 54/255 [07:21<27:45,  8.29s/it]post-hoc eval (3B):  22%|██▏       | 56/255 [07:38<27:29,  8.29s/it]Evaluated 60/255 parents...
+post-hoc eval (3B):  24%|██▍       | 62/255 [08:27<26:39,  8.29s/it]post-hoc eval (3B):  25%|██▍       | 63/255 [08:38<26:30,  8.29s/it]post-hoc eval (3B):  27%|██▋       | 70/255 [09:28<24:56,  8.09s/it]Evaluated 70/255 parents...
+post-hoc eval (3B):  28%|██▊       | 71/255 [09:48<24:48,  8.09s/it]post-hoc eval (3B):  30%|███       | 77/255 [10:31<24:41,  8.33s/it]post-hoc eval (3B):  31%|███       | 79/255 [10:48<24:25,  8.33s/it]Evaluated 80/255 parents...
+post-hoc eval (3B):  33%|███▎      | 85/255 [11:39<23:43,  8.37s/it]post-hoc eval (3B):  34%|███▍      | 87/255 [11:58<23:26,  8.37s/it]Evaluated 90/255 parents...
+post-hoc eval (3B):  36%|███▋      | 93/255 [12:41<22:04,  8.18s/it]post-hoc eval (3B):  37%|███▋      | 95/255 [12:58<21:48,  8.18s/it]Evaluated 100/255 parents...
+post-hoc eval (3B):  40%|███▉      | 101/255 [13:41<20:30,  7.99s/it]post-hoc eval (3B):  40%|████      | 102/255 [13:58<20:22,  7.99s/it]post-hoc eval (3B):  42%|████▏     | 108/255 [14:42<20:03,  8.18s/it]post-hoc eval (3B):  43%|████▎     | 109/255 [14:58<19:55,  8.18s/it][AUTO-SAVE-15M] evaluation saved (110/255)
+Evaluated 110/255 parents...
+post-hoc eval (3B):  45%|████▌     | 115/255 [15:43<19:25,  8.32s/it]post-hoc eval (3B):  45%|████▌     | 116/255 [15:58<19:16,  8.32s/it]Evaluated 120/255 parents...
+post-hoc eval (3B):  48%|████▊     | 123/255 [16:48<18:12,  8.28s/it]post-hoc eval (3B):  49%|████▊     | 124/255 [16:58<18:04,  8.28s/it]Evaluated 130/255 parents...
+post-hoc eval (3B):  51%|█████▏    | 131/255 [17:55<17:07,  8.29s/it]post-hoc eval (3B):  52%|█████▏    | 132/255 [18:08<16:59,  8.29s/it]post-hoc eval (3B):  55%|█████▍    | 139/255 [18:57<15:45,  8.15s/it]Evaluated 140/255 parents...
+post-hoc eval (3B):  55%|█████▍    | 140/255 [19:08<15:37,  8.15s/it]post-hoc eval (3B):  57%|█████▋    | 146/255 [19:59<15:09,  8.34s/it]post-hoc eval (3B):  58%|█████▊    | 148/255 [20:18<14:52,  8.34s/it]Evaluated 150/255 parents...
+post-hoc eval (3B):  60%|██████    | 154/255 [21:04<13:55,  8.27s/it]post-hoc eval (3B):  61%|██████    | 155/255 [21:18<13:47,  8.27s/it]Evaluated 160/255 parents...
+post-hoc eval (3B):  64%|██████▍   | 163/255 [22:12<12:16,  8.01s/it]post-hoc eval (3B):  64%|██████▍   | 164/255 [22:28<12:08,  8.01s/it]Evaluated 170/255 parents...
+post-hoc eval (3B):  67%|██████▋   | 171/255 [23:19<11:22,  8.13s/it]post-hoc eval (3B):  68%|██████▊   | 173/255 [23:38<11:06,  8.13s/it]post-hoc eval (3B):  70%|███████   | 179/255 [24:19<10:04,  7.95s/it]Evaluated 180/255 parents...
+post-hoc eval (3B):  71%|███████   | 181/255 [24:38<09:48,  7.95s/it]post-hoc eval (3B):  73%|███████▎  | 187/255 [25:29<09:16,  8.18s/it]post-hoc eval (3B):  74%|███████▍  | 189/255 [25:48<08:59,  8.18s/it]Evaluated 190/255 parents...
+post-hoc eval (3B):  76%|███████▋  | 195/255 [26:35<08:13,  8.22s/it]post-hoc eval (3B):  77%|███████▋  | 196/255 [26:48<08:04,  8.22s/it]Evaluated 200/255 parents...
+post-hoc eval (3B):  80%|███████▉  | 203/255 [27:40<07:04,  8.17s/it]post-hoc eval (3B):  80%|████████  | 205/255 [27:58<06:48,  8.17s/it]Evaluated 210/255 parents...
+post-hoc eval (3B):  83%|████████▎ | 212/255 [28:46<05:40,  7.92s/it]post-hoc eval (3B):  84%|████████▎ | 213/255 [28:58<05:32,  7.92s/it]post-hoc eval (3B):  86%|████████▋ | 220/255 [29:46<04:32,  7.80s/it]Evaluated 220/255 parents...
+post-hoc eval (3B):  87%|████████▋ | 221/255 [29:58<04:25,  7.80s/it][AUTO-SAVE-15M] evaluation saved (222/255)
+post-hoc eval (3B):  89%|████████▉ | 228/255 [30:49<03:30,  7.80s/it]Evaluated 230/255 parents...
+post-hoc eval (3B):  90%|█████████ | 230/255 [31:08<03:14,  7.80s/it]post-hoc eval (3B):  93%|█████████▎| 236/255 [31:52<02:28,  7.82s/it]post-hoc eval (3B):  93%|█████████▎| 238/255 [32:08<02:12,  7.82s/it]Evaluated 240/255 parents...
+post-hoc eval (3B):  96%|█████████▌| 245/255 [32:56<01:15,  7.59s/it]post-hoc eval (3B):  96%|█████████▋| 246/255 [33:08<01:08,  7.59s/it]Evaluated 250/255 parents...
+post-hoc eval (3B):  99%|█████████▉| 253/255 [34:00<00:15,  7.72s/it]post-hoc eval (3B): 100%|██████████| 255/255 [34:13<00:00,  8.05s/it]
+Saved /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/runs/s2_aadaptive/results/eval_outputs/tree_eval.json
+=== 2026-11-18 23:12:06 DONE s2_aadaptive ===

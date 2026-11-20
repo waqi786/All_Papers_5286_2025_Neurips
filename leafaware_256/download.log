@@ -1,0 +1,8 @@
+nohup: ignoring input
+downloading Qwen/Qwen2.5-7B-Instruct
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00, 11.37it/s]Fetching 14 files: 100%|██████████| 14/14 [00:19<00:00,  1.38s/it]
+downloading Qwen/Qwen2.5-3B-Instruct
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:00<00:00, 55.38it/s]Fetching 12 files: 100%|██████████| 12/12 [00:06<00:00,  1.74it/s]
+downloading sentence-transformers/all-mpnet-base-v2
+Fetching 28 files:   0%|          | 0/28 [00:00<?, ?it/s]Fetching 28 files:  29%|██▊       | 8/28 [00:01<00:03,  5.30it/s]Fetching 28 files:  57%|█████▋    | 16/28 [00:03<00:02,  5.19it/s]Fetching 28 files:  86%|████████▌ | 24/28 [00:03<00:00,  6.77it/s]Fetching 28 files: 100%|██████████| 28/28 [00:03<00:00,  7.09it/s]
+MODELS_DONE
