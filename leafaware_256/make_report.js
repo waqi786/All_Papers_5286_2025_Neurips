@@ -99,6 +99,11 @@ const children = [
   BL("Metric: η², the share of score variance explained by the clusters of a level. Random baseline: the mean η² of 1,000 random partitions with the same cluster sizes. Excess = η² − random. z and p come from that permutation test."),
   BL("All jobs ran on Anvil through Slurm (12 tree jobs and 1 analysis job, all COMPLETED with exit 0:0). The tables in this report were computed from the analysis output (results.json)."),
 
+  img("fig_diagram_design.png", 624, 273),
+  CAP("Diagram 1. Experiment design: 3 random 256-paper subsets, shared levels 0-1 per subset, trees with different a (levels 2-7 differ), and the same baselines and evaluation for every tree."),
+  img("fig_diagram_similarity.png", 624, 250),
+  CAP("Diagram 2. Merge similarity. (a) Old: cosine between the two summary embeddings. (b) New: 0.5 × that + 0.5 × cosine between the average leaf-paper embeddings of the two nodes."),
+
   H1("3. Part 1: review scores on the 256-paper subsets (old tree, a = 1)"),
   P("Table 1 gives the rating η² as the mean ± SD over the 3 seeds. The best value per level (L2-L7) is in bold."),
   table(["Level (K)", ...M.map(m => NM[m])], t1rows, w7, t1b),

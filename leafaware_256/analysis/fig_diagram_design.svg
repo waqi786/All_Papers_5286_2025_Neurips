@@ -1,0 +1,142 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='700' viewBox='0 0 1600 700'>
+<defs>
+<marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#262626'/></marker>
+<marker id='ahg' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#8c8c8c'/></marker>
+<marker id='ahb' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f5fa8'/></marker>
+<marker id='ahr' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#c0392b'/></marker>
+</defs>
+<text xml:space='preserve' x='130' y='42' font-family='Inter, DejaVu Sans, sans-serif' font-size='17' font-weight='bold' fill='#333' text-anchor='middle'>1  Sample</text>
+<text xml:space='preserve' x='480' y='42' font-family='Inter, DejaVu Sans, sans-serif' font-size='17' font-weight='bold' fill='#333' text-anchor='middle'>2  Shared lower levels</text>
+<text xml:space='preserve' x='910' y='42' font-family='Inter, DejaVu Sans, sans-serif' font-size='17' font-weight='bold' fill='#333' text-anchor='middle'>3  Trees with different a</text>
+<text xml:space='preserve' x='1345' y='42' font-family='Inter, DejaVu Sans, sans-serif' font-size='17' font-weight='bold' fill='#333' text-anchor='middle'>4  Compare and evaluate</text>
+<line x1='20' y1='60' x2='1580' y2='60' stroke='#dddddd' stroke-width='1.5'/>
+<path d='M55,305 v120 a65,17 0 0 0 130,0 v-120' fill='#e8f0fa' stroke='#1f5fa8' stroke-width='2'/>
+<ellipse cx='120' cy='305' rx='65' ry='17' fill='#d6e4f5' stroke='#1f5fa8' stroke-width='2'/>
+<text xml:space='preserve' x='120' y='369' font-family='Inter, DejaVu Sans, sans-serif' font-size='22' font-weight='bold' fill='#262626' text-anchor='middle'>5,286</text>
+<text xml:space='preserve' x='120' y='393' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>NeurIPS 2025</text>
+<text xml:space='preserve' x='120' y='411' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>papers</text>
+<path d='M187,365 H225 V175 H257' fill='none' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='265' y='120' width='170' height='110' rx='12' fill='#fff' stroke='#262626' stroke-width='1.6'/>
+<path d='M283,137 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M302.95,137 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='287.75' y1='151.25' x2='305.8' y2='151.25' stroke='#262626' stroke-width='1.1'/><line x1='287.75' y1='157.9' x2='305.8' y2='157.9' stroke='#262626' stroke-width='1.1'/><line x1='287.75' y1='164.55' x2='305.8' y2='164.55' stroke='#262626' stroke-width='1.1'/>
+<path d='M292,142 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M311.95,142 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='296.75' y1='156.25' x2='314.8' y2='156.25' stroke='#262626' stroke-width='1.1'/><line x1='296.75' y1='162.9' x2='314.8' y2='162.9' stroke='#262626' stroke-width='1.1'/><line x1='296.75' y1='169.55' x2='314.8' y2='169.55' stroke='#262626' stroke-width='1.1'/>
+<path d='M301,147 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M320.95,147 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='305.75' y1='161.25' x2='323.8' y2='161.25' stroke='#262626' stroke-width='1.1'/><line x1='305.75' y1='167.9' x2='323.8' y2='167.9' stroke='#262626' stroke-width='1.1'/><line x1='305.75' y1='174.55' x2='323.8' y2='174.55' stroke='#262626' stroke-width='1.1'/>
+<text xml:space='preserve' x='388' y='163' font-family='Inter, DejaVu Sans, sans-serif' font-size='15' font-weight='bold' fill='#262626' text-anchor='middle'>Subset 1</text>
+<text xml:space='preserve' x='388' y='183' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>256 papers</text>
+<text xml:space='preserve' x='388' y='202' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>seed 1</text>
+<line x1='437' y1='175' x2='478' y2='175' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='485' y='120' width='215' height='110' rx='12' fill='#fff' stroke='#262626' stroke-width='1.6'/>
+<circle cx='510' cy='193' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='530' cy='193' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='550' cy='193' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='570' cy='193' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='520' cy='167' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<line x1='520' y1='172' x2='510' y2='188' stroke='#262626' stroke-width='1.3'/><line x1='520' y1='172' x2='530' y2='188' stroke='#262626' stroke-width='1.3'/>
+<circle cx='560' cy='167' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<line x1='560' y1='172' x2='550' y2='188' stroke='#262626' stroke-width='1.3'/><line x1='560' y1='172' x2='570' y2='188' stroke='#262626' stroke-width='1.3'/>
+<text xml:space='preserve' x='640' y='161' font-family='Inter, DejaVu Sans, sans-serif' font-size='14' font-weight='bold' fill='#262626' text-anchor='middle'>levels 0-1</text>
+<text xml:space='preserve' x='640' y='181' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>built once</text>
+<text xml:space='preserve' x='640' y='200' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>same for every a</text>
+<line x1='702' y1='175' x2='743' y2='175' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='750' y='120' width='320' height='110' rx='12' fill='#fbeeee' stroke='#c0392b' stroke-width='2'/>
+<line x1='805' y1='149' x2='783' y2='171' stroke='#c0392b' stroke-width='1.6'/><line x1='805' y1='149' x2='827' y2='171' stroke='#c0392b' stroke-width='1.6'/><line x1='783' y1='171' x2='772' y2='193' stroke='#c0392b' stroke-width='1.6'/><line x1='783' y1='171' x2='794' y2='193' stroke='#c0392b' stroke-width='1.6'/><line x1='827' y1='171' x2='816' y2='193' stroke='#c0392b' stroke-width='1.6'/><line x1='827' y1='171' x2='838' y2='193' stroke='#c0392b' stroke-width='1.6'/><circle cx='805' cy='149' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='783' cy='171' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='827' cy='171' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='772' cy='193' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='794' cy='193' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='816' cy='193' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='838' cy='193' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/>
+<text xml:space='preserve' x='965' y='153' font-family='Inter, DejaVu Sans, sans-serif' font-size='15' font-weight='bold' fill='#262626' text-anchor='middle'>Trees</text>
+<text xml:space='preserve' x='965' y='175' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#c0392b' text-anchor='middle'>a = 1, 0.75, 0.5,</text>
+<text xml:space='preserve' x='965' y='193' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#c0392b' text-anchor='middle'>0.25, 0, adaptive</text>
+<text xml:space='preserve' x='965' y='213' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>levels 2-7 differ</text>
+<path d='M1072,175 H1100 V320 H1132' fill='none' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<path d='M187,365 H225 V365 H257' fill='none' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='265' y='310' width='170' height='110' rx='12' fill='#fff' stroke='#262626' stroke-width='1.6'/>
+<path d='M283,327 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M302.95,327 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='287.75' y1='341.25' x2='305.8' y2='341.25' stroke='#262626' stroke-width='1.1'/><line x1='287.75' y1='347.9' x2='305.8' y2='347.9' stroke='#262626' stroke-width='1.1'/><line x1='287.75' y1='354.55' x2='305.8' y2='354.55' stroke='#262626' stroke-width='1.1'/>
+<path d='M292,332 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M311.95,332 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='296.75' y1='346.25' x2='314.8' y2='346.25' stroke='#262626' stroke-width='1.1'/><line x1='296.75' y1='352.9' x2='314.8' y2='352.9' stroke='#262626' stroke-width='1.1'/><line x1='296.75' y1='359.55' x2='314.8' y2='359.55' stroke='#262626' stroke-width='1.1'/>
+<path d='M301,337 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M320.95,337 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='305.75' y1='351.25' x2='323.8' y2='351.25' stroke='#262626' stroke-width='1.1'/><line x1='305.75' y1='357.9' x2='323.8' y2='357.9' stroke='#262626' stroke-width='1.1'/><line x1='305.75' y1='364.55' x2='323.8' y2='364.55' stroke='#262626' stroke-width='1.1'/>
+<text xml:space='preserve' x='388' y='353' font-family='Inter, DejaVu Sans, sans-serif' font-size='15' font-weight='bold' fill='#262626' text-anchor='middle'>Subset 2</text>
+<text xml:space='preserve' x='388' y='373' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>256 papers</text>
+<text xml:space='preserve' x='388' y='392' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>seed 2</text>
+<line x1='437' y1='365' x2='478' y2='365' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='485' y='310' width='215' height='110' rx='12' fill='#fff' stroke='#262626' stroke-width='1.6'/>
+<circle cx='510' cy='383' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='530' cy='383' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='550' cy='383' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='570' cy='383' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='520' cy='357' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<line x1='520' y1='362' x2='510' y2='378' stroke='#262626' stroke-width='1.3'/><line x1='520' y1='362' x2='530' y2='378' stroke='#262626' stroke-width='1.3'/>
+<circle cx='560' cy='357' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<line x1='560' y1='362' x2='550' y2='378' stroke='#262626' stroke-width='1.3'/><line x1='560' y1='362' x2='570' y2='378' stroke='#262626' stroke-width='1.3'/>
+<text xml:space='preserve' x='640' y='351' font-family='Inter, DejaVu Sans, sans-serif' font-size='14' font-weight='bold' fill='#262626' text-anchor='middle'>levels 0-1</text>
+<text xml:space='preserve' x='640' y='371' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>built once</text>
+<text xml:space='preserve' x='640' y='390' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>same for every a</text>
+<line x1='702' y1='365' x2='743' y2='365' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='750' y='310' width='320' height='110' rx='12' fill='#fbeeee' stroke='#c0392b' stroke-width='2'/>
+<line x1='805' y1='339' x2='783' y2='361' stroke='#c0392b' stroke-width='1.6'/><line x1='805' y1='339' x2='827' y2='361' stroke='#c0392b' stroke-width='1.6'/><line x1='783' y1='361' x2='772' y2='383' stroke='#c0392b' stroke-width='1.6'/><line x1='783' y1='361' x2='794' y2='383' stroke='#c0392b' stroke-width='1.6'/><line x1='827' y1='361' x2='816' y2='383' stroke='#c0392b' stroke-width='1.6'/><line x1='827' y1='361' x2='838' y2='383' stroke='#c0392b' stroke-width='1.6'/><circle cx='805' cy='339' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='783' cy='361' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='827' cy='361' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='772' cy='383' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='794' cy='383' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='816' cy='383' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='838' cy='383' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/>
+<text xml:space='preserve' x='965' y='343' font-family='Inter, DejaVu Sans, sans-serif' font-size='15' font-weight='bold' fill='#262626' text-anchor='middle'>Trees</text>
+<text xml:space='preserve' x='965' y='365' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#c0392b' text-anchor='middle'>a = 1, 0.5,</text>
+<text xml:space='preserve' x='965' y='383' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#c0392b' text-anchor='middle'>adaptive</text>
+<text xml:space='preserve' x='965' y='403' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>levels 2-7 differ</text>
+<path d='M1072,365 H1100 V365 H1132' fill='none' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<path d='M187,365 H225 V555 H257' fill='none' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='265' y='500' width='170' height='110' rx='12' fill='#fff' stroke='#262626' stroke-width='1.6'/>
+<path d='M283,517 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M302.95,517 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='287.75' y1='531.25' x2='305.8' y2='531.25' stroke='#262626' stroke-width='1.1'/><line x1='287.75' y1='537.9' x2='305.8' y2='537.9' stroke='#262626' stroke-width='1.1'/><line x1='287.75' y1='544.55' x2='305.8' y2='544.55' stroke='#262626' stroke-width='1.1'/>
+<path d='M292,522 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M311.95,522 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='296.75' y1='536.25' x2='314.8' y2='536.25' stroke='#262626' stroke-width='1.1'/><line x1='296.75' y1='542.9' x2='314.8' y2='542.9' stroke='#262626' stroke-width='1.1'/><line x1='296.75' y1='549.55' x2='314.8' y2='549.55' stroke='#262626' stroke-width='1.1'/>
+<path d='M301,527 h19.950000000000003 l8.549999999999999,8.549999999999999 v27.550000000000004 h-28.5 z' fill='#ffffff' stroke='#262626' stroke-width='1.4'/><path d='M320.95,527 v8.549999999999999 h8.549999999999999' fill='none' stroke='#262626' stroke-width='1.2'/><line x1='305.75' y1='541.25' x2='323.8' y2='541.25' stroke='#262626' stroke-width='1.1'/><line x1='305.75' y1='547.9' x2='323.8' y2='547.9' stroke='#262626' stroke-width='1.1'/><line x1='305.75' y1='554.55' x2='323.8' y2='554.55' stroke='#262626' stroke-width='1.1'/>
+<text xml:space='preserve' x='388' y='543' font-family='Inter, DejaVu Sans, sans-serif' font-size='15' font-weight='bold' fill='#262626' text-anchor='middle'>Subset 3</text>
+<text xml:space='preserve' x='388' y='563' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>256 papers</text>
+<text xml:space='preserve' x='388' y='582' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>seed 3</text>
+<line x1='437' y1='555' x2='478' y2='555' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='485' y='500' width='215' height='110' rx='12' fill='#fff' stroke='#262626' stroke-width='1.6'/>
+<circle cx='510' cy='573' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='530' cy='573' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='550' cy='573' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='570' cy='573' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<circle cx='520' cy='547' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<line x1='520' y1='552' x2='510' y2='568' stroke='#262626' stroke-width='1.3'/><line x1='520' y1='552' x2='530' y2='568' stroke='#262626' stroke-width='1.3'/>
+<circle cx='560' cy='547' r='5' fill='#fff' stroke='#262626' stroke-width='1.4'/>
+<line x1='560' y1='552' x2='550' y2='568' stroke='#262626' stroke-width='1.3'/><line x1='560' y1='552' x2='570' y2='568' stroke='#262626' stroke-width='1.3'/>
+<text xml:space='preserve' x='640' y='541' font-family='Inter, DejaVu Sans, sans-serif' font-size='14' font-weight='bold' fill='#262626' text-anchor='middle'>levels 0-1</text>
+<text xml:space='preserve' x='640' y='561' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#262626' text-anchor='middle'>built once</text>
+<text xml:space='preserve' x='640' y='580' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>same for every a</text>
+<line x1='702' y1='555' x2='743' y2='555' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='750' y='500' width='320' height='110' rx='12' fill='#fbeeee' stroke='#c0392b' stroke-width='2'/>
+<line x1='805' y1='529' x2='783' y2='551' stroke='#c0392b' stroke-width='1.6'/><line x1='805' y1='529' x2='827' y2='551' stroke='#c0392b' stroke-width='1.6'/><line x1='783' y1='551' x2='772' y2='573' stroke='#c0392b' stroke-width='1.6'/><line x1='783' y1='551' x2='794' y2='573' stroke='#c0392b' stroke-width='1.6'/><line x1='827' y1='551' x2='816' y2='573' stroke='#c0392b' stroke-width='1.6'/><line x1='827' y1='551' x2='838' y2='573' stroke='#c0392b' stroke-width='1.6'/><circle cx='805' cy='529' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='783' cy='551' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='827' cy='551' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='772' cy='573' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='794' cy='573' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='816' cy='573' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/><circle cx='838' cy='573' r='5' fill='#fff' stroke='#c0392b' stroke-width='1.6'/>
+<text xml:space='preserve' x='965' y='533' font-family='Inter, DejaVu Sans, sans-serif' font-size='15' font-weight='bold' fill='#262626' text-anchor='middle'>Trees</text>
+<text xml:space='preserve' x='965' y='555' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#c0392b' text-anchor='middle'>a = 1, 0.5,</text>
+<text xml:space='preserve' x='965' y='573' font-family='Inter, DejaVu Sans, sans-serif' font-size='13' font-weight='normal' fill='#c0392b' text-anchor='middle'>adaptive</text>
+<text xml:space='preserve' x='965' y='593' font-family='Inter, DejaVu Sans, sans-serif' font-size='12' font-weight='normal' fill='#777' text-anchor='middle' font-style='italic'>levels 2-7 differ</text>
+<path d='M1072,555 H1100 V410 H1132' fill='none' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='1140' y='95' width='410' height='150' rx='12' fill='#f2f2f2' stroke='#262626' stroke-width='1.6'/>
+<circle cx='1173.7' cy='145.8' r='4' fill='#4f8fd0'/>
+<circle cx='1176.9' cy='146.9' r='4' fill='#4f8fd0'/>
+<circle cx='1183.0' cy='137.2' r='4' fill='#4f8fd0'/>
+<circle cx='1168.3' cy='151.1' r='4' fill='#4f8fd0'/>
+<circle cx='1174.2' cy='140.2' r='4' fill='#4f8fd0'/>
+<circle cx='1191.9' cy='144.5' r='4' fill='#4f8fd0'/>
+<circle cx='1223.1' cy='179.6' r='4' fill='#e08e3c'/>
+<circle cx='1218.3' cy='173.7' r='4' fill='#e08e3c'/>
+<circle cx='1218.2' cy='186.6' r='4' fill='#e08e3c'/>
+<circle cx='1215.6' cy='184.3' r='4' fill='#e08e3c'/>
+<circle cx='1219.1' cy='172.2' r='4' fill='#e08e3c'/>
+<circle cx='1221.2' cy='181.6' r='4' fill='#e08e3c'/>
+<circle cx='1167.2' cy='196.6' r='4' fill='#57a05a'/>
+<circle cx='1180.8' cy='204.5' r='4' fill='#57a05a'/>
+<circle cx='1177.3' cy='211.8' r='4' fill='#57a05a'/>
+<circle cx='1177.1' cy='212.6' r='4' fill='#57a05a'/>
+<circle cx='1169.5' cy='210.4' r='4' fill='#57a05a'/>
+<circle cx='1170.7' cy='212.8' r='4' fill='#57a05a'/>
+<text xml:space='preserve' x='1385' y='135' font-family='Inter, DejaVu Sans, sans-serif' font-size='15' font-weight='bold' fill='#262626' text-anchor='middle'>Baselines (same number of groups)</text>
+<text xml:space='preserve' x='1385' y='162' font-family='Inter, DejaVu Sans, sans-serif' font-size='14' font-weight='normal' fill='#262626' text-anchor='middle'>k-means</text>
+<text xml:space='preserve' x='1385' y='184' font-family='Inter, DejaVu Sans, sans-serif' font-size='14' font-weight='normal' fill='#262626' text-anchor='middle'>Ward</text>
+<text xml:space='preserve' x='1385' y='206' font-family='Inter, DejaVu Sans, sans-serif' font-size='14' font-weight='normal' fill='#262626' text-anchor='middle'>balanced k-means (same group sizes)</text>
+<line x1='1345' y1='247' x2='1345' y2='280' stroke='#262626' stroke-width='1.8' marker-end='url(#ah)'/>
+<rect x='1140' y='285' width='410' height='230' rx='12' fill='#ecf5ec' stroke='#2e7d32' stroke-width='2'/>
+<line x1='1165' y1='335' x2='1165' y2='400' stroke='#262626' stroke-width='1.5'/><line x1='1165' y1='400' x2='1232' y2='400' stroke='#262626' stroke-width='1.5'/>
+<rect x='1172' y='355' width='10' height='45' fill='#2e7d32'/>
+<rect x='1187' y='370' width='10' height='30' fill='#2e7d32'/>
+<rect x='1202' y='348' width='10' height='52' fill='#2e7d32'/>
+<rect x='1217' y='378' width='10' height='22' fill='#2e7d32'/>
+<text xml:space='preserve' x='1395' y='318' font-family='Inter, DejaVu Sans, sans-serif' font-size='16' font-weight='bold' fill='#262626' text-anchor='middle'>Evaluation</text>
+<text xml:space='preserve' x='1252' y='350' font-family='Inter, DejaVu Sans, sans-serif' font-size='13.5' font-weight='normal' fill='#262626' text-anchor='start'>• review-score η² (5 scores)</text>
+<text xml:space='preserve' x='1252' y='377' font-family='Inter, DejaVu Sans, sans-serif' font-size='13.5' font-weight='normal' fill='#262626' text-anchor='start'>• vs. random groups of the same sizes</text>
+<text xml:space='preserve' x='1252' y='404' font-family='Inter, DejaVu Sans, sans-serif' font-size='13.5' font-weight='normal' fill='#262626' text-anchor='start'>• summary quality (entail, faithfulness)</text>
+<text xml:space='preserve' x='1252' y='431' font-family='Inter, DejaVu Sans, sans-serif' font-size='13.5' font-weight='normal' fill='#262626' text-anchor='start'>• match with primary areas (NMI, purity)</text>
+<text xml:space='preserve' x='1252' y='458' font-family='Inter, DejaVu Sans, sans-serif' font-size='13.5' font-weight='normal' fill='#262626' text-anchor='start'>• direct match with k-means (ARI, NMI)</text>
+<text xml:space='preserve' x='800' y='670' font-family='Inter, DejaVu Sans, sans-serif' font-size='14' font-weight='normal' fill='#555' text-anchor='middle' font-style='italic'>12 tree runs in total (one Slurm GPU job each on Anvil). The analysis needs no GPU.</text>
+</svg>

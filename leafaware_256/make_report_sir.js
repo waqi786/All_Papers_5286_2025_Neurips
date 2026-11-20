@@ -65,7 +65,7 @@ const t7rows = ["a1", "a0.75", "a0.5", "a0.25", "a0", "aadaptive"].filter(a => A
 const appx = [];
 for (const f of F.slice(1)) {
   const rows = []; for (let k = 1; k <= 7; k++) rows.push([`L${k} (${K[k]})`, ...M.map(m => `${f4(O.mean[f][m][k].eta2_mean)} / ${(O.mean[f][m][k].excess_mean >= 0 ? "+" : "") + f4(O.mean[f][m][k].excess_mean)}`)]);
-  appx.push(H2(`${f[0].toUpperCase() + f.slice(1)}: η² / excess, mean over 3 seeds`), table(["Level (K)", ...M.map(m => NM[m])], rows, [1110, 1375, 1375, 1375, 1375, 1375, 1375]), sp());
+  appx.push(H2(`${f[0].toUpperCase() + f.slice(1)}: η² / excess, mean over 3 subsets`), table(["Level (K)", ...M.map(m => NM[m])], rows, [1110, 1375, 1375, 1375, 1375, 1375, 1375]), sp());
 }
 const w7 = [1110, 1375, 1375, 1375, 1375, 1375, 1375];
 
@@ -102,6 +102,9 @@ const children = [
   BL([B("z and p: "), "how far the real η² is above the 1,000 random ones. p < 0.05 means the grouping is very unlikely to be that good by chance."]),
   BL([B("Baselines: "), "k-means and Ward are standard clustering methods on the same paper embeddings, with the same number of groups as the tree level. Their groups can have any size. Balanced k-means is k-means forced to have exactly the same group sizes as the tree, so it is the most direct comparison."]),
 
+  img("fig_diagram_design.png", 624, 273),
+  CAP("Diagram 1. How the experiment was set up. (1) Three random subsets of 256 papers are drawn from the 5,286 papers. (2) For each subset, the two lowest levels of the tree are built once and shared, so every run of that subset starts from the same point. (3) Trees are then built with different weights a; only levels 2-7 differ. (4) Every tree is compared with k-means, Ward and balanced k-means using the same evaluation."),
+
   H1("3. What you asked me to do"),
   H2("3.1 Task 1: redo the review-score experiment on a 256-paper subset"),
   P([B("How I did it. "), "I picked 256 papers at random from the 5,286 NeurIPS 2025 papers. I built the tree on them with the same pipeline as the main system: all-mpnet-base-v2 embeddings, Qwen2.5-7B for the summaries, Qwen2.5-3B as the judge, and Blossom matching on a top-30 cosine graph. Then, for every level, I computed η² for the five review scores (rating, quality, clarity, significance, originality) and compared it with k-means, Ward and balanced k-means."]),
@@ -110,6 +113,8 @@ const children = [
   H2("3.2 Task 2: change the merge similarity from the second layer on"),
   P([B("How I did it. "), "When the tree merges nodes, it used to compare only their summary text: sim(A, B) = cos(E_A,text, E_B,text). As you suggested, I changed this to:"]),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: "sim(A, B) = 0.5 × cos(E_A,text, E_B,text) + 0.5 × cos(avg leaf embedding of A, avg leaf embedding of B)", italics: true })] }),
+  img("fig_diagram_similarity.png", 624, 250),
+  CAP("Diagram 2. How the tree decides which two nodes to merge. (a) The old method compares only the two summary texts. (b) The new method also takes the papers under each node, averages their embeddings (the same idea as a k-means centroid), and compares these averages. The two similarities (1) and (2) are added with weight 0.5 each, and the pairs with the highest score are merged."),
   P("The second part is the average embedding of all the papers under each node, which is the same idea as a k-means centroid. I added it to one function in the matching code (retrieval/blossom_matching.py) with a weight a that I can set from outside, so a = 1 is the old method and a = 0.5 is your new one. It is used from the merge of level 1 into level 2 and at every level above."),
   P("To make the comparison fair, levels 0 and 1 are built once for each subset and shared by all runs of that subset. So any difference between the old and new tree comes only from the new similarity, and level 1 is the same for all of them."),
   P([B("What I found. "), "The new similarity helps, especially for rating:"]),
@@ -196,11 +201,17 @@ const children = [
   BL("The direct agreement with k-means improved at levels 2-6 but not at level 7, and the tree is still clearly less similar to k-means than k-means is to itself."),
   BL("All of this is on 256-paper subsets. The new similarity has not been run on the full 5,286 papers yet."),
 
-  H1("6. What I would like to do next"),
-  BL("Run a = 0.5 on all 5,286 papers and repeat the level 3-10 comparison with k-means, Ward and balanced k-means."),
-  BL("Try a = 0.25 as well on the full data, since it gave the highest agreement with k-means in the alpha sweep."),
-  BL("If time allows, add 2-3 more subsets for a = 1 and a = 0.5 to make the paired test stronger."),
-  P("Please let me know if you would like me to change anything, or to run any of these next."),
+  H1("6. What I think we should do next"),
+  P("Sir, based on these results, these are the next steps I think would be most useful. I have put them in the order I would do them."),
+  P([B("Step 1. Run the new similarity on all 5,286 papers. ")], { keepNext: true, spacing: { before: 120, after: 60 } }),
+  P("This is the most important one. All results so far are on 256 papers, and the main question is whether the gain holds on the full corpus, where the old tree was below k-means and Ward at every level. I would build the full tree with a = 0.5 (sharing levels 0-1 with the current tree, as I did here) and repeat the level 3-10 review-score comparison with k-means, Ward and balanced k-means, plus the direct ARI/NMI agreement with k-means. If the full tree also closes the gap, I think this is strong enough to go into the paper."),
+  P([B("Step 2. Choose the weight more carefully on the small subsets first. ")], { keepNext: true, spacing: { before: 120, after: 60 } }),
+  P("The sweep on subset 1 showed that a = 0.5 was best for the review scores, but a = 0.25 was closest to k-means, and the curve was not smooth. Since 256-paper runs take only about 1.5 hours each, I would run a = 0.75 and 0.25 on subsets 2 and 3 as well, so that each weight has 3 subsets. Then we can pick the weight from 3 subsets instead of 1, before spending a full-corpus run on it."),
+  P([B("Step 3. Let the summaries also see the leaf papers. ")], { keepNext: true, spacing: { before: 120, after: 60 } }),
+  P("Right now the leaf papers are used only to decide which nodes to merge. The summary of a merged node is written from its children's summaries, so at the higher levels the text can drift away from the actual papers. My idea is to also give the summary model a few leaf papers that are closest to the node's average embedding (the same centroid we already compute). I expect this to keep the upper-level summaries closer to the real content, and it may also improve the merges, because the next level's text similarity would then be based on better summaries. I would test it on the same 256-paper subsets so we can compare directly with these results."),
+  P([B("Step 4. Look more closely at the top levels. ")], { keepNext: true, spacing: { before: 120, after: 60 } }),
+  P("At level 7 (2 groups) the new tree agreed less with k-means than the old tree, and in general the top levels are very noisy with only 256 papers. I would check whether this is just noise or a real weakness, by running the a = 1 and a = 0.5 trees on 2-3 subsets of 512 papers. These are still cheap, and they give one more level and larger groups at the top. If the top levels still behave differently, we could try a stronger leaf weight only for the last few merges."),
+  P("Sir, what do you think about these steps? If you prefer a different order, or a different direction altogether, please tell me and I will do it that way."),
 
   H1("7. Where everything is"),
   P("All the code, outputs and tables are in the new folder leafaware_256/ on the GitHub branch leafaware_256 (main was not changed):"),
@@ -214,8 +225,16 @@ const children = [
   P("Best regards,"),
   P("Waqar Ali"),
 
-  H1("Appendix: the other four review scores (η² / excess, mean over 3 subsets)"),
+  H1("Appendix: the other four review scores, and more figures"),
   ...appx,
+  H2("Rating figures for each subset"),
+  P("These are the same plots as Figure 1, but for each subset on its own. They show how much the results change from one subset to another."),
+  img("fig_eta2_s1.png", 610, 214), CAP("Subset 1 (all six trees of the alpha sweep). Left: rating η². Right: η² minus the random baseline."),
+  img("fig_eta2_s2.png", 610, 214), CAP("Subset 2 (the noisiest subset)."),
+  img("fig_eta2_s3.png", 610, 214), CAP("Subset 3."),
+  H2("All five review scores, mean over 3 subsets"),
+  img("fig_mean_eta2.png", 624, 227), CAP("Top row: η² for each score. Bottom row: η² minus the random baseline. Solid lines are trees, dashed lines are baselines."),
+
 ];
 
 const doc = new Document({

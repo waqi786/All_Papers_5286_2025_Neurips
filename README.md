@@ -85,6 +85,7 @@ leafaware_256/
 ├── compare_kmeans.py         CPU: direct ARI/NMI agreement of every tree level with k-means / balanced k-means / Ward
 ├── make_report.js            builds the technical .docx report
 ├── make_report_sir.js        builds the report written for Prof. Chang
+├── make_diagrams.py          draws the two report diagrams (experiment design, merge similarity)
 │
 ├── src/                      patched copy of the main pipeline (only retrieval/blossom_matching.py changed)
 ├── subsets/
@@ -102,6 +103,7 @@ leafaware_256/
     ├── fig_mean_eta2.png     all 5 scores, mean over seeds
     ├── fig_alpha_sweep_s1.png
     ├── fig_nmi_levels.png    NMI with primary area per level
+    ├── fig_diagram_design.png / fig_diagram_similarity.png (+ .svg)   the two diagrams
     ├── kmeans_agreement.md / .json, fig_kmeans_agreement.png   direct agreement with k-means
     ├── Report_for_Sir_LeafAware_256.docx / .pdf   report written for Prof. Chang
     └── LeafAware_256_Report.docx / .pdf
