@@ -1,0 +1,6 @@
+# raw files over GitHub's 100 MB limit: the gzipped copies (*.json.gz) are committed instead
+runs/full_a0.5/results/tree.json
+runs/full_a0.5/results/eval_outputs/tree_eval.json
+__pycache__/
+*.pyc
+runs/*/logs/.pid_*

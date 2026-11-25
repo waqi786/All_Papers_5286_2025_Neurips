@@ -1,0 +1,146 @@
+{
+ "n_prompts": 2100,
+ "unparsed": 0,
+ "accuracy": {
+  "old_a1|3|papers_only": [
+   0.65,
+   60
+  ],
+  "old_a1|3|with_description": [
+   0.8666666666666667,
+   60
+  ],
+  "new_a0.5|3|papers_only": [
+   0.7166666666666667,
+   60
+  ],
+  "new_a0.5|3|with_description": [
+   0.9166666666666666,
+   60
+  ],
+  "kmeans|3|papers_only": [
+   0.6333333333333333,
+   60
+  ],
+  "ward|3|papers_only": [
+   0.6,
+   60
+  ],
+  "balanced_kmeans|3|papers_only": [
+   0.6333333333333333,
+   60
+  ],
+  "old_a1|4|papers_only": [
+   0.55,
+   60
+  ],
+  "old_a1|4|with_description": [
+   0.8833333333333333,
+   60
+  ],
+  "new_a0.5|4|papers_only": [
+   0.6166666666666667,
+   60
+  ],
+  "new_a0.5|4|with_description": [
+   0.8,
+   60
+  ],
+  "kmeans|4|papers_only": [
+   0.6333333333333333,
+   60
+  ],
+  "ward|4|papers_only": [
+   0.7166666666666667,
+   60
+  ],
+  "balanced_kmeans|4|papers_only": [
+   0.6833333333333333,
+   60
+  ],
+  "old_a1|5|papers_only": [
+   0.4666666666666667,
+   60
+  ],
+  "old_a1|5|with_description": [
+   0.65,
+   60
+  ],
+  "new_a0.5|5|papers_only": [
+   0.6333333333333333,
+   60
+  ],
+  "new_a0.5|5|with_description": [
+   0.8,
+   60
+  ],
+  "kmeans|5|papers_only": [
+   0.6666666666666666,
+   60
+  ],
+  "ward|5|papers_only": [
+   0.6833333333333333,
+   60
+  ],
+  "balanced_kmeans|5|papers_only": [
+   0.75,
+   60
+  ],
+  "old_a1|6|papers_only": [
+   0.4,
+   60
+  ],
+  "old_a1|6|with_description": [
+   0.5333333333333333,
+   60
+  ],
+  "new_a0.5|6|papers_only": [
+   0.5833333333333334,
+   60
+  ],
+  "new_a0.5|6|with_description": [
+   0.7,
+   60
+  ],
+  "kmeans|6|papers_only": [
+   0.65,
+   60
+  ],
+  "ward|6|papers_only": [
+   0.6666666666666666,
+   60
+  ],
+  "balanced_kmeans|6|papers_only": [
+   0.48333333333333334,
+   60
+  ],
+  "old_a1|7|papers_only": [
+   0.4166666666666667,
+   60
+  ],
+  "old_a1|7|with_description": [
+   0.6166666666666667,
+   60
+  ],
+  "new_a0.5|7|papers_only": [
+   0.38333333333333336,
+   60
+  ],
+  "new_a0.5|7|with_description": [
+   0.5833333333333334,
+   60
+  ],
+  "kmeans|7|papers_only": [
+   0.45,
+   60
+  ],
+  "ward|7|papers_only": [
+   0.5166666666666667,
+   60
+  ],
+  "balanced_kmeans|7|papers_only": [
+   0.5,
+   60
+  ]
+ }
+}
