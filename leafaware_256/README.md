@@ -8,14 +8,8 @@ This folder (branch `leafaware_256`) holds one self-contained experiment for the
 ## 1. What was asked
 
 1. Subsample 256 NeurIPS papers and redo the review-score experiment on that subset.
-2. From the second layer on, change the merge similarity between nodes A and B from
-
-   `cos(E_A_text, E_B_text)`
-
-   to
-
-   `0.5 * cos(E_A_text, E_B_text) + 0.5 * cos(avg(E_leaf_descendants_A), avg(E_leaf_descendants_B))`
-
+2. From the second layer on, change the merge similarity between nodes A and B from `cos(E_A_text, E_B_text)` to
+   `0.5 * cos(E_A_text, E_B_text) + 0.5 * cos(avg(E_leaf_descendants_A), avg(E_leaf_descendants_B))`,
    so that merging also looks at the leaf papers and behaves more like k-means.
 
 Extra checks added on top: an alpha sweep, an adaptive alpha, 3 random subsets, text quality, and topic agreement (NMI and dendrogram purity against the OpenReview primary area).
@@ -67,68 +61,66 @@ Head-to-head over 3 seeds x levels 2-7 x 5 scores (90 cases):
 
 ## 4. Round 3: description-aware evaluation (Prof. Chang's metric and extra checks)
 
-After the first report, Prof. Chang asked to keep a = 0.5 as the default, to compute a new metric that also looks
-at the cluster description, and to build the full tree with a = 0.5 (that is in the branch / folder
-`neurips5286_full_alpha0.5`). On these 256-paper trees we computed:
+After the first report, Prof. Chang asked to keep a = 0.5 as the default, to compute a new metric that also looks at the cluster description, and to build the full tree with a = 0.5 (that is in the branch / folder `neurips5286_full_alpha0.5`). On these 256-paper trees we computed:
 
 | Metric | What it measures | Result, new (a = 0.5) vs old (a = 1), mean of 3 seeds |
 |---|---|---|
-| Prof. Chang's metric `mean_c sum_g p(g|c) cos(desc_c, name_g)` | do the node summaries match the primary areas of their papers? | higher at L2-L6 (e.g. L6: 0.2761 vs 0.2431) |
+| Prof. Chang's metric `mean_c sum_g p(g\|c) cos(desc_c, name_g)` | do the node summaries match the primary areas of their papers? | higher at L2-L6 (e.g. L6: 0.2761 vs 0.2431) |
 | same metric minus shuffled descriptions (1,000 shuffles) | the part above chance and above the area mix | about the same (lower at L3-L4): on 256 papers the gain comes mainly from purer groups |
 | contrastive, top-1 area, description -> own cluster (Recall@1, MRR) | how specific the summaries are | mixed; Recall@1 is 0.83-1.00 for both trees |
 | paper-intrusion test (Qwen2.5-7B, 4 papers + 1 intruder) | are the groups coherent? | 0.477 vs 0.428 (papers only), 0.729 vs 0.680 (with summary); k-means 0.496, Ward 0.504 |
 | Dasgupta cost / random tree (lower = better) | quality of the whole hierarchy | new 0.951 vs old 0.955 (new better in 2 of 3 seeds); Ward 0.936 |
 
-Files: `analysis/description_metrics.md`, `analysis/intrusion.md` (+ .json). Scripts: `description_metrics.py`
-(Slurm: `run_desc_metrics.sh`), `intrusion.py` (Slurm: `run_intrusion.sh`), shared helpers in `tree_lib.py`.
+Files: `analysis/description_metrics.md`, `analysis/intrusion.md` (+ .json). Scripts: `description_metrics.py` (Slurm: `run_desc_metrics.sh`), `intrusion.py` (Slurm: `run_intrusion.sh`), shared helpers in `tree_lib.py`.
 
 ## 5. Folder structure
 
+```
 leafaware_256/
-├── README.md this file
-├── .gitignore keeps the venv, model cache and pip cache out of git
+├── README.md                 this file
+├── .gitignore                keeps the venv, model cache and pip cache out of git
 │
-├── make_subsets.py step 1: draw the 256-paper subsets (seeds 1-3) from the full corpus
-├── setup_src.py step 2: copy ../src into ./src and add the leaf-aware similarity (env ALPHA)
-├── seed_from.py step 3: reuse levels 0-1 of the a=1 run of the same seed (keep=1)
-├── download_models.py downloads the 3 models into ./hf_cache (not in git)
-├── run_tree.sh Slurm job: start vLLM, build one tree, evaluate it (env NAME, SEED, ALPHA, FROM)
-├── submit_all.sh the submit pattern for all 12 runs (baseline first, others reuse its levels 0-1)
-├── analyze.py CPU: eta^2 / random / z / p for 5 scores, NMI, purity, text quality, baselines
-├── summarize.py CPU: all summary tables (mean over seeds, wins, paired tests) and figures
-├── compare_kmeans.py CPU: direct ARI/NMI agreement of every tree level with k-means / balanced k-means / Ward
-├── tree_lib.py shared helpers: read a tree, balanced k-means (same logic as analyze.py)
-├── description_metrics.py round 3: Prof. Chang's description metric + shuffled baseline + extra checks + Dasgupta
-├── run_desc_metrics.sh Slurm job for description_metrics.py
-├── intrusion.py round 3: paper-intrusion test with Qwen2.5-7B (trees and baselines)
-├── run_intrusion.sh Slurm job for intrusion.py
-├── make_report.js builds the technical .docx report
-├── make_report_sir.js builds the report written for Prof. Chang
-├── make_diagrams.py draws the two report diagrams (experiment design, merge similarity)
+├── make_subsets.py           step 1: draw the 256-paper subsets (seeds 1-3) from the full corpus
+├── setup_src.py              step 2: copy ../src into ./src and add the leaf-aware similarity (env ALPHA)
+├── seed_from.py              step 3: reuse levels 0-1 of the a=1 run of the same seed (keep=1)
+├── download_models.py        downloads the 3 models into ./hf_cache (not in git)
+├── run_tree.sh               Slurm job: start vLLM, build one tree, evaluate it (env NAME, SEED, ALPHA, FROM)
+├── submit_all.sh             the submit pattern for all 12 runs (baseline first, others reuse its levels 0-1)
+├── analyze.py                CPU: eta^2 / random / z / p for 5 scores, NMI, purity, text quality, baselines
+├── summarize.py              CPU: all summary tables (mean over seeds, wins, paired tests) and figures
+├── compare_kmeans.py         CPU: direct ARI/NMI agreement of every tree level with k-means / balanced k-means / Ward
+├── tree_lib.py               shared helpers: read a tree, balanced k-means (same logic as analyze.py)
+├── description_metrics.py    round 3: Prof. Chang's description metric + shuffled baseline + extra checks + Dasgupta
+├── run_desc_metrics.sh       Slurm job for description_metrics.py
+├── intrusion.py              round 3: paper-intrusion test with Qwen2.5-7B (trees and baselines)
+├── run_intrusion.sh          Slurm job for intrusion.py
+├── make_report.js            builds the technical .docx report
+├── make_report_sir.js        builds the report written for Prof. Chang
+├── make_diagrams.py          draws the two report diagrams (experiment design, merge similarity)
 │
-├── src/ patched copy of the main pipeline (only retrieval/blossom_matching.py changed)
+├── src/                      patched copy of the main pipeline (only retrieval/blossom_matching.py changed)
 ├── subsets/
-│ └── s1/ s2/ s3/ input.json, orig_ids.json (positions in the 5,286 list), paper_emb/
+│   └── s1/ s2/ s3/           input.json, orig_ids.json (positions in the 5,286 list), paper_emb/
 ├── runs/
-│ └── s{seed}_a{alpha}/ one folder per run: config.json, results/ (tree.json, evaluation), logs/ (vLLM), outputs/
-├── logs/ Slurm logs of every job (tree jobs, analysis, description metrics, intrusion)
+│   └── s{seed}_a{alpha}/     one folder per run: config.json, results/ (tree.json, evaluation), logs/ (vLLM), outputs/
+├── logs/                     Slurm logs of every job (tree jobs, analysis, description metrics, intrusion)
 └── analysis/
-├── results.json raw numbers from analyze.py (every run, level, score, baseline)
-├── tables.md first rating tables printed by analyze.py
-├── summary.md all tables (5 scores, per seed, mean +- SD, wins, significance, paired tests)
-├── summary_tables.json the same numbers in JSON
-├── fig_eta2_s{1,2,3}.png per-seed rating figures
-├── fig_rating_mean.png rating, mean over seeds
-├── fig_mean_eta2.png all 5 scores, mean over seeds
-├── fig_alpha_sweep_s1.png
-├── fig_nmi_levels.png NMI with primary area per level
-├── fig_diagram_design.png / fig_diagram_similarity.png (+ .svg) the two diagrams
-├── kmeans_agreement.md / .json, fig_kmeans_agreement.png direct agreement with k-means
-├── description_metrics.md / .json round 3: Prof. Chang's metric and the description checks
-├── intrusion.md / .json round 3: paper-intrusion test
-├── Report_for_Sir_LeafAware_256.docx / .pdf report written for Prof. Chang
-└── LeafAware_256_Report.docx / .pdf
-
+    ├── results.json          raw numbers from analyze.py (every run, level, score, baseline)
+    ├── tables.md             first rating tables printed by analyze.py
+    ├── summary.md            all tables (5 scores, per seed, mean +- SD, wins, significance, paired tests)
+    ├── summary_tables.json   the same numbers in JSON
+    ├── fig_eta2_s{1,2,3}.png per-seed rating figures
+    ├── fig_rating_mean.png   rating, mean over seeds
+    ├── fig_mean_eta2.png     all 5 scores, mean over seeds
+    ├── fig_alpha_sweep_s1.png
+    ├── fig_nmi_levels.png    NMI with primary area per level
+    ├── fig_diagram_design.png / fig_diagram_similarity.png (+ .svg)   the two diagrams
+    ├── kmeans_agreement.md / .json, fig_kmeans_agreement.png         direct agreement with k-means
+    ├── description_metrics.md / .json    round 3: Prof. Chang's metric and the description checks
+    ├── intrusion.md / .json              round 3: paper-intrusion test
+    ├── Report_for_Sir_LeafAware_256.docx / .pdf   report written for Prof. Chang
+    └── LeafAware_256_Report.docx / .pdf
+```
 
 Not in git (too large, recreated by the scripts): `.venv/`, `hf_cache/` (about 24 GB of models), `.pip_cache/`.
 
