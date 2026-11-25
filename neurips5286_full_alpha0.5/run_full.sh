@@ -19,13 +19,13 @@
 # (../results/UF_random_prompts_all_base_blossom.json, read only). When the tree and its evaluation are done,
 # run_full_metrics.sh is submitted automatically. Submit from this folder:  sbatch run_full.sh
 FD="${SLURM_SUBMIT_DIR:-$PWD}"; cd "$FD" || exit 1
-SH="$FD/../leafaware_256"; PY="$SH/.venv/bin/python"; SELF="$FD/run_full.sh"
+SH="${SHARED_DIR:-$FD/../leafaware_256}"; PY="${PY:-$SH/.venv/bin/python}"; SELF="$FD/run_full.sh"   # override SHARED_DIR / PY if needed
 NAME=full_a0.5; ALPHA=0.5; RUN="$FD/runs/$NAME"; MAX_RESUBMITS=8
 TREE_OUT="$RUN/results/tree.json"; TREE_DONE="$RUN/results/.tree_done"; EVAL_DONE="$RUN/results/.eval_done"; COUNTER="$RUN/results/.resubmits"
 mkdir -p "$RUN/results" "$RUN/outputs" "$RUN/logs" "$FD/logs"
 [ -d "$FD/src" ] || cp -r "$SH/src" "$FD/src"                       # same patched code as leafaware_256
 { [ -f "$FD/input.json" ] && [ -f "$FD/paper_emb/paper_embeddings.npy" ]; } || "$PY" "$FD/prepare_full.py" || exit 1
-export HF_HOME="$SH/hf_cache" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1 VLLM_USE_FLASHINFER_SAMPLER=0
+export HF_HOME="${HF_CACHE_DIR:-$SH/hf_cache}" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1 VLLM_USE_FLASHINFER_SAMPLER=0
 export PYTHONPATH="$FD/src" ALPHA="$ALPHA" PAPER_EMB_DIR="$FD/paper_emb" TREE_OUT EMBED_CACHE_DIR="$RUN/outputs" SUMMARY_PROMPT=neurips
 P7=$((8000 + (${SLURM_JOB_ID:-0} % 400) * 2)); P3=$((P7 + 1))
 export GEMMA_BASE_URL="http://localhost:$P7/v1" GEMMA_EVAL_BASE_URL="http://localhost:$P3/v1" VLLM_HEALTH_PORTS="$P7,$P3"
@@ -73,4 +73,4 @@ T0=$SECONDS; run_py "$PY" "$FD/src/evaluation/evaluate.py" "$TREE_OUT" --model g
 echo "[EVAL] exit code $rc after $((SECONDS - T0)) s"
 [ $rc -eq 0 ] || after_py "evaluation" $rc $((SECONDS - T0))
 touch "$EVAL_DONE"; rm -f "$COUNTER"
-echo "=== $(date "+%F %T") TREE + EVALUATION DONE -> submitting metrics: $(sbatch --chdir="$FD" "$FD/run_full_metrics.sh") ==="
+echo "=== $(date "+%F %T") TREE + EVALUATION DONE -> submitting metrics: $(cd "$FD" && sbatch "$FD/run_full_metrics.sh") ==="

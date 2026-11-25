@@ -1,6 +1,6 @@
 # leafaware_256: Leaf-aware similarity on 256-paper NeurIPS 2025 subsets
 
-This folder (branch `leafaware_256`) holds one self-contained experiment for the NeurIPS 2025 entailment hierarchy (Blossom tree). It was requested by Prof. Haw-Shiuan Chang and run by Waqar Ali on the Anvil cluster (Purdue, ACCESS) with Slurm. Nothing outside this folder was changed.
+This folder (branch `leafaware_256`) holds one self-contained experiment for the NeurIPS 2025 entailment hierarchy (Blossom tree). It was requested by Prof. Haw-Shiuan Chang and run by Waqar Ali (GitHub [`waqi786`](https://github.com/waqi786)) on the Anvil cluster (Purdue, ACCESS) with Slurm. Nothing outside this folder was changed. The follow-up on all 5,286 papers is in the branch [`neurips5286_full_alpha0.5`](https://github.com/waqi786/All_Papers_5286_2025_Neurips/tree/neurips5286_full_alpha0.5).
 
 **Report:** [`analysis/LeafAware_256_Report.docx`](analysis/LeafAware_256_Report.docx) (PDF: [`analysis/LeafAware_256_Report.pdf`](analysis/LeafAware_256_Report.pdf))
 **All tables:** [`analysis/summary.md`](analysis/summary.md)
@@ -124,19 +124,50 @@ leafaware_256/
 
 Not in git (too large, recreated by the scripts): `.venv/`, `hf_cache/` (about 24 GB of models), `.pip_cache/`.
 
-## 6. How to reproduce on Anvil
+## 6. Getting started after cloning
 
-All heavy work runs as Slurm jobs, never on the login node.
+Everything needed to read the results is in git: all 12 trees (`runs/*/results/tree.json`), their evaluations, the
+three subsets and every table and figure in `analysis/`.
+
+```bash
+git clone -b leafaware_256 https://github.com/waqi786/All_Papers_5286_2025_Neurips.git
+cd All_Papers_5286_2025_Neurips
+git lfs install && git lfs pull           # the repository stores data/*.csv and results/**/*.json with Git LFS
+cd leafaware_256
+```
+
+To **re-run** anything you need a Python environment and the three models (not in git because of their size):
+
+```bash
+module load anaconda                      # on Anvil; any Python 3.11 works
+python3.11 -m venv .venv && PIP_CACHE_DIR=./.pip_cache .venv/bin/pip install -r ../requirements.txt
+.venv/bin/python download_models.py       # Qwen2.5-7B, Qwen2.5-3B, all-mpnet-base-v2 into ./hf_cache (about 24 GB)
+```
+
+Not in git and re-created by the scripts: `.venv/`, `hf_cache/`, `.pip_cache/`, and `runs/*/outputs/` (embedding
+caches, ignored by the repository's `.gitignore`). The Slurm headers use the account `cis261763-gpu` and the
+partition `gpu` / `gpu-debug` (Anvil); change them for your cluster.
+
+## 7. How to reproduce on Anvil
+
+All heavy work runs as Slurm jobs, never on the login node. Submit every job from inside this folder.
 
 ```bash
 cd leafaware_256
-.venv/bin/python make_subsets.py          # 256-paper subsets, seeds 1-3
-.venv/bin/python setup_src.py             # patched copy of src/
+.venv/bin/python make_subsets.py          # 256-paper subsets, seeds 1-3 (already in git)
+.venv/bin/python setup_src.py             # patched copy of ../src into ./src (already in git)
+
+# one tree per job (1 GPU); FROM = the a=1 run of the same seed, whose levels 0-1 are reused
 sbatch -J la_s1_a1   --export=ALL,NAME=s1_a1,SEED=1,ALPHA=1,FROM= run_tree.sh
 sbatch -J la_s1_a0.5 --export=ALL,NAME=s1_a0.5,SEED=1,ALPHA=0.5,FROM=s1_a1 --dependency=afterok:<baseline job id> run_tree.sh
-.venv/bin/python analyze.py --perm 1000   # submitted as a short Slurm job
-python summarize.py && python compare_kmeans.py
-sbatch run_desc_metrics.sh; sbatch run_intrusion.sh   # round 3 (GPU jobs, a few minutes each)
+# submit_all.sh shows the same pattern for all 12 runs
+
+.venv/bin/python analyze.py --perm 1000   # review scores, text quality, NMI, baselines (run it as a short Slurm job)
+.venv/bin/python summarize.py && .venv/bin/python compare_kmeans.py
+sbatch run_desc_metrics.sh                # round 3: Prof. Chang's metric, extra checks, Dasgupta (a few minutes)
+sbatch run_intrusion.sh                   # round 3: paper-intrusion test with Qwen2.5-7B (a few minutes)
 ```
 
-Slurm job IDs: baselines 22266264, 22266265, 22266266; seed 1 sweep 22266270-22266274; seeds 2-3 22266275-22266278; analysis 22316671; round 3: description metrics 22346760, intrusion 22335862. All COMPLETED with exit code 0:0.
+Slurm job IDs of the runs used here: baselines 22266264, 22266265, 22266266; seed 1 sweep 22266270-22266274;
+seeds 2-3 22266275-22266278; analysis 22316671; round 3: description metrics 22346760, intrusion 22335862.
+All finished as COMPLETED with exit code 0:0.
