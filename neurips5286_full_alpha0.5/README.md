@@ -10,7 +10,7 @@ Author: Waqar Ali (GitHub [`waqi786`](https://github.com/waqi786)). Run on the A
 
 | Quick links | |
 |---|---|
-| Report sent to Prof. Chang | [`analysis/Report_for_Sir_Full_Tree_and_Description_Metrics.docx`](analysis/Report_for_Sir_Full_Tree_and_Description_Metrics.docx) ([PDF](analysis/Report_for_Sir_Full_Tree_and_Description_Metrics.pdf)) |
+| Report sent to Prof. Chang | [`analysis/Report_for_Sir_256_and_5286.docx`](analysis/Report_for_Sir_256_and_5286.docx) ([PDF](analysis/Report_for_Sir_256_and_5286.pdf)) |
 | All metric tables | [`analysis/full_metrics.md`](analysis/full_metrics.md) |
 | Paper-intrusion test | [`analysis/full_intrusion.md`](analysis/full_intrusion.md) |
 | The new tree | `runs/full_a0.5/results/tree.json.gz` (unzip first, see Section 4) |
@@ -103,7 +103,7 @@ neurips5286_full_alpha0.5/
     ├── fig1_kmeans_nmi.png         agreement with k-means (ARI) and NMI with primary areas (900 dpi)
     ├── fig2_rating.png             rating eta^2 per level, trees vs baselines
     ├── fig3_intrusion.png          paper-intrusion accuracy
-    ├── Report_for_Sir_Full_Tree_and_Description_Metrics.docx / .pdf   report for Prof. Chang
+    ├── Report_for_Sir_256_and_5286.docx / .pdf   report for Prof. Chang
     └── report_src/                 data.py (numbers from the tables), figs.py (the 3 figures), make_report3.js (the .docx)
 ```
 
@@ -149,5 +149,5 @@ sbatch run_full_metrics.sh    # only the metrics (needs runs/full_a0.5/results/t
 Inputs that are read but never changed: `../results/UF_random_prompts_all_base_blossom.json` (the original tree, Git LFS),
 `../data/neurips_all.csv` and `../data/openreview_meta.json` (review scores and primary areas).
 
-Slurm jobs used for the results here: tree + evaluation **22346759** (about 25 h on one A100-40GB), metrics **22386256**
+Slurm jobs used for the results here: tree + evaluation **22346759** (one A100-40GB), metrics **22386256**
 (8 min). Both finished as COMPLETED with exit code 0:0.

@@ -27,7 +27,7 @@ cluster (Purdue, ACCESS) with Slurm.
 
 Full tables: [`neurips5286_full_alpha0.5/analysis/full_metrics.md`](neurips5286_full_alpha0.5/analysis/full_metrics.md),
 [`neurips5286_full_alpha0.5/analysis/full_intrusion.md`](neurips5286_full_alpha0.5/analysis/full_intrusion.md).
-Report: [`neurips5286_full_alpha0.5/analysis/Report_for_Sir_Full_Tree_and_Description_Metrics.pdf`](neurips5286_full_alpha0.5/analysis/Report_for_Sir_Full_Tree_and_Description_Metrics.pdf).
+Report: [`neurips5286_full_alpha0.5/analysis/Report_for_Sir_256_and_5286.pdf`](neurips5286_full_alpha0.5/analysis/Report_for_Sir_256_and_5286.pdf).
 
 ## Getting started
 
