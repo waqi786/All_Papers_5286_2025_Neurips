@@ -1,0 +1,15 @@
+=== 2026-11-22 07:41:29 job 22346760 description metrics ===
+s1_a0 done
+s1_a0.25 done
+s1_a0.5 done
+s1_a0.75 done
+s1_a1 done
+s1_aadaptive done
+s2_a0.5 done
+s2_a1 done
+s2_aadaptive done
+s3_a0.5 done
+s3_a1 done
+s3_aadaptive done
+DESCRIPTION_METRICS_DONE -> /anvil/scratch/x-jhasan2/hawshiuan/waqar/All_Papers_5286_2025_Neurips/leafaware_256/analysis
+=== 2026-11-22 07:42:05 DONE ===

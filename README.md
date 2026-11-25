@@ -1,136 +1,17 @@
-# Branch `leafaware_256`: Leaf-aware similarity on 256-paper NeurIPS 2025 subsets
+# Branch `leafaware_256`: leaf-aware similarity on 256-paper NeurIPS 2025 subsets
 
-> This branch adds one new experiment on top of `main`. All new work is in the folder [`leafaware_256/`](leafaware_256/). The rest of the repository is the same as `main`, whose README describes the full system.
+> This branch adds one experiment on top of `main`. All new work is in the folder [`leafaware_256/`](leafaware_256/);
+> its [README](leafaware_256/README.md) explains the setup, all results and the full folder structure.
+> The rest of the repository is the same as `main`, which is untouched.
+> The full 5,286-paper tree with a = 0.5 is in the branch [`neurips5286_full_alpha0.5`](https://github.com/waqi786/All_Papers_5286_2025_Neurips/tree/neurips5286_full_alpha0.5).
 
-The folder `leafaware_256/` holds one self-contained experiment for the NeurIPS 2025 entailment hierarchy (Blossom tree). It was requested by Prof. Haw-Shiuan Chang and run by Waqar Ali on the Anvil cluster (Purdue, ACCESS) with Slurm. Apart from this README, nothing outside that folder was changed, and `main` is untouched.
+Requested by Prof. Haw-Shiuan Chang, run by Waqar Ali on Anvil (Purdue, ACCESS) with Slurm.
 
-**Report:** [`leafaware_256/analysis/LeafAware_256_Report.docx`](leafaware_256/analysis/LeafAware_256_Report.docx) (PDF: [`leafaware_256/analysis/LeafAware_256_Report.pdf`](leafaware_256/analysis/LeafAware_256_Report.pdf))
-**All tables:** [`leafaware_256/analysis/summary.md`](leafaware_256/analysis/summary.md)
-
-## 1. What was asked
-
-1. Subsample 256 NeurIPS papers and redo the review-score experiment on that subset.
-2. From the second layer on, change the merge similarity between nodes A and B from
-
-   `cos(E_A_text, E_B_text)`
-
-   to
-
-   `0.5 * cos(E_A_text, E_B_text) + 0.5 * cos(avg(E_leaf_descendants_A), avg(E_leaf_descendants_B))`
-
-   so that merging also looks at the leaf papers and behaves more like k-means.
-
-Extra checks added on top: an alpha sweep, an adaptive alpha, 3 random subsets, text quality, and topic agreement (NMI and dendrogram purity against the OpenReview primary area).
-
-## 2. Setup in short
-
-| Item | Value |
+| What | Where |
 |---|---|
-| Papers | 3 random subsets of 256 from the 5,286 NeurIPS 2025 papers (seeds 1, 2, 3) |
-| Embeddings | `all-mpnet-base-v2` |
-| Summaries / judge | Qwen2.5-7B-Instruct / Qwen2.5-3B-Instruct (vLLM 0.11) |
-| Tree levels | L1 to L7 with 128, 64, 32, 16, 8, 4, 2 nodes (equal sizes at each level) |
-| New similarity | `a * cos(text) + (1 - a) * cos(mean leaf embedding)`, from level 1 to 2 upward |
-| Runs | seed 1: a = 1, 0.75, 0.5, 0.25, 0, adaptive. Seeds 2 and 3: a = 1, 0.5, adaptive (12 runs) |
-| Adaptive a | `a = max(0, 1 - level / 8)` |
-| Baselines | k-means, Ward, balanced k-means (same embeddings, same K, balanced = same sizes as the tree) |
-| Review scores | rating, quality, clarity, significance, originality (mean over reviewers) |
-| Metric | eta^2 per level, random baseline from 1,000 shuffles with the same cluster sizes, excess = eta^2 - random, permutation z and p |
-
-Levels 0-1 are built once per seed and shared by all runs of that seed (`seed_from.py`, keep = 1), so differences between runs come only from the new similarity. L1 is therefore identical across alpha by design.
-
-## 3. Main results (mean over 3 seeds)
-
-Rating eta^2 per level:
-
-| Level (K) | Tree a=1 (old) | Tree a=0.5 (new) | Tree adaptive a | k-means | Ward | Balanced k-means |
-|---|---|---|---|---|---|---|
-| L2 (64) | 0.2868 | **0.3048** | 0.2987 | 0.2915 | 0.2744 | 0.2801 |
-| L3 (32) | 0.1502 | 0.1535 | **0.1780** | 0.1503 | 0.1412 | 0.1651 |
-| L4 (16) | 0.0740 | 0.0924 | 0.0861 | 0.0849 | 0.0679 | **0.0960** |
-| L5 (8) | 0.0505 | **0.0649** | 0.0500 | 0.0471 | 0.0411 | 0.0509 |
-| L6 (4) | 0.0216 | **0.0421** | 0.0322 | 0.0367 | 0.0286 | 0.0280 |
-| L7 (2) | 0.0054 | 0.0151 | 0.0132 | **0.0231** | 0.0140 | 0.0094 |
-
-Head-to-head over 3 seeds x levels 2-7 x 5 scores (90 cases):
-
-| Comparison | A has higher eta^2 |
-|---|---|
-| Tree a=0.5 > Tree a=1 | 64 / 90 (rating: 16 / 18, Wilcoxon p = 0.0003) |
-| Tree a=1 > k-means / Ward / balanced k-means | 35 / 39 / 35 of 90 |
-| Tree a=0.5 > k-means / Ward / balanced k-means | 50 / 56 / 51 of 90 |
-| Tree a=0.5 agrees more with k-means than Tree a=1 (direct check) | ARI 14 / 18 (p = 0.014), NMI 16 / 18 (p = 0.009) |
-
-- **Part 1:** on 256 papers the old tree (a = 1) is close to the clustering baselines but usually below them, the same picture as on all 5,286 papers.
-- **Part 2:** a = 0.5 improves the review-score signal over the old tree and closes the gap to the baselines. NMI with the primary area rises at every level from L2 to L7, and the direct ARI/NMI agreement with k-means, balanced k-means and Ward is higher at L2-L6 (not at L7). See `leafaware_256/analysis/kmeans_agreement.md`. Summary quality is not hurt (entail_2 0.7077 vs 0.7035).
-- **Adaptive alpha** is best at L3 but not better than a = 0.5 overall (40 / 90).
-- **Alpha sweep** (seed 1 only): a = 0.5 gives the largest mean excess eta^2; the curve is not smooth.
-- **Limitations:** 256 papers is noisy (seed 2 is weak for every method), significance and originality carry little signal for any method, the alpha sweep is one seed, the tree is still less similar to k-means than k-means is to itself, and a = 0.5 has not yet been run on all 5,286 papers.
-
-## 4. Folder structure
-
-```
-leafaware_256/
-├── README.md                 folder README (same content)
-├── .gitignore                keeps the venv, model cache and pip cache out of git
-│
-├── make_subsets.py           step 1: draw the 256-paper subsets (seeds 1-3) from the full corpus
-├── setup_src.py              step 2: copy ../src into ./src and add the leaf-aware similarity (env ALPHA)
-├── seed_from.py              step 3: reuse levels 0-1 of the a=1 run of the same seed (keep=1)
-├── download_models.py        downloads the 3 models into ./hf_cache (not in git)
-├── run_tree.sh               Slurm job: start vLLM, build one tree, evaluate it (env NAME, SEED, ALPHA, FROM)
-├── submit_all.sh             the submit pattern for all 12 runs (baseline first, others reuse its levels 0-1)
-├── analyze.py                CPU: eta^2 / random / z / p for 5 scores, NMI, purity, text quality, baselines
-├── summarize.py              CPU: all summary tables (mean over seeds, wins, paired tests) and figures
-├── compare_kmeans.py         CPU: direct ARI/NMI agreement of every tree level with k-means / balanced k-means / Ward
-├── make_report.js            builds the technical .docx report
-├── make_report_sir.js        builds the report written for Prof. Chang
-├── make_diagrams.py          draws the two report diagrams (experiment design, merge similarity)
-│
-├── src/                      patched copy of the main pipeline (only retrieval/blossom_matching.py changed)
-├── subsets/
-│   └── s1/ s2/ s3/           input.json, orig_ids.json (positions in the 5,286 list), paper_emb/
-├── runs/
-│   └── s{seed}_a{alpha}/     one folder per run: config.json, results/ (tree.json, evaluation), logs/ (vLLM), outputs/
-├── logs/                     Slurm logs of every job (tree jobs and the analysis job)
-└── analysis/
-    ├── results.json          raw numbers from analyze.py (every run, level, score, baseline)
-    ├── tables.md             first rating tables printed by analyze.py
-    ├── summary.md            all tables (5 scores, per seed, mean +- SD, wins, significance, paired tests)
-    ├── summary_tables.json   the same numbers in JSON
-    ├── fig_eta2_s{1,2,3}.png per-seed rating figures
-    ├── fig_rating_mean.png   rating, mean over seeds
-    ├── fig_mean_eta2.png     all 5 scores, mean over seeds
-    ├── fig_alpha_sweep_s1.png
-    ├── fig_nmi_levels.png    NMI with primary area per level
-    ├── fig_diagram_design.png / fig_diagram_similarity.png (+ .svg)   the two diagrams
-    ├── kmeans_agreement.md / .json, fig_kmeans_agreement.png   direct agreement with k-means
-    ├── Report_for_Sir_LeafAware_256.docx / .pdf   report written for Prof. Chang
-    └── LeafAware_256_Report.docx / .pdf
-```
-
-Not in git (too large, recreated by the scripts): `.venv/`, `hf_cache/` (about 24 GB of models), `.pip_cache/`.
-
-## 5. How to reproduce on Anvil
-
-All heavy work runs as Slurm jobs, never on the login node.
-
-```bash
-cd leafaware_256
-# venv: python3.11 from `module load anaconda`, with the main pipeline's requirements
-#       installed using PIP_CACHE_DIR=./.pip_cache (everything stays inside this folder)
-.venv/bin/python make_subsets.py          # 256-paper subsets, seeds 1-3
-.venv/bin/python setup_src.py             # patched copy of src/
-# models: run download_models.py once (writes ./hf_cache)
-
-# tree jobs (GPU partition, account cis261763-gpu, 1 GPU each); FROM = baseline run whose levels 0-1 are reused
-sbatch -J la_s1_a1   --export=ALL,NAME=s1_a1,SEED=1,ALPHA=1,FROM= run_tree.sh
-sbatch -J la_s1_a0.5 --export=ALL,NAME=s1_a0.5,SEED=1,ALPHA=0.5,FROM=s1_a1 --dependency=afterok:<baseline job id> run_tree.sh
-# submit_all.sh shows the same pattern for all 12 runs
-
-# analysis (CPU work, 1 minute) and summary
-.venv/bin/python analyze.py --perm 1000   # submitted as a short Slurm job
-python summarize.py && python compare_kmeans.py && node make_report.js && node make_report_sir.js
-```
-
-Slurm job IDs of the runs used here: baselines 22266264 (s1_a1), 22266265 (s2_a1), 22266266 (s3_a1); seed 1 sweep 22266270-22266274; seeds 2-3 22266275-22266278; analysis 22316671. All finished as COMPLETED with exit code 0:0. `analysis/results.json` md5: `f5a695e52cf99e39110bb728fbf85adc`.
+| Setup, results and folder structure | [`leafaware_256/README.md`](leafaware_256/README.md) |
+| All tables (rounds 1-2) | [`leafaware_256/analysis/summary.md`](leafaware_256/analysis/summary.md) |
+| Agreement with k-means (ARI/NMI) | [`leafaware_256/analysis/kmeans_agreement.md`](leafaware_256/analysis/kmeans_agreement.md) |
+| Round 3: Prof. Chang's description metric and extra checks | [`leafaware_256/analysis/description_metrics.md`](leafaware_256/analysis/description_metrics.md) |
+| Round 3: paper-intrusion test | [`leafaware_256/analysis/intrusion.md`](leafaware_256/analysis/intrusion.md) |
+| Reports | [`leafaware_256/analysis/`](leafaware_256/analysis/) (.docx and .pdf) |

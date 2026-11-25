@@ -63,72 +63,88 @@ Head-to-head over 3 seeds x levels 2-7 x 5 scores (90 cases):
 - **Part 2:** a = 0.5 improves the review-score signal over the old tree and closes the gap to the baselines. NMI with the primary area rises at every level from L2 to L7, and the direct ARI/NMI agreement with k-means, balanced k-means and Ward is higher at L2-L6 (not at L7). See `analysis/kmeans_agreement.md`. Summary quality is not hurt (entail_2 0.7077 vs 0.7035).
 - **Adaptive alpha** is best at L3 but not better than a = 0.5 overall (40 / 90).
 - **Alpha sweep** (seed 1 only): a = 0.5 gives the largest mean excess eta^2; the curve is not smooth.
-- **Limitations:** 256 papers is noisy (seed 2 is weak for every method), significance and originality carry little signal for any method, the alpha sweep is one seed, the tree is still less similar to k-means than k-means is to itself, and a = 0.5 has not yet been run on all 5,286 papers.
+- **Limitations:** 256 papers is noisy (seed 2 is weak for every method), significance and originality carry little signal for any method, the alpha sweep is one seed, and the tree is still less similar to k-means than k-means is to itself. The full 5,286-paper run with a = 0.5 is now done (branch `neurips5286_full_alpha0.5`).
 
-## 4. Folder structure
+## 4. Round 3: description-aware evaluation (Prof. Chang's metric and extra checks)
 
-```
+After the first report, Prof. Chang asked to keep a = 0.5 as the default, to compute a new metric that also looks
+at the cluster description, and to build the full tree with a = 0.5 (that is in the branch / folder
+`neurips5286_full_alpha0.5`). On these 256-paper trees we computed:
+
+| Metric | What it measures | Result, new (a = 0.5) vs old (a = 1), mean of 3 seeds |
+|---|---|---|
+| Prof. Chang's metric `mean_c sum_g p(g|c) cos(desc_c, name_g)` | do the node summaries match the primary areas of their papers? | higher at L2-L6 (e.g. L6: 0.2761 vs 0.2431) |
+| same metric minus shuffled descriptions (1,000 shuffles) | the part above chance and above the area mix | about the same (lower at L3-L4): on 256 papers the gain comes mainly from purer groups |
+| contrastive, top-1 area, description -> own cluster (Recall@1, MRR) | how specific the summaries are | mixed; Recall@1 is 0.83-1.00 for both trees |
+| paper-intrusion test (Qwen2.5-7B, 4 papers + 1 intruder) | are the groups coherent? | 0.477 vs 0.428 (papers only), 0.729 vs 0.680 (with summary); k-means 0.496, Ward 0.504 |
+| Dasgupta cost / random tree (lower = better) | quality of the whole hierarchy | new 0.951 vs old 0.955 (new better in 2 of 3 seeds); Ward 0.936 |
+
+Files: `analysis/description_metrics.md`, `analysis/intrusion.md` (+ .json). Scripts: `description_metrics.py`
+(Slurm: `run_desc_metrics.sh`), `intrusion.py` (Slurm: `run_intrusion.sh`), shared helpers in `tree_lib.py`.
+
+## 5. Folder structure
+
 leafaware_256/
-├── README.md                 this file
-├── .gitignore                keeps the venv, model cache and pip cache out of git
+├── README.md this file
+├── .gitignore keeps the venv, model cache and pip cache out of git
 │
-├── make_subsets.py           step 1: draw the 256-paper subsets (seeds 1-3) from the full corpus
-├── setup_src.py              step 2: copy ../src into ./src and add the leaf-aware similarity (env ALPHA)
-├── seed_from.py              step 3: reuse levels 0-1 of the a=1 run of the same seed (keep=1)
-├── download_models.py        downloads the 3 models into ./hf_cache (not in git)
-├── run_tree.sh               Slurm job: start vLLM, build one tree, evaluate it (env NAME, SEED, ALPHA, FROM)
-├── submit_all.sh             the submit pattern for all 12 runs (baseline first, others reuse its levels 0-1)
-├── analyze.py                CPU: eta^2 / random / z / p for 5 scores, NMI, purity, text quality, baselines
-├── summarize.py              CPU: all summary tables (mean over seeds, wins, paired tests) and figures
-├── compare_kmeans.py         CPU: direct ARI/NMI agreement of every tree level with k-means / balanced k-means / Ward
-├── make_report.js            builds the technical .docx report
-├── make_report_sir.js        builds the report written for Prof. Chang
-├── make_diagrams.py          draws the two report diagrams (experiment design, merge similarity)
+├── make_subsets.py step 1: draw the 256-paper subsets (seeds 1-3) from the full corpus
+├── setup_src.py step 2: copy ../src into ./src and add the leaf-aware similarity (env ALPHA)
+├── seed_from.py step 3: reuse levels 0-1 of the a=1 run of the same seed (keep=1)
+├── download_models.py downloads the 3 models into ./hf_cache (not in git)
+├── run_tree.sh Slurm job: start vLLM, build one tree, evaluate it (env NAME, SEED, ALPHA, FROM)
+├── submit_all.sh the submit pattern for all 12 runs (baseline first, others reuse its levels 0-1)
+├── analyze.py CPU: eta^2 / random / z / p for 5 scores, NMI, purity, text quality, baselines
+├── summarize.py CPU: all summary tables (mean over seeds, wins, paired tests) and figures
+├── compare_kmeans.py CPU: direct ARI/NMI agreement of every tree level with k-means / balanced k-means / Ward
+├── tree_lib.py shared helpers: read a tree, balanced k-means (same logic as analyze.py)
+├── description_metrics.py round 3: Prof. Chang's description metric + shuffled baseline + extra checks + Dasgupta
+├── run_desc_metrics.sh Slurm job for description_metrics.py
+├── intrusion.py round 3: paper-intrusion test with Qwen2.5-7B (trees and baselines)
+├── run_intrusion.sh Slurm job for intrusion.py
+├── make_report.js builds the technical .docx report
+├── make_report_sir.js builds the report written for Prof. Chang
+├── make_diagrams.py draws the two report diagrams (experiment design, merge similarity)
 │
-├── src/                      patched copy of the main pipeline (only retrieval/blossom_matching.py changed)
+├── src/ patched copy of the main pipeline (only retrieval/blossom_matching.py changed)
 ├── subsets/
-│   └── s1/ s2/ s3/           input.json, orig_ids.json (positions in the 5,286 list), paper_emb/
+│ └── s1/ s2/ s3/ input.json, orig_ids.json (positions in the 5,286 list), paper_emb/
 ├── runs/
-│   └── s{seed}_a{alpha}/     one folder per run: config.json, results/ (tree.json, evaluation), logs/ (vLLM), outputs/
-├── logs/                     Slurm logs of every job (tree jobs and the analysis job)
+│ └── s{seed}_a{alpha}/ one folder per run: config.json, results/ (tree.json, evaluation), logs/ (vLLM), outputs/
+├── logs/ Slurm logs of every job (tree jobs, analysis, description metrics, intrusion)
 └── analysis/
-    ├── results.json          raw numbers from analyze.py (every run, level, score, baseline)
-    ├── tables.md             first rating tables printed by analyze.py
-    ├── summary.md            all tables (5 scores, per seed, mean +- SD, wins, significance, paired tests)
-    ├── summary_tables.json   the same numbers in JSON
-    ├── fig_eta2_s{1,2,3}.png per-seed rating figures
-    ├── fig_rating_mean.png   rating, mean over seeds
-    ├── fig_mean_eta2.png     all 5 scores, mean over seeds
-    ├── fig_alpha_sweep_s1.png
-    ├── fig_nmi_levels.png    NMI with primary area per level
-    ├── fig_diagram_design.png / fig_diagram_similarity.png (+ .svg)   the two diagrams
-    ├── kmeans_agreement.md / .json, fig_kmeans_agreement.png   direct agreement with k-means
-    ├── Report_for_Sir_LeafAware_256.docx / .pdf   report written for Prof. Chang
-    └── LeafAware_256_Report.docx / .pdf
-```
+├── results.json raw numbers from analyze.py (every run, level, score, baseline)
+├── tables.md first rating tables printed by analyze.py
+├── summary.md all tables (5 scores, per seed, mean +- SD, wins, significance, paired tests)
+├── summary_tables.json the same numbers in JSON
+├── fig_eta2_s{1,2,3}.png per-seed rating figures
+├── fig_rating_mean.png rating, mean over seeds
+├── fig_mean_eta2.png all 5 scores, mean over seeds
+├── fig_alpha_sweep_s1.png
+├── fig_nmi_levels.png NMI with primary area per level
+├── fig_diagram_design.png / fig_diagram_similarity.png (+ .svg) the two diagrams
+├── kmeans_agreement.md / .json, fig_kmeans_agreement.png direct agreement with k-means
+├── description_metrics.md / .json round 3: Prof. Chang's metric and the description checks
+├── intrusion.md / .json round 3: paper-intrusion test
+├── Report_for_Sir_LeafAware_256.docx / .pdf report written for Prof. Chang
+└── LeafAware_256_Report.docx / .pdf
+
 
 Not in git (too large, recreated by the scripts): `.venv/`, `hf_cache/` (about 24 GB of models), `.pip_cache/`.
 
-## 5. How to reproduce on Anvil
+## 6. How to reproduce on Anvil
 
 All heavy work runs as Slurm jobs, never on the login node.
 
 ```bash
 cd leafaware_256
-# venv: python3.11 from `module load anaconda`, with the main pipeline's requirements
-#       installed using PIP_CACHE_DIR=./.pip_cache (everything stays inside this folder)
 .venv/bin/python make_subsets.py          # 256-paper subsets, seeds 1-3
 .venv/bin/python setup_src.py             # patched copy of src/
-# models: run download_models.py once (writes ./hf_cache)
-
-# tree jobs (GPU partition, account cis261763-gpu, 1 GPU each); FROM = baseline run whose levels 0-1 are reused
 sbatch -J la_s1_a1   --export=ALL,NAME=s1_a1,SEED=1,ALPHA=1,FROM= run_tree.sh
 sbatch -J la_s1_a0.5 --export=ALL,NAME=s1_a0.5,SEED=1,ALPHA=0.5,FROM=s1_a1 --dependency=afterok:<baseline job id> run_tree.sh
-# submit_all.sh shows the same pattern for all 12 runs
-
-# analysis (CPU work, 1 minute) and summary
 .venv/bin/python analyze.py --perm 1000   # submitted as a short Slurm job
-python summarize.py && python compare_kmeans.py && node make_report.js && node make_report_sir.js
+python summarize.py && python compare_kmeans.py
+sbatch run_desc_metrics.sh; sbatch run_intrusion.sh   # round 3 (GPU jobs, a few minutes each)
 ```
 
-Slurm job IDs of the runs used here: baselines 22266264 (s1_a1), 22266265 (s2_a1), 22266266 (s3_a1); seed 1 sweep 22266270-22266274; seeds 2-3 22266275-22266278; analysis 22316671. All finished as COMPLETED with exit code 0:0. `analysis/results.json` md5: `f5a695e52cf99e39110bb728fbf85adc`.
+Slurm job IDs: baselines 22266264, 22266265, 22266266; seed 1 sweep 22266270-22266274; seeds 2-3 22266275-22266278; analysis 22316671; round 3: description metrics 22346760, intrusion 22335862. All COMPLETED with exit code 0:0.
