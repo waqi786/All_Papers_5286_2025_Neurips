@@ -73,6 +73,21 @@ After the first report, Prof. Chang asked to keep a = 0.5 as the default, to com
 
 Files: `analysis/description_metrics.md`, `analysis/intrusion.md` (+ .json). Scripts: `description_metrics.py` (Slurm: `run_desc_metrics.sh`), `intrusion.py` (Slurm: `run_intrusion.sh`), shared helpers in `tree_lib.py`.
 
+## 4b. Round 4: Prof. Chang's metric for k-means, balanced k-means and Ward
+
+Prof. Chang asked to compute the same description metric for the baselines. Baselines have no descriptions, so every
+cluster of every method (both trees included) gets one written the same way: Qwen2.5-7B-Instruct reads the 20 papers
+closest to the cluster centre and writes a 2-3 sentence topic description. Levels L2-L6, mean of 3 seeds.
+
+| Average over L2-L6 | old tree | new tree | k-means | balanced k-means | Ward |
+|---|---|---|---|---|---|
+| Prof. Chang's metric | 0.2467 | 0.2463 | 0.2408 | **0.2490** | 0.2438 |
+
+All five are within about 0.01 (inside the seed spread). k-means has the highest excess over shuffled; the new tree has the
+best top-1 at L5. Files: `analysis/baseline_desc_metric.md` (+ .json, all descriptions in `baseline_desc_cache.json`).
+Script: `baseline_desc_metric.py` with `desc_core.py` (Slurm: `run_baseline_desc.sh`, gpu-debug, about 15 min).
+Short report: `analysis/Report_for_Sir_Baselines_New_Metric.docx`.
+
 ## 5. Folder structure
 
 ```
