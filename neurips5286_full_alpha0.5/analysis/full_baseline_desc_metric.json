@@ -1,0 +1,429 @@
+{
+ "levels": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "areas": [
+  "applications",
+  "deep learning",
+  "evaluation",
+  "general machine learning",
+  "infrastructure",
+  "machine learning for sciences",
+  "neuroscience and cognitive science",
+  "optimization",
+  "other",
+  "probabilistic methods",
+  "reinforcement learning",
+  "social and economic aspects of machine learning",
+  "theory"
+ ],
+ "rows": [
+  {
+   "method": "old_a1",
+   "level": 3,
+   "sir_metric": 0.23095640953210586,
+   "sir_random": 0.18400393859542397,
+   "sir_excess": 0.046952470936681895,
+   "contrastive": 0.07889176974642284,
+   "top1_area": 0.40454545454545454,
+   "K": 660
+  },
+  {
+   "method": "new_a0.5",
+   "level": 3,
+   "sir_metric": 0.23433823626564665,
+   "sir_random": 0.18460927386131865,
+   "sir_excess": 0.049728962404328,
+   "contrastive": 0.08210582277925756,
+   "top1_area": 0.3893939393939394,
+   "K": 660
+  },
+  {
+   "method": "kmeans",
+   "level": 3,
+   "sir_metric": 0.23267756656988295,
+   "sir_random": 0.17661424690243754,
+   "sir_excess": 0.056063319667445405,
+   "contrastive": 0.08031864170537642,
+   "top1_area": 0.3803030303030303,
+   "K": 660
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 3,
+   "sir_metric": 0.2365586514758919,
+   "sir_random": 0.18639378673922757,
+   "sir_excess": 0.050164864736664316,
+   "contrastive": 0.08272033448749519,
+   "top1_area": 0.40454545454545454,
+   "K": 660
+  },
+  {
+   "method": "ward",
+   "level": 3,
+   "sir_metric": 0.23095530692061236,
+   "sir_random": 0.17756962043952032,
+   "sir_excess": 0.05338568648109204,
+   "contrastive": 0.07873219958249499,
+   "top1_area": 0.34545454545454546,
+   "K": 660
+  },
+  {
+   "method": "old_a1",
+   "level": 4,
+   "sir_metric": 0.2413668057828896,
+   "sir_random": 0.19833479495092243,
+   "sir_excess": 0.04303201083196717,
+   "contrastive": 0.07664380151763557,
+   "top1_area": 0.3939393939393939,
+   "K": 330
+  },
+  {
+   "method": "new_a0.5",
+   "level": 4,
+   "sir_metric": 0.24466126122083934,
+   "sir_random": 0.19690853701433275,
+   "sir_excess": 0.047752724206506586,
+   "contrastive": 0.08155590733315515,
+   "top1_area": 0.40606060606060607,
+   "K": 330
+  },
+  {
+   "method": "kmeans",
+   "level": 4,
+   "sir_metric": 0.23917964334525924,
+   "sir_random": 0.18464327420244575,
+   "sir_excess": 0.054536369142813484,
+   "contrastive": 0.0811729123798318,
+   "top1_area": 0.33636363636363636,
+   "K": 330
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 4,
+   "sir_metric": 0.2493232248432989,
+   "sir_random": 0.19770666959784802,
+   "sir_excess": 0.05161655524545089,
+   "contrastive": 0.08612344729752094,
+   "top1_area": 0.3696969696969697,
+   "K": 330
+  },
+  {
+   "method": "ward",
+   "level": 4,
+   "sir_metric": 0.23230004593749393,
+   "sir_random": 0.18382759757912412,
+   "sir_excess": 0.04847244835836981,
+   "contrastive": 0.07538373859365241,
+   "top1_area": 0.35454545454545455,
+   "K": 330
+  },
+  {
+   "method": "old_a1",
+   "level": 5,
+   "sir_metric": 0.23540226456617325,
+   "sir_random": 0.19737745676688023,
+   "sir_excess": 0.038024807799293014,
+   "contrastive": 0.07288278974511744,
+   "top1_area": 0.3696969696969697,
+   "K": 165
+  },
+  {
+   "method": "new_a0.5",
+   "level": 5,
+   "sir_metric": 0.2393199167100357,
+   "sir_random": 0.19470718435647352,
+   "sir_excess": 0.04461273235356217,
+   "contrastive": 0.0776064477138001,
+   "top1_area": 0.3939393939393939,
+   "K": 165
+  },
+  {
+   "method": "kmeans",
+   "level": 5,
+   "sir_metric": 0.24220205795745609,
+   "sir_random": 0.19223982273564985,
+   "sir_excess": 0.049962235221806234,
+   "contrastive": 0.08187244061418472,
+   "top1_area": 0.3939393939393939,
+   "K": 165
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 5,
+   "sir_metric": 0.24166427615280775,
+   "sir_random": 0.19594951831888785,
+   "sir_excess": 0.0457147578339199,
+   "contrastive": 0.08092738680010061,
+   "top1_area": 0.38181818181818183,
+   "K": 165
+  },
+  {
+   "method": "ward",
+   "level": 5,
+   "sir_metric": 0.2372293920824406,
+   "sir_random": 0.19273543219256328,
+   "sir_excess": 0.04449395988987731,
+   "contrastive": 0.07584726866683043,
+   "top1_area": 0.34545454545454546,
+   "K": 165
+  },
+  {
+   "method": "old_a1",
+   "level": 6,
+   "sir_metric": 0.23977381272463266,
+   "sir_random": 0.20650604952329368,
+   "sir_excess": 0.03326776320133898,
+   "contrastive": 0.07133893433182896,
+   "top1_area": 0.36585365853658536,
+   "K": 82
+  },
+  {
+   "method": "new_a0.5",
+   "level": 6,
+   "sir_metric": 0.23469207816265866,
+   "sir_random": 0.19306244835496178,
+   "sir_excess": 0.04162962980769688,
+   "contrastive": 0.07489006131762478,
+   "top1_area": 0.4634146341463415,
+   "K": 82
+  },
+  {
+   "method": "kmeans",
+   "level": 6,
+   "sir_metric": 0.2376767806701012,
+   "sir_random": 0.1901568912627426,
+   "sir_excess": 0.0475198894073586,
+   "contrastive": 0.07895430591051594,
+   "top1_area": 0.4024390243902439,
+   "K": 82
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 6,
+   "sir_metric": 0.239730784508376,
+   "sir_random": 0.19488151694270148,
+   "sir_excess": 0.04484926756567453,
+   "contrastive": 0.08030507795676926,
+   "top1_area": 0.4268292682926829,
+   "K": 82
+  },
+  {
+   "method": "ward",
+   "level": 6,
+   "sir_metric": 0.2365403692505599,
+   "sir_random": 0.1921560630312911,
+   "sir_excess": 0.04438430621926881,
+   "contrastive": 0.07527908047273528,
+   "top1_area": 0.35365853658536583,
+   "K": 82
+  },
+  {
+   "method": "old_a1",
+   "level": 7,
+   "sir_metric": 0.24221952443288147,
+   "sir_random": 0.21031201705657218,
+   "sir_excess": 0.03190750737630929,
+   "contrastive": 0.07085740301253254,
+   "top1_area": 0.34146341463414637,
+   "K": 41
+  },
+  {
+   "method": "new_a0.5",
+   "level": 7,
+   "sir_metric": 0.2456075634296982,
+   "sir_random": 0.20479231669972572,
+   "sir_excess": 0.04081524672997247,
+   "contrastive": 0.07524750096409123,
+   "top1_area": 0.3902439024390244,
+   "K": 41
+  },
+  {
+   "method": "kmeans",
+   "level": 7,
+   "sir_metric": 0.24822174609806022,
+   "sir_random": 0.1974219875924454,
+   "sir_excess": 0.05079975850561483,
+   "contrastive": 0.08210768456242075,
+   "top1_area": 0.43902439024390244,
+   "K": 41
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 7,
+   "sir_metric": 0.24796075415660315,
+   "sir_random": 0.20173268325454954,
+   "sir_excess": 0.04622807090205361,
+   "contrastive": 0.08229249860764358,
+   "top1_area": 0.34146341463414637,
+   "K": 41
+  },
+  {
+   "method": "ward",
+   "level": 7,
+   "sir_metric": 0.238144098877683,
+   "sir_random": 0.19405030424594286,
+   "sir_excess": 0.04409379463174015,
+   "contrastive": 0.07762761827994635,
+   "top1_area": 0.34146341463414637,
+   "K": 41
+  },
+  {
+   "method": "old_a1",
+   "level": 8,
+   "sir_metric": 0.25096464351151904,
+   "sir_random": 0.22668375255832413,
+   "sir_excess": 0.02428089095319491,
+   "contrastive": 0.06875204250322282,
+   "top1_area": 0.4,
+   "K": 20
+  },
+  {
+   "method": "new_a0.5",
+   "level": 8,
+   "sir_metric": 0.24831731954587957,
+   "sir_random": 0.21312499190868528,
+   "sir_excess": 0.03519232763719429,
+   "contrastive": 0.07664575032961043,
+   "top1_area": 0.55,
+   "K": 20
+  },
+  {
+   "method": "kmeans",
+   "level": 8,
+   "sir_metric": 0.2597600088362369,
+   "sir_random": 0.21699760484425468,
+   "sir_excess": 0.04276240399198222,
+   "contrastive": 0.08296316834366083,
+   "top1_area": 0.35,
+   "K": 20
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 8,
+   "sir_metric": 0.2483669503180482,
+   "sir_random": 0.21138499246670142,
+   "sir_excess": 0.03698195785134678,
+   "contrastive": 0.07614797801177314,
+   "top1_area": 0.35,
+   "K": 20
+  },
+  {
+   "method": "ward",
+   "level": 8,
+   "sir_metric": 0.26175574095334464,
+   "sir_random": 0.21726756125598629,
+   "sir_excess": 0.044488179697358354,
+   "contrastive": 0.08648253951212034,
+   "top1_area": 0.45,
+   "K": 20
+  },
+  {
+   "method": "old_a1",
+   "level": 9,
+   "sir_metric": 0.23760978381722553,
+   "sir_random": 0.2187612697873282,
+   "sir_excess": 0.018848514029897318,
+   "contrastive": 0.0581924305772112,
+   "top1_area": 0.7,
+   "K": 10
+  },
+  {
+   "method": "new_a0.5",
+   "level": 9,
+   "sir_metric": 0.26392697233541806,
+   "sir_random": 0.22928528470383086,
+   "sir_excess": 0.034641687631587204,
+   "contrastive": 0.07644625206154688,
+   "top1_area": 0.5,
+   "K": 10
+  },
+  {
+   "method": "kmeans",
+   "level": 9,
+   "sir_metric": 0.24351280942470388,
+   "sir_random": 0.2120419186972486,
+   "sir_excess": 0.03147089072745529,
+   "contrastive": 0.07357222409822986,
+   "top1_area": 0.5,
+   "K": 10
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 9,
+   "sir_metric": 0.23431512641337834,
+   "sir_random": 0.20214053626679931,
+   "sir_excess": 0.03217459014657903,
+   "contrastive": 0.07099540821020874,
+   "top1_area": 0.6,
+   "K": 10
+  },
+  {
+   "method": "ward",
+   "level": 9,
+   "sir_metric": 0.26071122123353696,
+   "sir_random": 0.22445117958905997,
+   "sir_excess": 0.03626004164447699,
+   "contrastive": 0.08184599362458936,
+   "top1_area": 0.6,
+   "K": 10
+  },
+  {
+   "method": "old_a1",
+   "level": 10,
+   "sir_metric": 0.24751171131616284,
+   "sir_random": 0.23021203575559634,
+   "sir_excess": 0.017299675560566496,
+   "contrastive": 0.0635410210854513,
+   "top1_area": 0.2,
+   "K": 5
+  },
+  {
+   "method": "new_a0.5",
+   "level": 10,
+   "sir_metric": 0.24484020842236126,
+   "sir_random": 0.222258126383048,
+   "sir_excess": 0.02258208203931325,
+   "contrastive": 0.06292580102149323,
+   "top1_area": 0.6,
+   "K": 5
+  },
+  {
+   "method": "kmeans",
+   "level": 10,
+   "sir_metric": 0.2827352127509661,
+   "sir_random": 0.24324844064114273,
+   "sir_excess": 0.03948677210982335,
+   "contrastive": 0.07442476792054982,
+   "top1_area": 0.2,
+   "K": 5
+  },
+  {
+   "method": "balanced_kmeans",
+   "level": 10,
+   "sir_metric": 0.24701002758728913,
+   "sir_random": 0.22533157381301616,
+   "sir_excess": 0.021678453774272965,
+   "contrastive": 0.051630649624488954,
+   "top1_area": 0.2,
+   "K": 5
+  },
+  {
+   "method": "ward",
+   "level": 10,
+   "sir_metric": 0.2504975624559708,
+   "sir_random": 0.23172773816317996,
+   "sir_excess": 0.018769824292790865,
+   "contrastive": 0.0641260296225035,
+   "top1_area": 0.4,
+   "K": 5
+  }
+ ]
+}
