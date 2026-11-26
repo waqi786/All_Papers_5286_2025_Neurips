@@ -68,6 +68,20 @@ so data, paper order and code match.
 In short: the new similarity makes the tree **closer to k-means and more topical**, and makes the node summaries
 **more useful** (intrusion test, description metric), but the review-score signal improves only at the lower levels.
 
+## 2b. Prof. Chang's metric for k-means, balanced k-means and Ward
+
+Every cluster of every method (both trees included) is described the same way by Qwen2.5-7B-Instruct from its 20 most
+central papers, then scored with Prof. Chang's metric (levels L3-L10, same K for every method).
+
+| Average over L3-L10 | old tree | new tree | k-means | balanced k-means | Ward |
+|---|---|---|---|---|---|
+| Prof. Chang's metric | 0.2407 | 0.2445 | **0.2482** | 0.2431 | 0.2435 |
+
+The five methods are close (within about 0.01). The new tree beats the old tree in excess over shuffled at all 8 levels and
+has the best top-1 of all methods at 5 of 8 levels. Files: `analysis/full_baseline_desc_metric.md` (+ .json, descriptions in
+`full_baseline_desc_cache.json`). Script: `full_baseline_desc_metric.py` with `desc_core.py` (Slurm: `run_full_baseline_desc.sh`,
+about 1 h on one GPU). Short report: `analysis/Report_for_Sir_Baselines_New_Metric.docx` (source in `analysis/report_src/`).
+
 ## 3. Folder structure
 
 ```
