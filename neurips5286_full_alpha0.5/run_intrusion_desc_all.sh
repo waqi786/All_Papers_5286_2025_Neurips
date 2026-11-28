@@ -14,7 +14,7 @@
 # Submit from neurips5286_full_alpha0.5/.
 FD="${SLURM_SUBMIT_DIR:-$PWD}"; cd "$FD" || exit 1
 SH="${SHARED_DIR:-$FD/../leafaware_256}"; PY="${PY:-$SH/.venv/bin/python}"
-export HF_HOME="${HF_CACHE_DIR:-$SH/hf_cache}" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1 VLLM_USE_FLASHINFER_SAMPLER=0
+export HF_HOME="${HF_CACHE_DIR:-$SH/hf_cache}" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1 VLLM_USE_FLASHINFER_SAMPLER=0 VLLM_ENABLE_V1_MULTIPROCESSING=0 TOKENIZERS_PARALLELISM=false
 echo "=== $(date '+%F %T') job $SLURM_JOB_ID intrusion test with descriptions (256 + full) ==="
 nvidia-smi -L
 RC=0

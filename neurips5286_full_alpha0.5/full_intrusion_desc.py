@@ -16,6 +16,7 @@ of that partition are regenerated (same prompt) and this is reported.
 Writes analysis/full_intrusion_desc.{json,md} and analysis/full_intrusion_desc_partitions.npz
 """
 import json, os, re
+os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")  # run the vLLM engine in this process (no spawn)
 from collections import defaultdict
 import numpy as np, pandas as pd
 from sklearn.cluster import KMeans, AgglomerativeClustering
@@ -79,7 +80,8 @@ cache = json.load(open(os.path.join(OUT, "full_baseline_desc_cache.json")))
 stored = {("s0", r["method"], r["level"]): r["sir_metric"] for r in json.load(open(os.path.join(OUT, "full_baseline_desc_metric.json")))["rows"]}
 from sentence_transformers import SentenceTransformer
 import torch
-st = SentenceTransformer("sentence-transformers/all-mpnet-base-v2", device="cuda" if torch.cuda.is_available() else "cpu")
+# on CPU on purpose: CUDA must not be initialised before vLLM, otherwise vLLM has to spawn a new process
+st = SentenceTransformer("sentence-transformers/all-mpnet-base-v2", device="cpu")
 emb = lambda t: unit(st.encode(t, batch_size=128, convert_to_numpy=True, normalize_embeddings=True))
 GN = emb(AREA_TEXT); rng = np.random.default_rng(0); check, regen = {}, []
 for key, lab in parts.items():
@@ -91,7 +93,7 @@ for key, lab in parts.items():
 print(f"cache check: {len(parts) - len(regen)}/{len(parts)} partitions match the stored metric; regenerate: {regen}", flush=True)
 del st, emb
 import gc; gc.collect()
-if torch.cuda.is_available(): torch.cuda.empty_cache(); print('free GPU memory before vLLM: %.1f GB' % (torch.cuda.mem_get_info()[0] / 1e9), flush=True)
+
 
 # ---- 3. one vLLM instance: regenerate mismatching descriptions (if any), then all intrusion prompts
 from vllm import LLM, SamplingParams
