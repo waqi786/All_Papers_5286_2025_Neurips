@@ -85,12 +85,13 @@ for key, lab in parts.items():
     check["|".join(map(str, key))] = [v, stored.get(key)]
     if stored.get(key) is None or abs(v - stored[key]) > 5e-4: regen.append(key)
 print(f"cache check: {len(parts) - len(regen)}/{len(parts)} partitions match the stored metric; regenerate: {regen}", flush=True)
-del st
-if torch.cuda.is_available(): torch.cuda.empty_cache()
+del st, emb
+import gc; gc.collect()
+if torch.cuda.is_available(): torch.cuda.empty_cache(); print('free GPU memory before vLLM: %.1f GB' % (torch.cuda.mem_get_info()[0] / 1e9), flush=True)
 
 # ---- 3. one vLLM instance: regenerate mismatching descriptions (if any), then all intrusion prompts
 from vllm import LLM, SamplingParams
-llm = LLM(model="Qwen/Qwen2.5-7B-Instruct", dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.85, seed=0)
+llm = LLM(model="Qwen/Qwen2.5-7B-Instruct", dtype="bfloat16", max_model_len=8192, gpu_memory_utilization=0.70, seed=0)
 desc = {}
 if regen:
     jobs = {f"{s}|{m}|{k}|{c}": cluster_prompt(np.where(parts[(s, m, k)] == c)[0], XS[s], TEXTS[s]) for (s, m, k) in regen for c in range(parts[(s, m, k)].max() + 1)}

@@ -1,12 +1,12 @@
 #!/bin/bash
 #SBATCH --account=cis261763-gpu
-#SBATCH --partition=gpu
+#SBATCH --partition=gpu-debug
 #SBATCH --gres=gpu:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=03:00:00
+#SBATCH --time=00:30:00
 #SBATCH --job-name=intrusion_desc_all
 #SBATCH --output=logs/%x_%j.log
 # ONE job for Prof. Chang's request: paper-intrusion test with text descriptions for k-means, balanced k-means,
@@ -19,8 +19,8 @@ echo "=== $(date '+%F %T') job $SLURM_JOB_ID intrusion test with descriptions (2
 nvidia-smi -L
 RC=0
 echo "--- part 1/2: 256-paper subsets ---"
-( cd "$SH" && "$PY" intrusion_desc.py ) || { echo "PART 1 FAILED"; RC=1; }
+if [ -s "$SH/analysis/intrusion_desc.md" ]; then echo "part 1 already done, skipped"; else ( cd "$SH" && "$PY" intrusion_desc.py ) || { echo "PART 1 FAILED"; RC=1; }; fi
 echo "--- part 2/2: full 5,286 papers ---"
-( cd "$FD" && "$PY" full_intrusion_desc.py ) || { echo "PART 2 FAILED"; RC=1; }
+if [ -s "$FD/analysis/full_intrusion_desc.md" ]; then echo "part 2 already done, skipped"; else ( cd "$FD" && "$PY" full_intrusion_desc.py ) || { echo "PART 2 FAILED"; RC=1; }; fi
 echo "=== $(date '+%F %T') FINISHED rc=$RC ==="
 exit $RC
