@@ -1,0 +1,151 @@
+1
+0:00:00,600 --> 0:00:04,720
+Hi, I'm Waqar Ali from the University of the Punjab.
+
+2
+0:00:05,170 --> 0:00:12,370
+This is ROOTS, which I built with Professor Haw-Shiuan Chang at the University of Arizona.
+
+3
+0:00:12,370 --> 0:00:20,530
+It turns a large set of papers into one map that you can explore in your browser.
+
+4
+0:00:20,530 --> 0:00:25,330
+Here, it shows all 5,286 papers accepted at NeurIPS 2025.
+
+5
+0:00:25,790 --> 0:00:29,870
+Every dot at the bottom is one paper. As we go up,
+
+6
+0:00:29,870 --> 0:00:36,330
+groups double in size, and each topic is one full sentence that is true for every paper below it.
+
+7
+0:00:37,620 --> 0:00:43,470
+Hover over any topic to read its sentence, its size, and its mean reviewer rating.
+
+8
+0:00:44,320 --> 0:00:50,160
+The colour shows the average reviewer rating. Red means lower, and green means higher.
+
+9
+0:00:51,310 --> 0:00:57,390
+Click a bin in the legend, and only the most highly rated topics and papers stay on the map.
+
+10
+0:00:58,800 --> 0:01:06,010
+The colour menu can show other scores too. For example, rating variance shows where reviewers disagreed.
+
+11
+0:01:08,880 --> 0:01:14,640
+There is also a radial layout, with the root in the centre and the papers around the edge.
+
+12
+0:01:16,200 --> 0:01:20,570
+Now, say I am new to causal discovery. I search for it,
+
+13
+0:01:20,570 --> 0:01:23,110
+and the matching papers and topics appear.
+
+14
+0:01:23,850 --> 0:01:29,770
+I open this topic. It has 32 papers and a mean rating of 4.51,
+
+15
+0:01:29,770 --> 0:01:32,730
+and the map zooms into its branch.
+
+16
+0:01:33,180 --> 0:01:37,190
+The Details tab shows the path from the root down to this topic.
+
+17
+0:01:37,190 --> 0:01:41,810
+The edge of each box has the same colour as that node on the map,
+
+18
+0:01:41,810 --> 0:01:46,130
+so I can see where the scores go up or down along the path.
+
+19
+0:01:48,300 --> 0:01:50,600
+Below that are all 18 scores,
+
+20
+0:01:51,050 --> 0:01:56,620
+and the list of all 32 papers. Each title opens the original paper.
+
+21
+0:01:57,070 --> 0:02:04,270
+Now, an author's view. This paper on diffusion models has a rating of 4.25,
+
+22
+0:02:04,270 --> 0:02:07,870
+and its own topic is rated 4.225.
+
+23
+0:02:08,320 --> 0:02:15,190
+Topic Compass looks at nearby topics on the map. Green rings are topics that reviewers rated higher,
+
+24
+0:02:15,190 --> 0:02:18,410
+and red rings are topics they rated lower.
+
+25
+0:02:18,870 --> 0:02:25,350
+The best one is three hops away. It is about score matching in diffusion models,
+
+26
+0:02:25,350 --> 0:02:31,840
+and it is rated 4.875. It is a closely related framing that reviewers liked more.
+
+27
+0:02:32,290 --> 0:02:37,690
+In the Details tab, the coloured edges show how the rating changes on the way up from
+
+28
+0:02:37,690 --> 0:02:39,290
+this paper to the root.
+
+29
+0:02:40,990 --> 0:02:45,820
+One more example. This causal discovery paper has a rating of 4.4,
+
+30
+0:02:45,820 --> 0:02:52,670
+which is above the conference mean. But in its own sub-field, 13 of the other 15 papers
+
+31
+0:02:52,670 --> 0:02:59,120
+were rated higher. So the map shows whether a score is low for the whole venue,
+
+32
+0:02:59,120 --> 0:03:01,130
+or only for its sub-field.
+
+33
+0:03:01,580 --> 0:03:07,190
+Focus mode fades everything except the selected node and its suggestions.
+
+34
+0:03:11,100 --> 0:03:12,770
+There is a dark theme too,
+
+35
+0:03:15,160 --> 0:03:17,150
+and a short How to use guide.
+
+36
+0:03:20,300 --> 0:03:26,310
+ROOTS runs with free open models on a single GPU, and the full code is open source,
+
+37
+0:03:26,310 --> 0:03:29,850
+so you can build a map for your own venue.
+
+38
+0:03:30,300 --> 0:03:42,060
+It is all one HTML file. Try it yourself at waqi786.github.io/blossom-topic-compass. Thanks for watching!

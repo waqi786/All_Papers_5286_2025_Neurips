@@ -1,0 +1,495 @@
+% =====================================================================
+%  ROOTS - NAACL 2027 System Demonstrations (draft, revision 2)
+%  Compile with pdfLaTeX + BibTeX. Files needed: main.tex, acl.sty,
+%  acl_natbib.bst, references.bib, p1_common_abstract.txt,
+%  p2_level_aware.txt and the figures/ folder.
+%  Figures 1, 3 and 5 are drawn in TikZ below, so they can be edited here.
+% =====================================================================
+\documentclass[11pt]{article}
+
+% Demo track is single-blind: keep "final" so author names are shown.
+\usepackage[final]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.misc}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=*}
+\graphicspath{{figures/}}
+
+\definecolor{promptbg}{RGB}{246,246,243}
+\lstdefinestyle{prompt}{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true,
+  frame=single, framerule=0.4pt, rulecolor=\color{black!60},
+  backgroundcolor=\color{promptbg}, xleftmargin=2pt, xrightmargin=2pt,
+  aboveskip=4pt, belowskip=6pt, showstringspaces=false, upquote=true
+}
+
+% colours (rating scale used in the figures; same direction as the viewer)
+\definecolor{rLow}{RGB}{214,48,49}      % below 4.30
+\definecolor{rMid}{RGB}{240,140,30}     % 4.30-4.45
+\definecolor{rGood}{RGB}{120,180,40}    % 4.45-4.60
+\definecolor{rHigh}{RGB}{20,140,70}     % above 4.60
+\definecolor{nodefill}{RGB}{234,242,252}
+\definecolor{nodeline}{RGB}{40,70,140}
+\definecolor{stagedata}{RGB}{222,235,250}
+\definecolor{stagestruct}{RGB}{232,228,250}
+\definecolor{stagegen}{RGB}{222,245,232}
+\definecolor{stagejudge}{RGB}{253,242,215}
+\definecolor{stageout}{RGB}{252,228,214}
+
+\newcommand{\sys}{\textsc{Roots}}
+\newcommand{\compass}{\textsc{Topic Compass}}
+\newcommand{\etwo}{entail$_2$}
+\newcommand{\etasq}{$\eta^2$}
+% Red marker for items still to be filled in.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+% rating badge for the TikZ figures
+\newcommand{\rbadge}[2]{\tikz[baseline=(b.base)]\node[fill=#1,text=white,font=\bfseries\tiny,rounded corners=1pt,inner sep=1.2pt](b){#2};}
+
+\title{ROOTS: An Ultra-Fine-Grained Entailment Map of Papers\\with Reviewer Scores}
+
+\author{%
+  \hspace*{-\tabcolsep}%
+  \begin{minipage}[t]{\columnwidth}\centering\normalfont
+    \textbf{Waqar Ali} \\ Faculty of Computing and \\ Information Technology \\ University of the Punjab \\ Lahore, Pakistan \\ \texttt{bsdsf23a027@pucit.edu.pk}
+  \end{minipage}%
+  \hspace{\columnsep}%
+  \begin{minipage}[t]{\columnwidth}\centering\normalfont
+    \textbf{Haw-Shiuan Chang} \\ College of Information Science \\ University of Arizona \\ Tucson, AZ, USA \\ \texttt{hawshiuan@arizona.edu}
+  \end{minipage}%
+  \hspace*{-\tabcolsep}}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Large venues now accept thousands of papers, but readers still explore them through flat lists, keyword search or topic clusters with a few keywords as labels. We present \sys{} (\textbf{R}atings \textbf{O}ver \textbf{O}rganized \textbf{T}opic \textbf{S}entences), an open-source tool that turns any collection of papers into an ultra-fine-grained entailment map. Every paper is a leaf, every topic is one full sentence that all papers below it imply, and every topic shows the mean reviewer scores of its papers. \compass{} then points from any paper to nearby topics that reviewers rated higher or lower. \sys{} runs with free open models on a single GPU: a sparse Blossom matching needs about 97$\times$ less matching work than the complete graph at 5k papers, a leaf-aware similarity makes the groups more topical, and a level-aware prompt keeps the upper topics short and general. On all 5,286 NeurIPS 2025 papers, topic sentences keep a mean entailment score of 0.72, the leaf-aware map matches the OpenReview primary areas better at every level where the two maps differ, and the map's areas explain reviewer ratings better than random groupings. The viewer is a single HTML file that runs in any browser.\\[3pt]
+\textbf{Live demo:} \url{https://waqi786.github.io/blossom-topic-compass/}\\
+\textbf{Code:} \url{https://github.com/waqi786/All_Papers_5286_2025_Neurips}\\
+\textbf{Video:} \url{https://drive.google.com/file/d/1_zAdcM5fiN_FCXkYCO2B5zsVenK3cpzV/view?usp=sharing}
+\end{abstract}
+
+% =====================================================================
+
+
+\section{Introduction}
+
+NeurIPS 2025 accepted 5,286 papers \citep{soergel2013openreview}, and many people need a picture of such a collection, not a list of titles. A \textbf{student} wants to know which sub-areas exist and how they relate; a \textbf{researcher} wants other framings of the same idea and how they were received; an \textbf{author} wants to know whether a score is low for the venue or only for the sub-field; a \textbf{reviewer} or \textbf{area chair} wants the closest accepted work and its scores as context.
+
+Venue pages and keyword search find single papers but do not show how topics relate. Flat topic models such as BERTopic \citep{grootendorst2022bertopic} fix one level of detail and describe each cluster with a few keywords, and author-chosen primary areas are few and coarse.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=2.4mm,
+  main/.style={draw=nodeline,line width=0.6pt,fill=nodefill,rounded corners=2pt,text width=4.25cm,align=left,font=\fontsize{6.5}{7.5}\selectfont,inner sep=2.2pt},
+  sib/.style={draw=nodeline!70,dashed,line width=0.5pt,fill=white,rounded corners=2pt,text width=2.2cm,align=left,font=\fontsize{5.4}{6.2}\selectfont,inner sep=1.6pt,anchor=north west},
+  lvl/.style={font=\bfseries\fontsize{6}{7}\selectfont,text=nodeline,anchor=east},
+  edge/.style={line width=0.6pt,draw=nodeline},
+  sedge/.style={line width=0.5pt,draw=nodeline!70,dashed}]
+\node[main] (l6) {Enhancing privacy and security in machine learning and statistical analysis.\hfill\rbadge{rMid}{64 $\cdot$ 4.41}};
+\node[main,below=of l6] (l5) {Methods for ensuring privacy in statistical analysis and high-dimensional data processing.\hfill\rbadge{rGood}{32 $\cdot$ 4.54}};
+\node[main,below=of l5] (l4) {Privacy-preserving techniques for high-dimensional data in various computational contexts.\hfill\rbadge{rGood}{16 $\cdot$ 4.54}};
+\node[main,below=of l4] (l3) {Methods for ensuring privacy in high-dimensional data and vector database handling.\hfill\rbadge{rMid}{8 $\cdot$ 4.40}};
+\node[main,below=of l3] (l2) {Techniques for privacy-preserving machine learning in high-dimensional settings.\hfill\rbadge{rMid}{4 $\cdot$ 4.37}};
+\node[main,below=of l2] (l1) {The application of differential privacy to machine learning models, specifically focusing on support vector machines and sparse variable selection in high-dimensional settings.\hfill\rbadge{rMid}{2 $\cdot$ 4.33}};
+\node[main,below=of l1,fill=white] (l0) {\textbf{Multi-Class Support Vector Machine with Differential Privacy.}\hfill\rbadge{rMid}{4.40}\\[1pt]
+\textit{With the increasing need to safeguard data privacy in machine learning models, differential privacy (DP) is one of the major frameworks \dots}};
+\foreach \n/\l in {l6/6,l5/5,l4/4,l3/3,l2/2,l1/1,l0/0}{\node[lvl] at ($(\n.west)+(-0.6mm,0)$) {L\l};}
+% siblings: the other branch under the same parent (its papers are not drawn)
+\node[sib] (s5) at ($(l5.north east)+(2.6mm,0)$) {Privacy and security challenges in ML models, focusing on LLMs \dots\hfill\rbadge{rLow}{32 $\cdot$ 4.27}};
+\node[sib] (s4) at ($(l4.north east)+(2.6mm,0)$) {Developing methods for differential privacy in statistical estimation \dots\hfill\rbadge{rGood}{16 $\cdot$ 4.54}};
+\node[sib] (s3) at ($(l3.north east)+(2.6mm,0)$) {Differential privacy techniques for balancing privacy and utility \dots\hfill\rbadge{rHigh}{8 $\cdot$ 4.69}};
+\node[sib] (s2) at ($(l2.north east)+(2.6mm,0)$) {Secure and privacy-preserving methods for vector databases \dots\hfill\rbadge{rMid}{4 $\cdot$ 4.43}};
+\node[sib] (s1) at ($(l1.north east)+(2.6mm,0)$) {The use of latent diffusion models for discriminative tasks \dots\hfill\rbadge{rMid}{2 $\cdot$ 4.42}};
+\node[sib] (s0) at ($(l0.north east)+(2.6mm,0)$) {Differentially Private High-dimensional Variable Selection \dots\hfill\rbadge{rLow}{4.25}};
+\foreach \c/\p in {l5/l6,l4/l5,l3/l4,l2/l3,l1/l2,l0/l1}{\draw[edge] (\c.north) -- (\p.south);}
+\foreach \c/\p in {s5/l6,s4/l5,s3/l4,s2/l3,s1/l2,s0/l1}{\draw[sedge] ($(\p.south)+(1.2mm,0)$) |- ($(\c.north)+(0,1.0mm)$) -- (\c.north);}
+\node[above=0.3mm of l6,font=\fontsize{6.2}{7}\selectfont,text=nodeline] {$\vdots$\ \ six more levels up to the root (all 5,286 papers)};
+\end{tikzpicture}
+\caption{One real path of the \sys{} map of NeurIPS 2025, from a paper (L0, title and abstract) up to level 6. Each box is a topic sentence copied from the map and is implied by every paper below it; groups double in size at each level. Dashed boxes are the other branches (their papers are not drawn). Badges: number of papers $\cdot$ mean reviewer rating (red low, green high).}
+\label{fig:teaser}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=\textwidth]{fig_interface.jpg}};
+    \begin{scope}[x={(img.south east)},y={(img.north west)}]
+      \tikzset{panel/.style={circle,draw=white,line width=0.6pt,fill=blue!75!black,text=white,font=\bfseries\scriptsize,inner sep=1.1pt,minimum size=4.2mm}}
+      \node[panel] at (0.248,0.973) {A};
+      \node[panel] at (0.079,0.365) {B};
+      \node[panel,rounded rectangle,minimum width=7mm] at (0.955,0.726) {C-E};
+      \node[panel] at (0.816,0.726) {F};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The \sys{} viewer right after a user clicks a paper. Red numbers 1-14 are explained here; blue letters A-F mark where the six steps of Figure~\ref{fig:walkthrough} happen (A search, B open a topic, C-E \emph{Details} tab, F \emph{Suggestions} tab). \textbf{Top bar:} (1) search; (2) colour the map by one of 18 fields; (3) top-down or radial layout. \textbf{Map:} (4) colour legend; (5) minimap; (6) the clicked paper \#4434 (rating 4.250); (7) its path up to the root; (8) every node is one sentence shared by all papers below it, here coloured by mean rating; (9) green rings: topics \compass{} suggests (best: \#7770, rating 4.875, $+$0.650, 3 hops away); (10) red rings: topics on the ``avoid'' side. \textbf{Side panel:} (11) paper score, score of its own topic (4.225) and best gain; (12) ring chart of all six topics; (13) plain-language advice; (14) ranked list with rating, gain, level, hops, cosine similarity, size and the full topic sentence.}
+  \label{fig:viewer_paper}
+\end{figure*}
+
+\sys{} gives these users a zoomable map of the whole collection. Its core is an \emph{entailment hierarchy} \citep{chang2024finetocoarse,balakrishnan2026comprehend}: every paper is a leaf, and every internal node is one sentence implied by all papers below it. Moving up, groups double in size and sentences become broader (Figure~\ref{fig:teaser}). Our contributions are:
+\begin{itemize}
+  \item an \textbf{open-source, general tool}: from titles and abstracts it builds the map, and when reviews are available it adds reviewer scores to every topic and exports a one-file viewer (\S\ref{sec:system}); we show it on all 5,286 NeurIPS 2025 papers;
+  \item \textbf{\compass{}}, which shows, for any paper or topic, nearby topics whose papers were rated higher or lower (\S\ref{sec:compass});
+  \item three changes that make entailment maps work at this scale with free models on one GPU: a \textbf{sparse Blossom} graph, a \textbf{leaf-aware similarity} and a \textbf{level-aware prompt} (\S\ref{sec:contrib}), each evaluated against the original COMPREHEND setup (\S\ref{sec:eval}).
+\end{itemize}
+
+
+
+\section{System Overview and Interface}
+\label{sec:system}
+
+\paragraph{What the user sees.}
+Figure~\ref{fig:viewer_paper} shows the main screen: the map with the root at the top and the papers at the bottom (or radially). Nodes are coloured by one of 18 fields, i.e.\ the mean and variance of the five review scores (rating, quality, clarity, significance, originality) and the quality scores of the node sentence; clicking a bin of the legend keeps only nodes in that range.
+
+\paragraph{Interactions.}
+Users can search by title, text or id, zoom, pan, use the minimap, switch layouts, focus on one branch and use a dark theme. Clicking a node opens the side panel: the \emph{Details} tab shows the path from the root (each box edged in the colour of its node), the full sentence, all 18 scores and the papers below the node with links; the \emph{Suggestions} tab shows \compass{} (\S\ref{sec:compass}).
+
+\paragraph{A general tool.}
+The pipeline needs only a title and an abstract for each paper. If reviews are available (here from the public OpenReview API, three to five per paper), a paper's score is the mean over its reviewers and a topic's score is the mean over the papers below it. The output is one HTML file (14\,MB for NeurIPS 2025) that needs no server, account or installation. We release the code for the whole process, from data collection to the viewer, so the same map can be built for other venues, years or paper collections.
+
+% =====================================================================
+\section{Use Cases}
+\label{sec:usecases}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  area/.style={draw=nodeline,line width=0.7pt,fill=nodefill,rounded corners=2pt,text width=3.3cm,align=left,font=\fontsize{6.2}{7.1}\selectfont,inner sep=2pt},
+  sub/.style={draw=nodeline,line width=0.5pt,fill=white,rounded corners=2pt,text width=2.9cm,align=left,font=\fontsize{5.9}{6.8}\selectfont,inner sep=1.8pt},
+  edge/.style={line width=0.6pt,draw=nodeline}]
+\node[area] (A) at (0,0) {\textbf{L8 \#10538} \hfill \rbadge{rGood}{256 $\cdot$ 4.415}\\ Developing robust methods for statistical inference and estimation, enhancing the reliability and interpretability of models in safety-critical and noisy domains across various scientific fields.};
+\node[area,anchor=north west] (B) at ($(A.north east)+(1.5mm,0)$) {\textbf{L8 \#10542} \hfill \rbadge{rLow}{256 $\cdot$ 4.249}\\ Enhancing multimodal understanding and sequence generation in low-resource settings to improve robotic and autonomous systems.};
+\node[sub,anchor=north east] (A1) at ($(A.south east)+(0,-2.2mm)$) {\textbf{L5 \#10290} \hfill \rbadge{rGood}{32 $\cdot$ 4.511}\\ Methods for enhancing causal discovery and inference techniques, emphasizing robustness, efficiency, interpretability, and the incorporation of prior knowledge across different scientific domains.};
+\node[sub,anchor=north east] (A2) at ($(A1.south east)+(0,-1.6mm)$) {\textbf{L5 \#10313} \hfill \rbadge{rMid}{32 $\cdot$ 4.304}\\ Robust estimation techniques and computational methods for ensuring statistical consistency and analyzing model assumptions across various fields including statistics, neuroimaging, and medicine.};
+\node[sub,anchor=north east] (B1) at ($(B.south east)+(0,-2.2mm)$) {\textbf{L5 \#10276} \hfill \rbadge{rMid}{32 $\cdot$ 4.403}\\ Developing methods and models for sequence generation and synthesis across various domains including text, images, and vector graphics.};
+\node[sub,anchor=north east] (B2) at ($(B1.south east)+(0,-1.6mm)$) {\textbf{L5 \#10307} \hfill \rbadge{rLow}{32 $\cdot$ 4.139}\\ Open-vocabulary visual tasks such as detection, segmentation, and tracking by integrating language and visual cues, addressing challenges like semantic entanglement and discovering unseen objects.};
+\foreach \p/\c in {A/A1,A/A2,B/B1,B/B2}{\draw[edge] ($(\p.south west)+(1.6mm,0)$) |- (\c.west);}
+\end{tikzpicture}
+\caption{Two of the 20 level-8 areas (about 256 papers each) with very different mean ratings, and two of their level-5 sub-fields (32 papers each), with the full topic sentences from the map. The highly rated area contains a sub-field below the conference mean (4.339), and the low-rated area contains a sub-field above it.}
+\label{fig:areas}
+\end{figure}
+
+\paragraph{1. Seeing how scores differ across sub-fields.}
+Every node shows the mean scores of the papers below it, so the map shows where reviewers scored higher or lower. Across the 20 level-8 areas, mean ratings range from 4.249 to 4.415, and the four areas about large language models are all below the conference mean of 4.339. A general area does not tell the whole story, though. In Figure~\ref{fig:areas}, the highest-rated area (statistical inference, 4.415) contains a robust-estimation sub-field rated 4.304, below the mean, while the lowest-rated area (multimodal, low-resource systems, 4.249) contains a sequence-generation sub-field rated 4.403, above the mean. Colouring the map by rating variance shows where reviewers disagreed most. These gaps are modest but real: the areas explain ratings much better than random groups of the same sizes (\S\ref{sec:eval}).
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_walkthrough.jpg}
+  \caption{Use case 2 in six panels (A-F, marked in Figure~\ref{fig:viewer_paper}), all captured from the live viewer. (A) Searching ``causal discovery'' lists matching papers and topics with their mean ratings. (B) Clicking topic \#10290 (level 5, 32 papers, rating 4.511) zooms into its branch. (C) The \emph{Details} tab shows the path from the root; the edge of each box has the colour of that node on the map (here mean rating), so the user sees where scores change along the path. (D) All 18 scores of the topic. (E) The 32 papers of the topic; each title opens the paper. (F) \compass{} for the topic: no nearby topic is rated higher, so this framing is already a local best.}
+  \label{fig:walkthrough}
+\end{figure*}
+
+\paragraph{2. Browsing a sub-field and spotting promising directions.}
+A newcomer to causal discovery follows Figure~\ref{fig:walkthrough}. A search lists papers and topics (A), and clicking topic \#10290 zooms into its branch of 32 papers (B). Its two sub-topics are rated 4.629 and 4.394, and walking down reaches pairs of single papers such as CausalPFN and Do-PFN (4.875). The \emph{Details} tab (C-E) shows the path from the root with each box edged in its map colour, all 18 scores and all 32 papers with links, so the user can read the field from one sentence per group down to single papers. To look for promising directions across the whole venue, the user can click the top bin of the legend, which keeps only the most highly rated topics and papers on the map.
+
+\paragraph{3. Reframing a paper with \compass{}.}
+An author clicks \emph{Assessing the quality of denoising diffusion models in Wasserstein distance} (\#4434, rating 4.250; Figure~\ref{fig:viewer_paper}). Its own topic has a mean rating of 4.225. \compass{} rings nearby topics on the map: the best (\#7770, 3 hops away, cosine 0.52) is about score matching and implicit regularization in diffusion models and is rated 4.875 ($+$0.650); the next two cover convergence of discrete diffusion models (4.650) and statistical properties of diffusion sampling (4.500). These are closely related framings of the same theme that reviewers rated higher, which the author can read and compare with when revising.
+
+\paragraph{4. Placing a score among similar papers.}
+A raw score is hard to judge alone. \emph{Differentiable Structure Learning and Causal Discovery for General Binary Data} (\#2687) has a mean rating of 4.400, above the conference mean of 4.339 and higher than 56\% of all accepted papers. Its level-4 topic, however, is causal discovery and structure learning (\#9970, 16 papers, mean 4.629), and 13 of the other 15 papers there were rated higher. So a score that looks good for the venue is low within its sub-field. The map makes this visible for authors, reviewers and area chairs; it does not, by itself, explain why a sub-field is scored higher or lower.
+
+% =====================================================================
+\section{Background: COMPREHEND}
+\label{sec:background}
+
+\sys{} builds on COMPREHEND \citep{balakrishnan2026comprehend}, which builds entailment hierarchies over benchmark prompts. It repeats three steps until one node is left: (i) pair similar nodes with Edmonds' maximum-weight Blossom matching \citep{edmonds1965paths} on a complete similarity graph; (ii) ask an LLM for a \emph{common prompt} that both children imply; (iii) ask an LLM judge to score it and rewrite weak parents. Since each parent states only what its children share, every leaf implies all of its ancestors. COMPREHEND ran on 256-prompt subsets with commercial models and gave more faithful and informative descriptions than EvalTree \citep{zeng2025evaltree}, which clusters first and names clusters afterwards. LLM-built science taxonomies such as CHIME \citep{hsu2024chime}, Science Hierarchography \citep{gao2025hierarchography} and TaxoAdapt \citep{kargupta2025taxoadapt} also name clusters after building them, and none links topics to review outcomes.
+
+% =====================================================================
+\section{The \sys{} Pipeline}
+\label{sec:contrib}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!80,line width=0.6pt,rounded corners=2pt,align=center,font=\fontsize{6.4}{7.4}\selectfont,inner sep=2.5pt,minimum height=11mm},
+  arr/.style={-{Latex[length=1.6mm]},line width=0.7pt,draw=nodeline},
+  new/.style={font=\bfseries\fontsize{5.6}{6.4}\selectfont,text=rLow}]
+\node[box,fill=stagedata,text width=1.9cm] (data) {\textbf{Papers}\\title + abstract\\(+ reviews, optional)\\5,286 leaves};
+\node[box,fill=stagestruct,text width=2.5cm,right=4mm of data] (graph) {\textbf{Top-30 similarity graph}\\MPNet embeddings\\\textcolor{rLow}{leaf-aware similarity (\S\ref{sec:leafaware})}};
+\node[box,fill=stagestruct,text width=1.9cm,right=3.2mm of graph] (match) {\textbf{Blossom matching}\\exact max-weight\\sparse graph (\S\ref{sec:blossom})};
+\node[box,fill=stagegen,text width=2.3cm,right=3.2mm of match] (gen) {\textbf{Common sentence}\\Qwen2.5-7B: only what both children share\\\textcolor{rLow}{level-aware prompt (\S\ref{sec:levelaware})}};
+\node[box,fill=stagejudge,text width=1.95cm,right=3.2mm of gen] (judge) {\textbf{Entailment judge}\\Qwen2.5-3B\\rewrite once if \etwo{} $\le$ 0.4};
+\node[box,fill=stageout,text width=2.15cm,right=4mm of judge] (out) {\textbf{Outputs}\\one-file viewer\\review scores per topic\\\compass{} (\S\ref{sec:compass})};
+\begin{scope}[on background layer]
+  \node[draw=black!70,dashed,line width=0.6pt,rounded corners=3pt,fit=(graph)(judge),inner sep=2.5mm,yshift=1.6mm] (loop) {};
+\end{scope}
+\node[font=\bfseries\fontsize{6.4}{7}\selectfont,anchor=north] at (loop.north) {repeated at every level: parents become the next level until one root is left (12 levels for 5,286 papers)};
+\draw[arr] (data) -- (graph); \draw[arr] (graph) -- (match); \draw[arr] (match) -- (gen); \draw[arr] (gen) -- (judge); \draw[arr] (judge) -- (out);
+\draw[arr,dashed,draw=rMid] (judge.south) -- ++(0,-2.6mm) -| node[pos=0.25,below,font=\fontsize{5.8}{6.5}\selectfont,text=rMid]{parents = next level} (graph.south);
+\end{tikzpicture}
+\caption{The \sys{} pipeline. The dashed box runs once per level and halves the number of nodes each time. Red text marks the parts we changed to make COMPREHEND work on thousands of papers with free models on one GPU.}
+\label{fig:pipeline}
+\end{figure*}
+
+Each leaf is a paper's title and abstract (Figure~\ref{fig:pipeline}). Moving from 256 prompts to 5,286 papers raised three problems: the matching graph becomes too large, the groups found from short sentences drift away from their papers, and sentences near the root become long lists. We address each in turn.
+
+\subsection{Sparse Blossom matching}
+\label{sec:blossom}
+
+A complete graph over $N{=}5{,}286$ nodes has 13,968,255 edges. We embed each node with all-mpnet-base-v2 \citep{reimers2019sbert} and keep only its $E{=}30$ most similar neighbours, which leaves about 79,290 edges, 176$\times$ fewer. On this graph we compute an exact maximum-weight, maximum-cardinality matching with NetworkX \citep{hagberg2008networkx}. Weighted matching costs $O(N|E| + N^2\log N)$ with Gabow's algorithm \citep{gabow1990weighted}. On a complete graph $|E| = O(N^2)$, so the cost is $O(N^3)$; with $E$ fixed to 30 neighbours, $|E| = O(EN)$ and the cost drops to $O(N^2(E + \log N))$. At $N{=}5{,}286$ this is about \textbf{97$\times$ less work} for the matching at the first level, and the gap grows linearly with $N$. Each level halves the number of nodes, so groups at one level have nearly equal size.
+
+Qwen2.5-7B-Instruct \citep{qwen2024qwen25}, served with vLLM \citep{kwon2023vllm}, writes a \emph{common sentence} for each pair, and Qwen2.5-3B-Instruct judges it. The judge scores how well the parent fits each child; the parent is rewritten once when the lower score (\etwo{}) is 0.4 or less. Both models share one GPU and no paid API is used (run details in Appendix~\ref{app:data}).
+
+\subsection{Leaf-aware similarity}
+\label{sec:leafaware}
+
+COMPREHEND pairs nodes by the similarity of their sentences only. Higher up, a sentence is a short summary of many papers, so two nodes can sound alike while their papers are quite different. We therefore also compare the papers themselves. From level 2 upward, the similarity of nodes $A$ and $B$ is
+\[
+\mathrm{sim}(A,B) = \alpha \cos(\mathbf{t}_A, \mathbf{t}_B) + (1-\alpha) \cos(\bar{\mathbf{l}}_A, \bar{\mathbf{l}}_B),
+\]
+where $\mathbf{t}$ is the embedding of the node sentence and $\bar{\mathbf{l}}$ is the mean embedding of all papers below the node, the same quantity a k-means centroid uses. $\alpha{=}1$ is COMPREHEND. We chose $\alpha{=}0.5$ on three 256-paper subsets and then built the full map with it, keeping all other settings fixed.
+
+\subsection{Level-aware prompt}
+\label{sec:levelaware}
+
+COMPREHEND uses the same prompt at every level: write what both children share, and be longer when they are similar. This works near the leaves, where the children are two abstracts. Near the root, each child already summarizes hundreds of papers, and the model keeps copying technique names from one child into the parent. The result is long and one-sided: the root of the base map has 28 words and lists reinforcement learning, optimization and regularization. The level-aware prompt adds a short guide that tells the model how many papers each input already covers (about $2^{\ell}$) and what kind of description fits a group of that size: a sub-field at levels 3-5, a broad research area at levels 6-8, and one theme of at most 25 words from level 9 up. It also asks the model to give both children equal weight (full prompt in Appendix~\ref{app:prompts}). The new root reads: \emph{``This work addresses methodologies and techniques in artificial intelligence for complex problem-solving tasks.''}
+
+\subsection{\compass{}: review-aware suggestions}
+\label{sec:compass}
+
+\compass{} answers: \emph{which nearby topics were rated higher, or lower, than the topic my paper sits in?} It computes exact tree distances for all node pairs (about 5\,s) and looks at topics 3 to 9 hops away, never the paper's own ancestors. Candidates are ranked by cosine similarity of mean-centred MPNet embeddings \citep{song2020mpnet,mu2018allbutthetop}, kept only if they are in the top 10\% of all paper-topic similarities, and compared with the rating of the paper's own topic. If nothing passes this gate, the panel says so (28 of 5,286 papers).
+
+% =====================================================================
+\section{Evaluation}
+\label{sec:eval}
+
+There is no gold hierarchy, so we ask four questions: are node sentences supported and specific, do the two changes help, do the topic sentences describe their papers better than labels of flat clusters, and do areas and suggestions relate to reviewer scores? Unless stated otherwise, results are on the base map (COMPREHEND similarity and prompt), and LLM scores come from the Qwen2.5-3B judge, which agrees with Qwen2.5-72B and GPT-6 Luna as well as these two agree with each other (Spearman 0.70 and 0.72 vs.\ 0.72; Appendix~\ref{app:judge}).
+
+\paragraph{Node sentences are supported and short.}
+Over all 5,280 internal nodes the mean \etwo{} is 0.72 (0.69-0.79 at levels 1-8). Sentences shrink from 190.8 words (abstracts) to 31.6 at level 1 and about 24-26 above. Only 107 parents (2.0\%) are near copies of a child.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Words}} & \multicolumn{2}{c}{\textbf{\etwo}$\uparrow$} & \multicolumn{2}{c}{\textbf{Balance gap}$\downarrow$} \\
+    \textbf{Level} & COMP. & LA & COMP. & LA & COMP. & LA \\
+    \midrule
+    9 & 24 & \textbf{17} & 0.68 & \textbf{0.77} & \textbf{0.10} & 0.16 \\
+    10 & 26 & \textbf{14} & 0.48 & \textbf{0.81} & 0.20 & \textbf{0.18} \\
+    11 & 30 & \textbf{17} & \textbf{0.85} & 0.62 & 0.18 & \textbf{0.09} \\
+    12 (root) & 28 & \textbf{13} & 0.75 & 0.75 & 0.39 & \textbf{0.14} \\
+    \bottomrule
+  \end{tabular}
+  \caption{COMPREHEND prompt (COMP.) vs.\ level-aware prompt (LA) at the top of the map. Balance gap: $|\cos(p,A)-\cos(p,B)|$ between a parent $p$ and its two children. All levels: Appendix Table~\ref{tab:levelaware}.}
+  \label{tab:la}
+\end{table}
+
+\paragraph{The level-aware prompt fixes the top.}
+Sentences are shorter from level 3 upward (13 vs.\ 28 words at the root), \etwo{} is higher at levels 5-10 (0.81 vs.\ 0.48 at level 10, the weakest level of the base map), informativeness is equal or higher at levels 3-9, and the root is more balanced between its children (0.39 $\to$ 0.14; Table~\ref{tab:la}). The cost is level 11 (\etwo{} 0.85 $\to$ 0.62).
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{$K{=}165$ (L5)} & \multicolumn{2}{c}{$K{=}41$ (L7)} \\
+    \textbf{Measure} & $\alpha{=}1$ & $\alpha{=}0.5$ & $\alpha{=}1$ & $\alpha{=}0.5$ \\
+    \midrule
+    NMI with primary areas & 0.240 & \textbf{0.270} & 0.189 & \textbf{0.235} \\
+    ARI with k-means & 0.178 & \textbf{0.240} & 0.170 & \textbf{0.223} \\
+    Area fit of sentences & 0.235 & \textbf{0.242} & 0.251 & \textbf{0.255} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Paper intrusion, levels 3-7 (chance 0.20)}} & $\alpha{=}1$ & $\alpha{=}0.5$ \\
+    \multicolumn{3}{@{}l}{papers only} & 0.497 & \textbf{0.587} \\
+    \multicolumn{3}{@{}l}{papers + node sentence} & 0.710 & \textbf{0.760} \\
+    \bottomrule
+  \end{tabular}
+  \caption{COMPREHEND similarity ($\alpha{=}1$) vs.\ leaf-aware similarity ($\alpha{=}0.5$) on all 5,286 papers. Both maps share levels 0-1 and every other setting.}
+  \label{tab:leafaware}
+\end{table}
+
+\paragraph{The leaf-aware similarity makes groups more topical.}
+Table~\ref{tab:leafaware} compares the two full maps. With $\alpha{=}0.5$ the groups match the OpenReview primary areas better at every level from 2 to 11 (NMI; \citealp{vinh2010nmi}) and agree more with k-means at every level from 3 to 10 (ARI; \citealp{hubert1985ari}). Its sentences also fit the areas of their papers better at levels 2-8 (\emph{area fit}, defined below). In a paper-intrusion test, Qwen2.5-7B sees four papers from one group and one from another group of the same level and must find the odd one out; it succeeds more often on the leaf-aware groups, both with and without the node sentence. The cost is that the share of rating variance explained by the groups is higher only at levels 2-3 and lower above.
+
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{$K{=}165$ (L5)} & \multicolumn{2}{c}{$K{=}41$ (L7)} \\
+    \textbf{Groups + description} & \textbf{Fit} & \textbf{Top-1} & \textbf{Fit} & \textbf{Top-1} \\
+    \midrule
+    \sys{} $\alpha{=}1$ + own sent. & .2352 & .388 & .2507 & \textbf{.561} \\
+    \sys{} $\alpha{=}.5$ + own sent. & .2418 & \textbf{.400} & \textbf{.2547} & .366 \\
+    \midrule
+    \sys{} $\alpha{=}1$ + LLM sum. & .2354 & .370 & .2422 & .341 \\
+    \sys{} $\alpha{=}.5$ + LLM sum. & .2393 & .394 & .2456 & .390 \\
+    k-means + LLM sum. & \textbf{.2422} & .394 & .2482 & .439 \\
+    Bal.\ k-means + LLM sum. & .2417 & .382 & .2480 & .341 \\
+    Ward + LLM sum. & .2372 & .345 & .2381 & .341 \\
+    \bottomrule
+  \end{tabular}
+  \caption{How well group descriptions point to the OpenReview primary areas of their papers (area fit and top-1, defined in the text), with the same number of groups $K$ for every method. \emph{Own sent.}: the map's topic sentence. \emph{LLM sum.}: Qwen2.5-7B describes the 20 papers closest to the group centre, the same way for every method.}
+  \label{tab:desc}
+\end{table}
+
+\paragraph{Topic sentences describe their papers well.}
+We measure how well a group description points to the primary areas of its papers. \emph{Area fit} is $\frac{1}{K}\sum_c \sum_g p(g|c)\cos(\mathbf{d}_c,\mathbf{n}_g)$, where $p(g|c)$ is the share of papers in group $c$ from area $g$, $\mathbf{d}_c$ is the embedding of the description and $\mathbf{n}_g$ that of the area name (13 areas); \emph{top-1} is the share of groups whose description is closest to the name of their majority area. To compare with flat clusterings, which have no descriptions, we also let Qwen2.5-7B summarize every group of every method in the same way (Table~\ref{tab:desc}). At $K{=}41$ the leaf-aware map's own sentences have the best area fit and the base map's own sentences the best top-1 (0.561 vs.\ at most 0.439 for any LLM summary); at $K{=}165$ the leaf-aware sentences have the best top-1 and match k-means on area fit (0.2418 vs.\ 0.2422). With identical LLM summaries, the leaf-aware groups have the highest top-1 averaged over levels 3-10 (0.462 vs.\ 0.375-0.399 for the others), while area fit is close for all methods (0.241-0.248). An LLM judge also finds the level-aware sentences about twice as informative as LLM summaries of k-means or Ward clusters at $K{=}41$ (0.16 vs.\ 0.08 and 0.07).
+
+\paragraph{Areas relate to reviewer ratings.}
+We measure the share of rating variance explained by the areas at each level (\etasq{}) against 1,000 random splits of equal sizes. Map areas always explain more ($p \le 0.001$ at levels 6-10), most at level 6 (\etasq{} = 0.031 vs.\ 0.015; Appendix Table~\ref{tab:eta}). Quality and originality behave the same way; clarity, which depends on writing, never does ($p \ge 0.23$). The effect is modest: level-8 area means range from 4.249 to 4.415.
+
+
+
+\paragraph{\compass{} suggestions are close and diverse.}
+Mean-centred MPNet ranks a paper's true parent first for 76.9\% of papers and in the top five for 92.8\%, ahead of MiniLM (75.3\%), SPECTER2 (64.2\%; \citealp{singh2023scirepeval}) and SciNCL (61.0\%; \citealp{ostendorff2022scincl}), partly because the map was built with MPNet. Whole-tree semantic search suggests topics about 15 hops away and keeps returning the same hub topics \citep{radovanovic2010hubs}; our hybrid search keeps them about 5 hops away (5.08), is still judged relevant for 96\% of papers by the other encoders, and suggests 3,015 distinct topics instead of 2,345.
+
+% =====================================================================
+\section{Conclusion}
+
+\sys{} turns a large paper collection into a map that people can explore in a browser: one sentence per topic, reviewer scores at every level and review-aware suggestions for every paper. A sparse Blossom graph, a leaf-aware similarity and a level-aware prompt make this possible with free models on one GPU, and we release the full code so that others can build maps for their own venues. Next, we will combine the two changes in one map, run a user study with students and researchers, and build maps for more venues.
+
+\section*{Limitations}
+
+All automatic scores come from a 3B-parameter judge; larger judges confirm its trends but give higher absolute scores, and we have not yet validated any judge against human judgments for scientific abstracts; a user study is planned but no human results are reported. The leaf-aware and level-aware changes were each evaluated against the base map and not yet combined, and the leaf-aware map explains less rating variance above level 3. Top-level sentences are general by design and some still contain artefacts such as ``This work and related studies''. Scores cover accepted papers only, so \compass{} describes how nearby accepted work was rated; it does not predict a paper's rating. The map covers one venue and year and was built once.
+
+\section*{Ethical Considerations}
+
+We use public OpenReview data and show only scores averaged over papers; no reviewer identities appear. Suggestions could be misread as advice to chase highly rated topics, so the viewer shows both higher- and lower-rated neighbours with their similarity and distance, and gives no suggestion when nothing relevant is close. All models run locally. The code is released under the MIT License; paper titles and abstracts remain under the terms of their OpenReview pages.
+
+\section*{Use of AI Assistants}
+We used AI assistants (Claude, GPT and DeepSeek) for brainstorming and for help in understanding concepts. Much of the JavaScript code of the interactive viewer was written with AI assistance, and AI assistants were also used to improve the language and clarity of the paper. The authors reviewed and tested all code and checked every reported number. Separately, the system itself uses the open models Qwen2.5-7B and Qwen2.5-3B, as described in \S\ref{sec:blossom}.
+
+\bibliography{references}
+
+% =====================================================================
+\appendix
+
+
+
+\section{Prompts}
+\label{app:prompts}
+
+Both prompts are copied exactly from the released code. At run time, \texttt{\{story1\}} and \texttt{\{story2\}} are replaced by the two child texts, and \texttt{\{scope\}} and \texttt{\{detail\}} by the guidance for the current level.
+
+\medskip\noindent\textbf{Common-sentence prompt (Qwen2.5-7B, every level).}\par
+\lstinputlisting[style=prompt]{p1_common_abstract.txt}
+
+\medskip\noindent\textbf{Level-aware guidance} (added before ``Now carry out this task'' from level 2 upward).\par\nopagebreak
+\lstinputlisting[style=prompt]{p2_level_aware.txt}
+
+\section{Level-aware Prompt: All Levels}
+\label{app:tables}
+
+\noindent\begin{minipage}{\columnwidth}\captionsetup{type=table}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Level} & \textbf{Words} & \textbf{\etwo} & \textbf{Inform.} & \textbf{Bal.\ gap}$\downarrow$ \\
+    \midrule
+    1 & 32 / 32 & 0.69 / 0.69 & 0.54 / 0.53 & - \\
+    2 & 25 / 25 & 0.75 / 0.75 & 0.37 / 0.37 & - \\
+    3 & 24 / 23 & 0.76 / 0.77 & 0.28 / 0.29 & - \\
+    4 & 24 / 22 & 0.79 / 0.79 & 0.22 / 0.25 & - \\
+    5 & 24 / 22 & 0.76 / 0.79 & 0.19 / 0.21 & - \\
+    6 & 26 / 23 & 0.77 / 0.78 & 0.14 / 0.18 & - \\
+    7 & 25 / 22 & 0.74 / 0.76 & 0.08 / 0.16 & 0.13 / 0.16 \\
+    8 & 25 / 22 & 0.73 / 0.79 & 0.08 / 0.11 & 0.11 / 0.14 \\
+    9 & 24 / 17 & 0.68 / 0.77 & 0.09 / 0.14 & 0.10 / 0.16 \\
+    10 & 26 / 14 & 0.48 / 0.81 & 0.12 / 0.09 & 0.20 / 0.18 \\
+    11 & 30 / 17 & 0.85 / 0.62 & 0.03 / 0.00 & 0.18 / 0.09 \\
+    12 & 28 / 13 & 0.75 / 0.75 & 0.10 / 0.05 & 0.39 / 0.14 \\
+    \bottomrule
+  \end{tabular}
+  \caption{COMPREHEND prompt / level-aware prompt at every level. Levels 1-2 are shared.}
+  \label{tab:levelaware}
+\end{minipage}
+
+\section{Data and Compute}
+\label{app:data}
+
+Both models share one GPU (vLLM). The base map (10,566 nodes, 12 levels) took about 35\,h. The job saves its state after every stage, every 15 minutes and before the time limit, then resubmits itself and resumes at the exact stage, so a long run survives the time limits of a shared cluster.
+
+\noindent\begin{minipage}{\columnwidth}\captionsetup{type=table}
+  \centering
+  \small
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Statistic} & \textbf{Value} \\
+    \midrule
+    Accepted papers (leaves) & 5,286 \\
+    Posters / spotlights / orals & 4,522 / 687 / 77 \\
+    Papers with 3 / 4 / 5 reviews & 354 / 4,376 / 556 \\
+    Words per abstract (mean) & 190.8 \\
+    NeurIPS primary areas & 13 \\
+    Mean rating (1-6): mean / median & 4.339 / 4.25 \\
+    Nodes in the map / levels & 10,566 / 12 \\
+    Build time (1 GPU, 7B + 3B) & $\approx$35\,h \\
+    Post-hoc evaluation (3B) & $\approx$13\,h \\
+    \bottomrule
+  \end{tabular}
+  \caption{Data and compute behind the base map.}
+  \label{tab:corpus}
+\end{minipage}
+
+\section{Judge Validation}
+\label{app:judge}
+
+To check the Qwen2.5-3B judge, we re-scored 300 nodes from all 12 levels with the same inputs and prompts (2,398 calls per judge) using Qwen2.5-14B, 32B and 72B, and 59 of these nodes with GPT-6 Luna (470 calls). The 3B judge is stable (Spearman 0.91 with its own re-run). It is stricter, so its absolute scores are lower, but every judge shows the same trends (Table~\ref{tab:judge}): sentences fit their own group better than the closest outside paper at low levels, and informativeness falls toward the root. On the Luna subset, the 3B judge agrees with 72B and Luna (0.70 and 0.72) as well as these two agree with each other (0.72).
+
+\noindent\begin{minipage}{\columnwidth}\captionsetup{type=table}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Judge} & \textbf{$\rho$ (72B)} & \textbf{Gap L1-3} & \textbf{Inform.\ L1-3 / 4-7 / 8-12} \\
+    \midrule
+    Qwen2.5-3B & 0.70 & +0.18 & 0.43 / 0.16 / 0.10 \\
+    Qwen2.5-14B & 0.80 & +0.14 & 0.64 / 0.35 / 0.33 \\
+    Qwen2.5-32B & 0.84 & +0.10 & 0.64 / 0.40 / 0.35 \\
+    Qwen2.5-72B & 1 & +0.09 & 0.66 / 0.45 / 0.38 \\
+    GPT-6 Luna$^*$ & 0.72 & +0.10 & 0.45 / 0.24 / 0.14 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Judge validation. $\rho$: Spearman correlation with Qwen2.5-72B over all calls. Gap: informativeness on the node's own papers minus on the closest outside paper (positive = specific). $^*$59-node subset.}
+  \label{tab:judge}
+\end{minipage}
+
+\section{Review Scores by Level}
+\label{app:eta}
+
+\noindent\begin{minipage}{\columnwidth}\captionsetup{type=table}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{L} & \textbf{Areas} & \textbf{\etasq{} rating (rand.)} & \textbf{$p$} & \textbf{\etasq{} qual. / orig.} \\
+    \midrule
+    6 & 82 & 0.031 (0.015) & 0.001 & 0.028 / 0.028 \\
+    7 & 41 & 0.019 (0.008) & 0.001 & 0.018 / 0.019 \\
+    8 & 20 & 0.013 (0.004) & 0.001 & 0.010 / 0.015 \\
+    9 & 10 & 0.010 (0.002) & 0.001 & 0.007 / 0.010 \\
+    10 & 5 & 0.007 (0.001) & 0.001 & 0.003 / 0.005 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Share of score variance explained by the areas of each level (\etasq{}), with the mean over 1,000 random splits into areas of the same sizes in brackets. At every level the map's areas explain two to seven times more rating variance than random areas ($p \le 0.001$).}
+  \label{tab:eta}
+\end{minipage}
+
+\end{document}
