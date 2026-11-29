@@ -82,7 +82,7 @@
 Large venues now accept thousands of papers, but readers still explore them through flat lists, keyword search or topic clusters with a few keywords as labels. We present \sys{} (\textbf{R}atings \textbf{O}ver \textbf{O}rganized \textbf{T}opic \textbf{S}entences), an open-source tool that turns any collection of papers into an ultra-fine-grained entailment map. Every paper is a leaf, every topic is one full sentence that all papers below it imply, and every topic shows the mean reviewer scores of its papers. \compass{} then points from any paper to nearby topics that reviewers rated higher or lower. \sys{} runs with free open models on a single GPU: a sparse Blossom matching needs about 97$\times$ less matching work than the complete graph at 5k papers, a leaf-aware similarity makes the groups more topical, and a level-aware prompt keeps the upper topics short and general. On all 5,286 NeurIPS 2025 papers, topic sentences keep a mean entailment score of 0.72, the leaf-aware map matches the OpenReview primary areas better at every level where the two maps differ, and the map's areas explain reviewer ratings better than random groupings. The viewer is a single HTML file that runs in any browser.\\[3pt]
 \textbf{Live demo:} \url{https://waqi786.github.io/blossom-topic-compass/}\\
 \textbf{Code:} \url{https://github.com/waqi786/All_Papers_5286_2025_Neurips}\\
-\textbf{Video:} \url{https://drive.google.com/file/d/1_zAdcM5fiN_FCXkYCO2B5zsVenK3cpzV/view?usp=sharing}
+\textbf{Video:} \url{https://drive.google.com/file/d/1MjlvsKj7u2mrO6k5t41sj9ScESdZ7xpi/view?usp=sharing}
 \end{abstract}
 
 % =====================================================================
@@ -346,7 +346,7 @@ Table~\ref{tab:leafaware} compares the two full maps. With $\alpha{=}0.5$ the gr
 \end{table}
 
 \paragraph{Topic sentences describe their papers well.}
-We measure how well a group description points to the primary areas of its papers. \emph{Area fit} is $\frac{1}{K}\sum_c \sum_g p(g|c)\cos(\mathbf{d}_c,\mathbf{n}_g)$, where $p(g|c)$ is the share of papers in group $c$ from area $g$, $\mathbf{d}_c$ is the embedding of the description and $\mathbf{n}_g$ that of the area name (13 areas); \emph{top-1} is the share of groups whose description is closest to the name of their majority area. To compare with flat clusterings, which have no descriptions, we also let Qwen2.5-7B summarize every group of every method in the same way (Table~\ref{tab:desc}). At $K{=}41$ the leaf-aware map's own sentences have the best area fit and the base map's own sentences the best top-1 (0.561 vs.\ at most 0.439 for any LLM summary); at $K{=}165$ the leaf-aware sentences have the best top-1 and match k-means on area fit (0.2418 vs.\ 0.2422). With identical LLM summaries, the leaf-aware groups have the highest top-1 averaged over levels 3-10 (0.462 vs.\ 0.375-0.399 for the others), while area fit is close for all methods (0.241-0.248). An LLM judge also finds the level-aware sentences about twice as informative as LLM summaries of k-means or Ward clusters at $K{=}41$ (0.16 vs.\ 0.08 and 0.07).
+We measure how well a group description points to the primary areas of its papers. \emph{Area fit} is $\frac{1}{K}\sum_c \sum_g p(g|c)\cos(\mathbf{d}_c,\mathbf{n}_g)$, where $p(g|c)$ is the share of papers in group $c$ from area $g$, $\mathbf{d}_c$ is the embedding of the description and $\mathbf{n}_g$ that of the area name (13 areas); \emph{top-1} is the share of groups whose description is closest to the name of their majority area. To compare with flat clusterings, which have no descriptions, we also let Qwen2.5-7B summarize every group of every method in the same way (Table~\ref{tab:desc}). At $K{=}41$ the leaf-aware map's own sentences have the best area fit and the base map's own sentences the best top-1 (0.561 vs.\ at most 0.439 for any LLM summary); at $K{=}165$ the leaf-aware sentences have the best top-1 and match k-means on area fit (0.2418 vs.\ 0.2422). With identical LLM summaries, the leaf-aware groups have the highest top-1 averaged over levels 3-10 (0.462 vs.\ 0.375-0.399 for the others), while area fit is close for all methods (0.241-0.248). The LLM judge agrees: at $K{=}41$ the level-aware sentences are as faithful as LLM summaries of k-means or Ward clusters and about twice as informative (0.16 vs.\ 0.08 and 0.07; Appendix Table~\ref{tab:faithinf}).
 
 \paragraph{Areas relate to reviewer ratings.}
 We measure the share of rating variance explained by the areas at each level (\etasq{}) against 1,000 random splits of equal sizes. Map areas always explain more ($p \le 0.001$ at levels 6-10), most at level 6 (\etasq{} = 0.031 vs.\ 0.015; Appendix Table~\ref{tab:eta}). Quality and originality behave the same way; clarity, which depends on writing, never does ($p \ge 0.23$). The effect is modest: level-8 area means range from 4.249 to 4.415.
@@ -418,6 +418,33 @@ Both prompts are copied exactly from the released code. At run time, \texttt{\{s
   \end{tabular}
   \caption{COMPREHEND prompt / level-aware prompt at every level. Levels 1-2 are shared.}
   \label{tab:levelaware}
+\end{minipage}
+
+\section{Faithfulness and Informativeness of Group Descriptions}
+\label{app:faithinf}
+
+We cut each map at the levels with 20 and 41 groups and let the Qwen2.5-3B judge score how well each group description fits two sampled papers of the group. Baseline summaries use the same 7B writer on the 8 most central papers; keywords are c-TF-IDF \citep{grootendorst2022bertopic}. \emph{Centroid} pairs nodes by the mean embedding of their papers only (the limit $\alpha{=}0$ of the leaf-aware similarity), combined with the level-aware prompt.
+
+\noindent\begin{minipage}{\columnwidth}\captionsetup{type=table}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{$K{=}20$} & \multicolumn{2}{c}{$K{=}41$} \\
+    \textbf{Description} & \textbf{Faith.} & \textbf{Inform.} & \textbf{Faith.} & \textbf{Inform.} \\
+    \midrule
+    COMPREHEND prompt & \textbf{0.29} & 0.08 & 0.23 & 0.08 \\
+    Level-aware prompt & \textbf{0.29} & \textbf{0.11} & \textbf{0.30} & 0.16 \\
+    Centroid + level-aware & 0.24 & \textbf{0.11} & 0.28 & \textbf{0.17} \\
+    \midrule
+    k-means + LLM sum. & 0.22 & 0.04 & 0.27 & 0.08 \\
+    Ward + LLM sum. & 0.28 & 0.08 & 0.28 & 0.07 \\
+    k-means + keywords & 0.18 & 0.03 & 0.18 & 0.05 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Judge scores (0-1) for how well each group description fits two sampled papers of its group, with $K$ groups. The first three rows are \sys{} maps.}
+  \label{tab:faithinf}
 \end{minipage}
 
 \section{Data and Compute}
