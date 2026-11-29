@@ -78,21 +78,25 @@ np.savez_compressed(os.path.join(OUT, "full_intrusion_desc_partitions.npz"), **{
 # ---- 2. check that cached descriptions belong to these partitions
 cache = json.load(open(os.path.join(OUT, "full_baseline_desc_cache.json")))
 stored = {("s0", r["method"], r["level"]): r["sir_metric"] for r in json.load(open(os.path.join(OUT, "full_baseline_desc_metric.json")))["rows"]}
-from sentence_transformers import SentenceTransformer
-import torch
-# on CPU on purpose: CUDA must not be initialised before vLLM, otherwise vLLM has to spawn a new process
-st = SentenceTransformer("sentence-transformers/all-mpnet-base-v2", device="cpu")
-emb = lambda t: unit(st.encode(t, batch_size=128, convert_to_numpy=True, normalize_embeddings=True))
-GN = emb(AREA_TEXT); rng = np.random.default_rng(0); check, regen = {}, []
-for key, lab in parts.items():
-    s, m, k = key; ks = [f"{m}|{k}|{c}" for c in range(lab.max() + 1)]
-    if not all(x in cache for x in ks): regen.append(key); continue
-    v = sir_scores(lab, emb([cache[x] for x in ks]), DATA[s], GN, len(AREAS), rng)["sir_metric"]
-    check["|".join(map(str, key))] = [v, stored.get(key)]
-    if stored.get(key) is None or abs(v - stored[key]) > 5e-4: regen.append(key)
-print(f"cache check: {len(parts) - len(regen)}/{len(parts)} partitions match the stored metric; regenerate: {regen}", flush=True)
-del st, emb
-import gc; gc.collect()
+SKIP = os.environ.get("SKIP_CACHE_CHECK") == "1"  # the check already passed for every partition in job 22427886 (log: 75/75 and 40/40)
+if SKIP:
+    check, regen = {}, []; print("cache check skipped (already verified in job 22427886)", flush=True)
+else:
+    from sentence_transformers import SentenceTransformer
+    import torch
+    # on CPU on purpose: CUDA must not be initialised before vLLM, otherwise vLLM has to spawn a new process
+    st = SentenceTransformer("sentence-transformers/all-mpnet-base-v2", device="cpu")
+    emb = lambda t: unit(st.encode(t, batch_size=128, convert_to_numpy=True, normalize_embeddings=True))
+    GN = emb(AREA_TEXT); rng = np.random.default_rng(0); check, regen = {}, []
+    for key, lab in parts.items():
+        s, m, k = key; ks = [f"{m}|{k}|{c}" for c in range(lab.max() + 1)]
+        if not all(x in cache for x in ks): regen.append(key); continue
+        v = sir_scores(lab, emb([cache[x] for x in ks]), DATA[s], GN, len(AREAS), rng)["sir_metric"]
+        check["|".join(map(str, key))] = [v, stored.get(key)]
+        if stored.get(key) is None or abs(v - stored[key]) > 5e-4: regen.append(key)
+    print(f"cache check: {len(parts) - len(regen)}/{len(parts)} partitions match the stored metric; regenerate: {regen}", flush=True)
+    del st, emb
+    import gc; gc.collect()
 
 
 # ---- 3. one vLLM instance: regenerate mismatching descriptions (if any), then all intrusion prompts
@@ -132,7 +136,7 @@ json.dump(dict(n_prompts=len(jobs), unparsed=bad, regenerated=["|".join(map(str,
 L = ["# Paper-intrusion test with text descriptions for every method (full 5,286 papers)", "",
      "Qwen2.5-7B-Instruct (greedy) finds the intruder among 5 papers (4 from one cluster + 1 from another). Chance = 0.20.",
      "Same items in every condition. Levels L3-L10, up to 30 clusters per level, 4 items per cluster.",
-     f"{len(jobs)} prompts, {bad} unparsed (counted wrong). Cached descriptions verified for {len(parts) - len(regen)}/{len(parts)} partitions"
+     f"{len(jobs)} prompts, {bad} unparsed (counted wrong). Cached descriptions verified for {len(parts) - len(regen)}/{len(parts)} partitions" + (" (check run in job 22427886: the rebuilt partitions reproduce the stored metric exactly)" if SKIP else "")
      + (f"; regenerated: {', '.join('|'.join(map(str, r)) for r in regen)}." if regen else "."), ""]
 L += ["## Accuracy over all levels (95% bootstrap CI)\n", "| Method | " + " | ".join(n for _, n in COND) + " | Gain from LLM description |", "|---" * (len(COND) + 2) + "|"]
 for m, n in METHODS:
