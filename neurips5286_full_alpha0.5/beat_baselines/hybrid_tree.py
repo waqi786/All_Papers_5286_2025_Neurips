@@ -225,6 +225,6 @@ for c, cn in COND:
 L += ["", "## Navigation (hybrids; see nav_results.md for the existing trees and Ward)", "",
       f"Qwen2.5-7B reads a paper and picks a topic group at level {C.NAV_TOP}, then a sub-group at every level down to L3. {C.NAV_N} papers.", "",
       "| Method | Full path correct (95% CI) | Mean levels correct |", "|---|---|---|"]
-for m, r in NAV.items(): L.append(f"| {m} | {r['success']:.3f} [{r['success_ci'][0]:.3f}, {r['success_ci'][1]:.3f}] | {r['mean_levels_correct']:.2f} |")
+for m, r in NAV.items(): L.append(f"| {m.replace('|', ' / ')} | {r['success']:.3f} [{r['success_ci'][0]:.3f}, {r['success_ci'][1]:.3f}] | {r['mean_levels_correct']:.2f} |")
 open(os.path.join(C.OUT, "hybrid_results.md"), "w").write("\n".join(L) + "\n")
 print(f"HYBRID_DONE in {(time.time() - T0) / 60:.1f} min -> {C.OUT}", flush=True)
