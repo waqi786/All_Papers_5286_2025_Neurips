@@ -97,33 +97,34 @@ Venue pages and keyword search find single papers but do not show how topics rel
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-  node distance=2.4mm,
-  main/.style={draw=nodeline,line width=0.6pt,fill=nodefill,rounded corners=2pt,text width=4.25cm,align=left,font=\fontsize{6.5}{7.5}\selectfont,inner sep=2.2pt},
-  sib/.style={draw=nodeline!70,dashed,line width=0.5pt,fill=white,rounded corners=2pt,text width=2.2cm,align=left,font=\fontsize{5.4}{6.2}\selectfont,inner sep=1.6pt,anchor=north west},
-  lvl/.style={font=\bfseries\fontsize{6}{7}\selectfont,text=nodeline,anchor=east},
+  node distance=1.7mm,
+  main/.style={draw=nodeline,line width=0.6pt,fill=nodefill,rounded corners=2pt,text width=4.22cm,align=left,font=\fontsize{6.2}{7.1}\selectfont,inner sep=2pt},
+  sib/.style={draw=nodeline!70,dashed,line width=0.5pt,fill=white,rounded corners=2pt,text width=1.85cm,align=left,font=\fontsize{5.4}{6.2}\selectfont,inner sep=1.6pt,anchor=north west},
+  lvl/.style={font=\bfseries\fontsize{6}{6.8}\selectfont,text=nodeline,anchor=east,align=center,inner sep=0.5pt},
   edge/.style={line width=0.6pt,draw=nodeline},
   sedge/.style={line width=0.5pt,draw=nodeline!70,dashed}]
-\node[main] (l6) {Enhancing privacy and security in machine learning and statistical analysis.\hfill\rbadge{rMid}{64 $\cdot$ 4.41}};
-\node[main,below=of l6] (l5) {Methods for ensuring privacy in statistical analysis and high-dimensional data processing.\hfill\rbadge{rGood}{32 $\cdot$ 4.54}};
-\node[main,below=of l5] (l4) {Privacy-preserving techniques for high-dimensional data in various computational contexts.\hfill\rbadge{rGood}{16 $\cdot$ 4.54}};
-\node[main,below=of l4] (l3) {Methods for ensuring privacy in high-dimensional data and vector database handling.\hfill\rbadge{rMid}{8 $\cdot$ 4.40}};
-\node[main,below=of l3] (l2) {Techniques for privacy-preserving machine learning in high-dimensional settings.\hfill\rbadge{rMid}{4 $\cdot$ 4.37}};
-\node[main,below=of l2] (l1) {The application of differential privacy to machine learning models, specifically focusing on support vector machines and sparse variable selection in high-dimensional settings.\hfill\rbadge{rMid}{2 $\cdot$ 4.33}};
-\node[main,below=of l1,fill=white] (l0) {\textbf{Multi-Class Support Vector Machine with Differential Privacy.}\hfill\rbadge{rMid}{4.40}\\[1pt]
-\textit{With the increasing need to safeguard data privacy in machine learning models, differential privacy (DP) is one of the major frameworks \dots}};
-\foreach \n/\l in {l6/6,l5/5,l4/4,l3/3,l2/2,l1/1,l0/0}{\node[lvl] at ($(\n.west)+(-0.6mm,0)$) {L\l};}
+\node[main] (l6) {Enhancements to transformer models for improving performance, robustness, and computational efficiency in natural language processing and computer vision tasks.\hfill\rbadge{rMid}{4.37}};
+\node[main,below=of l6] (l5) {The theoretical foundations, practical improvements, and applications of transformer architectures, particularly in enhancing computational efficiency and model quality.\hfill\rbadge{rMid}{4.38}};
+\node[main,below=of l5] (l4) {Architectural improvements for transformer-based models, focusing on enhancing scalability, reasoning abilities, shift-invariance, and computational efficiency.\hfill\rbadge{rMid}{4.41}};
+\node[main,below=of l4] (l3) {Strategies to optimize Vision Transformer architectures for enhancing shift-invariance, computational efficiency, and performance on image recognition tasks.\hfill\rbadge{rMid}{4.44}};
+\node[main,below=of l3] (l2) {Strategies to enhance the efficiency of vision transformers by optimizing tokenization and computation while maintaining\\ performance.\hfill\rbadge{rHigh}{4.63}};
+\node[main,below=of l2] (l1) {Efficient visual recognition methods by adapting computation and tokenization in vision transformers to better utilize resources and improve performance on various tasks.\hfill\rbadge{rHigh}{4.75}};
+\node[main,below=of l1,fill=white] (l0) {\textbf{LookWhere? Efficient Visual Recognition by Learning Where to Look and What to See from Self-Supervision.}\hfill\rbadge{rGood}{4.50}\\[1pt]
+\textit{Vision transformers are ever larger \dots}};
+\foreach \n/\l/\s in {l6/6/64,l5/5/32,l4/4/16,l3/3/8,l2/2/4,l1/1/2,l0/0/1}{\node[lvl] at ($(\n.west)+(-0.5mm,0)$) {L\l\\(\s)};}
 % siblings: the other branch under the same parent (its papers are not drawn)
-\node[sib] (s5) at ($(l5.north east)+(2.6mm,0)$) {Privacy and security challenges in ML models, focusing on LLMs \dots\hfill\rbadge{rLow}{32 $\cdot$ 4.27}};
-\node[sib] (s4) at ($(l4.north east)+(2.6mm,0)$) {Developing methods for differential privacy in statistical estimation \dots\hfill\rbadge{rGood}{16 $\cdot$ 4.54}};
-\node[sib] (s3) at ($(l3.north east)+(2.6mm,0)$) {Differential privacy techniques for balancing privacy and utility \dots\hfill\rbadge{rHigh}{8 $\cdot$ 4.69}};
-\node[sib] (s2) at ($(l2.north east)+(2.6mm,0)$) {Secure and privacy-preserving methods for vector databases \dots\hfill\rbadge{rMid}{4 $\cdot$ 4.43}};
-\node[sib] (s1) at ($(l1.north east)+(2.6mm,0)$) {The use of latent diffusion models for discriminative tasks \dots\hfill\rbadge{rMid}{2 $\cdot$ 4.42}};
-\node[sib] (s0) at ($(l0.north east)+(2.6mm,0)$) {Differentially Private High-dimensional Variable Selection \dots\hfill\rbadge{rLow}{4.25}};
+\node[sib] (s5) at ($(l5.north east)+(2.6mm,0)$) {Transformers for NLP and vision \dots\hfill\rbadge{rMid}{4.37}};
+\node[sib] (s4) at ($(l4.north east)+(2.6mm,0)$) {Attention mechanisms \dots\hfill\rbadge{rMid}{4.35}};
+\node[sib] (s3) at ($(l3.north east)+(2.6mm,0)$) {Transformers for reasoning \dots\hfill\rbadge{rMid}{4.38}};
+\node[sib] (s2) at ($(l2.north east)+(2.6mm,0)$) {Shift-invariant Vision Transformers \dots\hfill\rbadge{rLow}{4.25}};
+\node[sib] (s1) at ($(l1.north east)+(2.6mm,0)$) {Token reduction in ViTs \dots\hfill\rbadge{rGood}{4.50}};
+\node[sib] (s0) at ($(l0.north east)+(2.6mm,0)$) {Differentiable Hierarchical Visual Tokenization.\ \hfill\rbadge{rHigh}{5.00}};
 \foreach \c/\p in {l5/l6,l4/l5,l3/l4,l2/l3,l1/l2,l0/l1}{\draw[edge] (\c.north) -- (\p.south);}
 \foreach \c/\p in {s5/l6,s4/l5,s3/l4,s2/l3,s1/l2,s0/l1}{\draw[sedge] ($(\p.south)+(1.2mm,0)$) |- ($(\c.north)+(0,1.0mm)$) -- (\c.north);}
-\node[above=0.3mm of l6,font=\fontsize{6.2}{7}\selectfont,text=nodeline] {$\vdots$\ \ six more levels up to the root (all 5,286 papers)};
+\node[lvl,anchor=south west,font=\bfseries\fontsize{5.8}{6.6}\selectfont] (hdr) at ($(l6.north west)+(-5.4mm,0.8mm)$) {Layer index (paper number)};
+\node[anchor=base west,font=\fontsize{6.2}{7}\selectfont,text=nodeline] at ($(hdr.base east)+(2.5mm,0)$) {$\vdots$\ \ six more levels up to the root (all 5,286 papers)};
 \end{tikzpicture}
-\caption{One real path of the \sys{} map of NeurIPS 2025, from a paper (L0, title and abstract) up to level 6. Each box is a topic sentence copied from the map and is implied by every paper below it; groups double in size at each level. Dashed boxes are the other branches (their papers are not drawn). Badges: number of papers $\cdot$ mean reviewer rating (red low, green high).}
+\caption{One real path of the \sys{} map of NeurIPS 2025, from a paper (L0, title and abstract) up to level 6. Each box is a topic sentence copied from the map and is implied by every paper below it; groups double in size at each level, and sentences move from efficient vision transformers to transformers in general. Left: layer index (number of papers). Dashed boxes are the other branches (their papers are not drawn). Badges: mean reviewer rating (red low, green high).}
 \label{fig:teaser}
 \end{figure}
 
@@ -171,7 +172,7 @@ The pipeline needs only a title and an abstract for each paper. If reviews are a
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-  area/.style={draw=nodeline,line width=0.7pt,fill=nodefill,rounded corners=2pt,text width=3.3cm,align=left,font=\fontsize{6.2}{7.1}\selectfont,inner sep=2pt},
+  area/.style={draw=nodeline,line width=0.7pt,fill=nodefill,rounded corners=2pt,text width=3.58cm,align=left,font=\fontsize{6.2}{7.1}\selectfont,inner sep=2pt},
   sub/.style={draw=nodeline,line width=0.5pt,fill=white,rounded corners=2pt,text width=2.9cm,align=left,font=\fontsize{5.9}{6.8}\selectfont,inner sep=1.8pt},
   edge/.style={line width=0.6pt,draw=nodeline}]
 \node[area] (A) at (0,0) {\textbf{L8 \#10538} \hfill \rbadge{rGood}{256 $\cdot$ 4.415}\\ Developing robust methods for statistical inference and estimation, enhancing the reliability and interpretability of models in safety-critical and noisy domains across various scientific fields.};
