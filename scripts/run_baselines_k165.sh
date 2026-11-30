@@ -1,8 +1,8 @@
 #!/bin/bash
 #SBATCH --job-name=judge_k165
-#SBATCH --partition=ai
-#SBATCH --account=cis261763-ai
-#SBATCH --gpus-per-node=1
+#SBATCH --partition=gpu
+#SBATCH --account=cis261763-gpu
+#SBATCH --gres=gpu:1
 #SBATCH --time=04:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -20,6 +20,7 @@ cd "$WORK" || exit 1
 [ -f scripts/baselines_k165.py ] || { echo "[ERROR] submit from the repository root"; exit 1; }
 . scripts/config.sh
 for m in $MODULES; do module load "$m"; done
+unset PYTHONHOME; for C in "$WORK/leafaware_256/.venv" "$PYENV"; do "$C/bin/python" -c "import encodings, openai, sentence_transformers" 2>/dev/null && { PYENV="$C"; break; }; done; echo "[env] python: $PYENV/bin/python"
 export PATH="$PYENV/bin:$PATH" HF_HOME="$HF_CACHE" HF_HUB_OFFLINE=1 VLLM_USE_FLASHINFER_SAMPLER=0 PYTHONUNBUFFERED=1 \
        PYTHONPATH="$WORK/src" TOKENIZERS_PARALLELISM=false
 P7=$((8000 + (${SLURM_JOB_ID:-0} % 400) * 2)); P3=$((P7 + 1))

@@ -15,6 +15,7 @@ HERE="${SLURM_SUBMIT_DIR:-$PWD}"; cd "$HERE" || exit 1
 [ -f make_alpha05_trees.py ] || { echo "[ERROR] submit from neurips5286_full_alpha0.5/paper_stats"; exit 1; }
 REPO="$(cd ../.. && pwd)"; . "$REPO/scripts/config.sh"
 for m in $MODULES; do module load "$m"; done
+unset PYTHONHOME; for C in "$REPO/leafaware_256/.venv" "$PYENV"; do "$C/bin/python" -c "import encodings, openai, sentence_transformers" 2>/dev/null && { PYENV="$C"; break; }; done; echo "[env] python: $PYENV/bin/python"
 export PATH="$PYENV/bin:$PATH" HF_HOME="$HF_CACHE" HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 VLLM_USE_FLASHINFER_SAMPLER=0 PYTHONPATH="$REPO/src" TOKENIZERS_PARALLELISM=false
 P3=$((8100 + (${SLURM_JOB_ID:-0} % 400))); export GEMMA_EVAL_BASE_URL="http://localhost:$P3/v1" GEMMA_EVAL_MODEL="$EVAL_MODEL"
 mkdir -p logs alpha05_judge
