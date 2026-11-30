@@ -6,7 +6,7 @@ from lines import LINES
 
 URL = "file:///home/claude/video/rec.html"
 DUR = json.load(open("dur.json"))
-GAP = 0.45
+GAP = 0.35
 os.makedirs("frames", exist_ok=True)
 frames, timeline = [], []
 
@@ -98,7 +98,7 @@ async def a_metric(pg):
 async def a_radial(pg):
     await click_sel(pg, "#layout [data-l='radial']"); await asyncio.sleep(DUR["radial"] - 0.6)
 async def a_search(pg):
-    await click_sel(pg, "#layout [data-l='tree']", 0.5); await asyncio.sleep(0.8)
+    await a_bin_off(pg); await asyncio.sleep(0.3)
     await click_sel(pg, "#lgT", 0.5)
     await search(pg, "causal discovery")
 async def a_topic(pg):
@@ -142,7 +142,6 @@ async def a_guide(pg):
     await click_sel(pg, "#guideBtn", 0.4); await asyncio.sleep(3.2)
 async def a_close1(pg):
     await pg.keyboard.press("Escape"); await asyncio.sleep(0.4)
-    await click_sel(pg, "#themeBtn", 0.6); await asyncio.sleep(0.4)
     await click_sel(pg, "#resetBtn"); await move(pg, 330, 180, 1.5)
 async def a_close2(pg):
     await pg.evaluate("""() => window.__card('<div style="font-size:46px;font-weight:800;color:#1e3a8a">ROOTS</div><div style="font-size:24px;color:#111;margin-top:8px">Try it: <b>waqi786.github.io/blossom-topic-compass</b></div><div style="font-size:19px;color:#444;margin-top:6px">Code: github.com/waqi786/All_Papers_5286_2025_Neurips</div>')""")
