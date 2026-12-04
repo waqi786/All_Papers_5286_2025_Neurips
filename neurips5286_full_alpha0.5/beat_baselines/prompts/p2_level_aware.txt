@@ -1,0 +1,19 @@
+Level-aware guidance
+(Inserted before "Now carry out this task" in the common abstract prompt when SUMMARY_PROMPT=level_aware.)
+
+For level_idx < 2:
+No additional guidance is added. The common abstract prompt is used unchanged.
+
+For level_idx >= 2, insert the following guidance. The values of {level_idx + 1} and {2**level_idx} are computed for each tree level.
+
+Level guidance (this summary is a node at level {level_idx + 1} of a bottom-up topic tree):
+- Abstract A and Abstract B each already summarize a group of about {2**level_idx} papers.
+- Abstract C must describe [scope selected by level_idx]:
+  * If 2 <= level_idx <= 4: the shared research problem or family of methods (a sub-field), in one or two sentences
+  * If 5 <= level_idx <= 7: the broad research area that both groups belong to, in one or two sentences
+  * If level_idx > 7: the most general research theme that both groups share, in ONE sentence of at most 25 words
+- [detail selected by level_idx]:
+  * If 2 <= level_idx <= 4: Drop specific model names, datasets, numbers and results.
+  * If 5 <= level_idx <= 7: Do not name specific techniques, models or datasets unless BOTH A and B are centrally about them.
+  * If level_idx > 7: Do not list techniques or methods as examples; describe the theme itself.
+- Give A and B equal weight: Abstract C must fit both groups, not mainly one of them.
