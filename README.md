@@ -3,7 +3,9 @@
 
 <img src="docs/diagrams/banner.svg" width="100%" alt="NeurIPS Paper Tree"/>
 
-# 🌸 NeurIPS Paper Tree - 5,286 Papers
+# 🌸 ROOTS: NeurIPS Paper Tree - 5,286 Papers
+
+> **ROOTS** (Ratings Over Organized Topic Sentences): code for the NAACL 2027 System Demonstrations paper *ROOTS: An Ultra-Fine-Grained Entailment Map of Papers with Reviewer Scores*. The repository name and some paths keep the earlier project name (Paper Tree / Blossom); the paper's pipeline, viewer and results are the ones described here.
 
 ### Hierarchical Clustering with Blossom Matching · LLM Common Summaries · LLM Evaluation · Interactive Viewer
 
