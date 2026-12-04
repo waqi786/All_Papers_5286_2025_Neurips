@@ -53,7 +53,7 @@
 \definecolor{stageout}{RGB}{252,228,214}
 
 \newcommand{\sys}{\textsc{Roots}}
-\newcommand{\compass}{\textsc{Topic Compass}}
+\newcommand{\compass}{TOPIC COMPASS}
 \newcommand{\etwo}{entail$_2$}
 \newcommand{\etasq}{$\eta^2$}
 % Red marker for items still to be filled in.
@@ -265,7 +265,7 @@ Each leaf is a paper's title and abstract (Figure~\ref{fig:pipeline}). Moving fr
 \subsection{Sparse Blossom matching}
 \label{sec:blossom}
 
-A complete graph over $N{=}5{,}286$ nodes has 13,968,255 edges. We embed each node with all-mpnet-base-v2 \citep{reimers2019sbert} and keep only its $E{=}30$ most similar neighbours, which leaves about 79,290 edges, 176$\times$ fewer. On this graph we compute an exact maximum-weight, maximum-cardinality matching with NetworkX \citep{hagberg2008networkx}. Weighted matching costs $O(N|E| + N^2\log N)$ with Gabow's algorithm \citep{gabow1990weighted}. On a complete graph $|E| = O(N^2)$, so the cost is $O(N^3)$; with $E$ fixed to 30 neighbours, $|E| = O(EN)$ and the cost drops to $O(N^2(E + \log N))$. At $N{=}5{,}286$ this is about \textbf{97$\times$ less work} for the matching at the first level, and the gap grows linearly with $N$. Each level halves the number of nodes, so groups at one level have nearly equal size.
+A complete graph over $N{=}5{,}286$ nodes has 13,968,255 edges. We embed each node with all-mpnet-base-v2 \citep{reimers2019sbert} and keep only its $E{=}30$ most similar neighbours, which leaves about 79,889 edges, 175$\times$ fewer. On this graph we compute an exact maximum-weight, maximum-cardinality matching with NetworkX \citep{hagberg2008networkx}. Weighted matching costs $O(N|E| + N^2\log N)$ with Gabow's algorithm \citep{gabow1990weighted}. On a complete graph $|E| = O(N^2)$, so the cost is $O(N^3)$; with $E$ fixed to 30 neighbours, $|E| = O(EN)$ and the cost drops to $O(N^2(E + \log N))$. At $N{=}5{,}286$ this is about \textbf{97$\times$ less work} for the matching at the first level, and the gap grows linearly with $N$. Each level halves the number of nodes, so groups at one level have nearly equal size.
 
 Qwen2.5-7B-Instruct \citep{qwen2024qwen25}, served with vLLM \citep{kwon2023vllm}, writes a \emph{common sentence} for each pair, and Qwen2.5-3B-Instruct judges it. The judge scores how well the parent fits each child; the parent is rewritten once when the lower score (\etwo{}) is 0.4 or less. Both models share one GPU and no paid API is used (run details in Appendix~\ref{app:data}).
 
