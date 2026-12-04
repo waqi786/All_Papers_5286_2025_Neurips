@@ -1,21 +1,21 @@
 
 <div align="center">
 
-<img src="docs/diagrams/banner.svg" width="100%" alt="NeurIPS Paper Tree"/>
+<img src="docs/diagrams/banner.svg" width="100%" alt="ROOTS"/>
 
-# 🌸 ROOTS: NeurIPS Paper Tree - 5,286 Papers
+# 🌸 ROOTS: An Ultra-Fine-Grained Entailment Map of Papers with Reviewer Scores
 
-> **ROOTS** (Ratings Over Organized Topic Sentences): code for the NAACL 2027 System Demonstrations paper *ROOTS: An Ultra-Fine-Grained Entailment Map of Papers with Reviewer Scores*. The repository name and some paths keep the earlier project name (Paper Tree / Blossom); the paper's pipeline, viewer and results are the ones described here.
+> **ROOTS** is the code for the NAACL 2027 System Demonstrations paper *ROOTS: An Ultra-Fine-Grained Entailment Map of Papers with Reviewer Scores*. It builds the entailment map over 5,286 NeurIPS 2025 papers. The repository name and some file paths keep the earlier project name (Paper Tree / Blossom). The paper's base map is on `main`. The leaf-aware similarity (α = 0.5) and the level-aware prompt are on branch `neurips5286_full_alpha0.5`.
 
 ### Hierarchical Clustering with Blossom Matching · LLM Common Summaries · LLM Evaluation · Interactive Viewer
 
 🎓 **Carried out under the supervision and kind guidance of [Professor Haw-Shiuan Chang](https://www.linkedin.com/in/haw-shiuan-chang-95172874/)**
 
-**A complete, resumable research pipeline that organises 5,286 NeurIPS papers into a bottom-up tree. Similar papers are paired with Edmonds' Blossom algorithm on a Top-K similarity graph, every parent node is a common summary of its children written by Qwen2.5-7B, every summary is scored by Qwen2.5-3B, the official NeurIPS review scores are attached to every paper, and the whole tree can be explored in an interactive browser viewer. Only free, locally served open models are used.**
+**A complete, resumable research pipeline that organises 5,286 NeurIPS papers into a bottom-up tree. Similar papers are paired with Edmonds' Blossom algorithm on a Top-K similarity graph, every parent node is a common summary of its children written by Qwen2.5-7B, every summary is scored by Qwen2.5-3B, the official NeurIPS review scores are attached to every paper, and the whole tree can be explored in an interactive browser viewer. The main pipeline uses only locally served open models.**
 
 ![Papers](https://img.shields.io/badge/Papers-5%2C286-2a78d6?style=for-the-badge)
 ![Models](https://img.shields.io/badge/Qwen2.5-7B%20%2B%203B-eb6834?style=for-the-badge)
-![Paid APIs](https://img.shields.io/badge/Paid%20APIs-none-008300?style=for-the-badge)
+![Open models](https://img.shields.io/badge/Main%20pipeline-open%20models-008300?style=for-the-badge)
 ![Resumable](https://img.shields.io/badge/Runs-resumable-6250d6?style=for-the-badge)
 
 ![Python](https://img.shields.io/badge/Python-3.11-2a78d6?logo=python&logoColor=white)
@@ -81,7 +81,7 @@ Build a **tree** from the bottom up:
 | 🌳 **Higher levels** | Progressively broader, more abstract research themes |
 | 🌸 **Root** | One summary of the entire NeurIPS collection |
 
-At every level, nodes are paired with **maximum-weight matching** (Edmonds' Blossom algorithm), so that the total similarity of all pairs is as high as possible. Each pair becomes one parent node, and the process repeats until a single root remains. A node that cannot be matched is attached to the most suitable pair (so a few parents have three children).
+At every level, nodes are paired with **maximum-weight matching** (Edmonds' Blossom algorithm), so that the total similarity of all pairs is as high as possible. Each pair becomes one parent node, and the process repeats until a single root remains. A node that cannot be matched on an odd level is attached to the parent whose sentence the LLM judge ranks closest, so that parent has three children. Five parents in the tree have three children, and the third child of each is not scored separately.
 
 <p align="center"><img src="docs/diagrams/tree_levels.svg" width="100%" alt="From papers to one root"/></p>
 
@@ -89,7 +89,7 @@ At every level, nodes are paired with **maximum-weight matching** (Edmonds' Blos
 
 ```mermaid
 mindmap
-  root(("NeurIPS Paper Tree"))
+  root(("ROOTS"))
     Data
       5,286 papers
       Titles and abstracts
@@ -97,7 +97,7 @@ mindmap
     Retrieval
       Sentence embeddings
       Top-30 sparse graph
-      About 176x fewer edges
+      About 175x fewer edges
     Pairing
       Edmonds Blossom
       Maximum-weight matching
@@ -124,10 +124,10 @@ mindmap
 |---|---|---|
 | 📄 | Papers (leaf nodes) | **5,286** (every NeurIPS paper with at least 3 reviews) |
 | 🌳 | Tree | Built bottom-up, **12 merge levels** (level 0 = papers, level 12 = root) |
-| 🔗 | Similarity graph | Top-**30** neighbours per node (~**176×** fewer edges than a complete graph) |
+| 🔗 | Similarity graph | Top-**30** neighbours per node (~**175×** fewer edges than a complete graph) |
 | ✍️ | Summary model | **Qwen2.5-7B-Instruct**, local vLLM server (port 8000) |
 | 🧪 | Evaluation model | **Qwen2.5-3B-Instruct**, local vLLM server (port 8001) |
-| 💸 | Paid APIs | **None** - no OpenAI, Claude or Gemini keys anywhere in the code |
+| 💸 | Paid APIs | **None in the main pipeline.** GPT-6 Luna was used only for an optional judge-validation check on 59 nodes (paper Appendix E). Its key is not in this repository |
 | 📏 | LLM metrics | Entailment (in-tree), specificity, faithfulness, informativeness (post-hoc) |
 | ⭐ | Review dimensions | Rating, quality, clarity, significance, originality (mean and variance) |
 | 💾 | Safety | Saved after every stage, every 15 min and before the SLURM time limit |
@@ -144,7 +144,7 @@ mindmap
 | Parents should not just **repeat one child** | The prompt requires a common abstract of both inputs; entailment by **both** children (entail_2 = weaker child) is checked for every summary |
 | **Trustworthy numbers** | A judge call is retried up to 5 times; if it still fails, the step stops - no score is ever invented |
 | **Real review scores** in the viewer | Every paper is matched to `data/neurips_all.csv` by its whole title (abstract as fallback); internal nodes show the average of their papers |
-| **Free and local** | Qwen2.5-7B (summaries) and Qwen2.5-3B (evaluation) served with vLLM on the same GPU; no API keys |
+| **Free and local** | Qwen2.5-7B (summaries) and Qwen2.5-3B (evaluation) served with vLLM on the same GPU; no API keys in the main pipeline |
 | **Long runs never lose work** | Saved after every stage, every 15 minutes and before the SLURM time limit; exact resume and automatic resubmission |
 
 ---
@@ -456,8 +456,8 @@ Matching on a **complete graph** is expensive: every node is connected to every 
 
 ```
 Complete graph   = n(n − 1) / 2   = 5,286 × 5,285 / 2   = 13,968,255 edges
-Top-30 graph     ≤ n × K / 2      = 5,286 × 30 / 2      =     79,290 edges
-Reduction        ≈ 13,968,255 / 79,290                  ≈ 176×
+Top-30 graph     (undirected, merged neighbour lists) =     79,889 edges
+Reduction        ≈ 13,968,255 / 79,889                  ≈ 175×
 ```
 
 ```mermaid
