@@ -299,7 +299,7 @@ for p in list(ax.patches)[1:]:
 ax.add_patch(Rectangle((0, 0), 1920, 22, fc=BLUE, ec="none")); ax.add_patch(Rectangle((960, 0), 960, 22, fc=ORANGE, ec="none"))
 ax.add_patch(Rectangle((0, 1058), 1920, 22, fc=ORANGE, ec="none")); ax.add_patch(Rectangle((960, 1058), 960, 22, fc=BLUE, ec="none"))
 i_tree(ax, 150, 190, 170)
-T(ax, 270, 165, "NeurIPS Paper Tree", 46, bold=True, ha="left")
+T(ax, 270, 165, "ROOTS", 46, bold=True, ha="left")
 T(ax, 272, 236, "Every NeurIPS paper with at least three reviews, organised bottom-up", 19, color=INK2, ha="left", italic=True)
 facts = [(f"{N_PAPERS:,}", "papers", BLUE), (f"{L}", "merge levels", ORANGE), (f"{N_SUM:,}", "LLM summaries", PURPLE), ("0", "paid API calls", GREEN)]
 for j, (v, lab, c) in enumerate(facts):
@@ -361,7 +361,7 @@ W, H, X = 540, 232, [70, 690, 1310]
 Y = [165, 480, 800]
 card(ax, X[0], Y[0], W, H, BLUE, "NeurIPS papers", [f"{N_PAPERS:,} papers, ≥ 3 reviews", "text = title + abstract"], i_papers, 1)
 card(ax, X[1], Y[0], W, H, PURPLE, "Similarity graph", ["all-mpnet-base-v2 vectors", "Top-30 neighbours per node"], i_graph, 2)
-card(ax, X[2], Y[0], W, H, BLUE, "Blossom matching", ["maximum-weight pairs", "odd node joins its best pair"], i_match, 3)
+card(ax, X[2], Y[0], W, H, BLUE, "Blossom matching", ["maximum-weight pairs", "odd node joins a parent"], i_match, 3)
 card(ax, X[2], Y[1], W, H, ORANGE, "Common summary", ["Qwen2.5-7B on vLLM", "same prompt at every level"], lambda a, x, y, s: i_chip(a, x, y, s, "7B", ORANGE), 4)
 card(ax, X[1], Y[1], W, H, PURPLE, "LLM judge", ["Qwen2.5-3B on vLLM", "weak ones rewritten once"], i_judge, 5)
 # decision diamond
@@ -413,7 +413,7 @@ ok &= finish(fig, ax, "tree_levels")
 fig, ax = canvas("One level, five saved steps", "The tree file stores the level and the step - a stopped job continues exactly here")
 steps = [("start", "third neighbour\n+ Blossom pairs", i_graph, PURPLE), ("matched", "7B summaries,\n3B entailment", lambda a, x, y, s: i_chip(a, x, y, s, "7B", ORANGE), ORANGE),
          ("summarized", "3B specificity\nfor every summary", i_judge, PURPLE), ("specificity", "parents promoted\nto the next level", i_tree, GREEN),
-         ("promoted", "unmatched node\njoins its best pair", i_match, BLUE)]
+         ("promoted", "unmatched node\njoins nearest parent", i_match, BLUE)]
 x0, w, gap = 70, 318, 40
 for j, (name, desc, ic, c) in enumerate(steps):
     x = x0 + j * (w + gap)
