@@ -3,6 +3,7 @@
 > This branch builds on the branch [`leafaware_256`](https://github.com/waqi786/All_Papers_5286_2025_Neurips/tree/leafaware_256)
 > (256-paper study) and adds the full-corpus experiment in the folder [`neurips5286_full_alpha0.5/`](neurips5286_full_alpha0.5/).
 > The rest of the repository is the same as `main`, whose README describes the full system. `main` is untouched.
+> This branch provides the leaf-aware (α = 0.5) base map used in the ROOTS paper (NAACL 2027 System Demonstrations). The paper's base map is on `main`. The repository name keeps the earlier project name.
 
 Requested by Prof. Haw-Shiuan Chang, done by Waqar Ali (GitHub [`waqi786`](https://github.com/waqi786)) on the Anvil
 cluster (Purdue, ACCESS) with Slurm.
